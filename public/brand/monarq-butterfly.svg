@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Papillon MONARQ</title>
+  <desc id="desc">Emblème symétrique composé de quatre ailes rubanées en dégradés violet, magenta, corail et orange, sans fond ni lettrage.</desc>
+  <defs>
+    <linearGradient id="upperLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A00B8"/><stop offset=".48" stop-color="#A000E8"/><stop offset=".78" stop-color="#F000A8"/><stop offset="1" stop-color="#6B00C8"/></linearGradient>
+    <linearGradient id="upperRight" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D900A8"/><stop offset=".45" stop-color="#F000A8"/><stop offset=".78" stop-color="#FF5B54"/><stop offset="1" stop-color="#7600C9"/></linearGradient>
+    <linearGradient id="warmLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A27"/><stop offset=".48" stop-color="#FF5A59"/><stop offset="1" stop-color="#F000A8"/></linearGradient>
+    <linearGradient id="warmRight" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9C24"/><stop offset=".5" stop-color="#FF5A5B"/><stop offset="1" stop-color="#E900A9"/></linearGradient>
+    <linearGradient id="lowerLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A27"/><stop offset=".38" stop-color="#FF4E79"/><stop offset=".72" stop-color="#E600A9"/><stop offset="1" stop-color="#5500A9"/></linearGradient>
+    <linearGradient id="lowerRight" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A27"/><stop offset=".4" stop-color="#FF4E79"/><stop offset=".75" stop-color="#D900B5"/><stop offset="1" stop-color="#5100A8"/></linearGradient>
+    <linearGradient id="orangeEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB12B"/><stop offset=".55" stop-color="#FF642F"/><stop offset="1" stop-color="#FF168D"/></linearGradient>
+  </defs>
+  <!-- Upper wings -->
+  <path fill="url(#upperLeft)" d="M600 642 C580 530 540 426 448 337 C350 242 205 160 70 75 C195 75 300 83 390 119 C505 165 571 252 592 370 C604 438 604 542 600 642Z"/>
+  <path fill="url(#upperRight)" d="M600 642 C620 530 660 426 752 337 C850 242 995 160 1130 75 C1005 75 900 83 810 119 C695 165 629 252 608 370 C596 438 596 542 600 642Z"/>
+  <!-- Warm inner ribbons on upper wings -->
+  <path fill="url(#warmLeft)" d="M180 194 C273 240 389 248 477 310 C548 360 582 425 596 520 C566 447 512 404 433 386 C326 361 242 352 202 291 C183 262 177 224 180 194Z"/>
+  <path fill="url(#warmRight)" d="M1020 194 C927 240 811 248 723 310 C652 360 618 425 604 520 C634 447 688 404 767 386 C874 361 958 352 998 291 C1017 262 1023 224 1020 194Z"/>
+  <!-- Lower inner wings / petals -->
+  <path fill="url(#lowerLeft)" d="M574 700 C540 626 485 585 407 567 C328 549 258 526 244 474 C231 425 278 390 338 393 C433 397 517 454 558 540 C580 585 590 645 574 700Z"/>
+  <path fill="url(#lowerRight)" d="M626 700 C660 626 715 585 793 567 C872 549 942 526 956 474 C969 425 922 390 862 393 C767 397 683 454 642 540 C620 585 610 645 626 700Z"/>
+  <!-- Fine central tapered accents -->
+  <path fill="url(#orangeEdge)" d="M592 395 C595 472 598 557 600 642 C602 557 605 472 608 395 C613 505 611 606 600 720 C589 606 587 505 592 395Z" opacity=".95"/>
+</svg>

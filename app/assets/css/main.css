@@ -328,3 +328,41 @@ input:focus, textarea:focus, select:focus { border-color: var(--digital); box-sh
 .steps { line-height: 2.2; margin: 24px 0; } .method { margin-top: 72px; }
 .skip { position: fixed; left: 8px; top: -60px; z-index: 100; padding: 10px; background: white; color: var(--ink); }
 .skip:focus { top: 8px; }
+
+/* Échelle typographique resserrée : priorité à la lisibilité et à la hiérarchie. */
+body { font-size: 14px; }
+.display { font-size: clamp(40px, 5.7vw, 72px); }
+.section-title { font-size: clamp(30px, 4.1vw, 52px); }
+.lead { font-size: clamp(14px, 1.35vw, 17px); }
+.eyebrow { font-size: 10px; letter-spacing: .14em; }
+.button { min-height: 46px; padding-inline: 18px; font-size: 12px; }
+.section { padding-block: 96px; }
+.page-hero { min-height: 500px; padding-top: 150px; padding-bottom: 72px; }
+.interior-grid h2 { font-size: 23px; }
+.service-grid article h2 { font-size: 17px; }
+.page-cta h2 { font-size: 30px; }
+
+/* Mouvement discret, performant et respectueux des préférences système. */
+.reveal { will-change: transform, opacity; }
+.reveal.is-visible { will-change: auto; }
+:where(a, button, input, textarea, select) { -webkit-tap-highlight-color: transparent; }
+:where(a, button):focus-visible { scroll-margin-top: 110px; }
+@media (max-width: 767px) {
+  .display { font-size: clamp(38px, 11vw, 56px); }
+  .section-title { font-size: clamp(29px, 8vw, 42px); }
+  .section { padding-block: 72px; }
+  .page-hero { min-height: 440px; padding-top: 132px; padding-bottom: 60px; }
+}
+/* Ajustements ciblés des composants historiques pour garder une échelle cohérente. */
+.activity-card h3 { font-size: 20px; }
+.activity-card .activity-lead { font-size: 14px; }
+.product-info h3 { font-size: 22px; }
+.process-grid h3 { font-size: 18px; }
+.why-grid h3 { font-size: 19px; }
+.interior-grid h2 { font-size: 21px; }
+.catalog-info h2 { font-size: 24px; }
+.about-grid article h2 { font-size: 32px; }
+.values-grid h3 { font-size: 18px; }
+.footer h3 { font-size: 11px; }
+.footer-grid div > a:not(.brand) { font-size: 12px; }
+.contact-form, .booking-form, .request-form { font-size: 13px; }

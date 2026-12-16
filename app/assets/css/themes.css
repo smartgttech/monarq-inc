@@ -1,7 +1,10 @@
-html[data-theme="light"] :is(.hero, .page-hero) { background: var(--lavender); color: var(--ink); }
-html[data-theme="light"] :is(.hero, .page-hero) .lead, html[data-theme="light"] .hero-activities a, html[data-theme="light"] .hero button { color: var(--royal); }
-html[data-theme="light"] .hero .button-secondary { border-color: var(--royal); }
-html[data-theme="light"] .header { background: var(--off-white); color: var(--ink); }
-html[data-theme="light"] .header .nav-link { color: var(--ink); }
-html[data-theme="light"] .header .menu-button span { background: var(--ink); }
-html[data-theme="light"] .header :is(.dropdown-menu, .mobile-menu) { color: white; }
+/* Le sélecteur clair/sombre est volontairement limité à la barre de navigation. */
+html[data-nav-theme="light"] .header { color: var(--ink); background: rgba(250,248,251,.92); border-bottom-color: rgba(33,21,47,.1); }
+html[data-nav-theme="light"] .header .nav-link { color: rgba(33,21,47,.72); }
+html[data-nav-theme="light"] .header .nav-link:hover,
+html[data-nav-theme="light"] .header .nav-link.is-active { color: var(--royal); }
+html[data-nav-theme="light"] .header .theme { border-color: rgba(33,21,47,.2); color: var(--royal); }
+html[data-nav-theme="light"] .header .theme:hover { background: rgba(48,26,75,.06); }
+html[data-nav-theme="light"] .header .menu-button span { background: var(--ink); }
+html[data-nav-theme="light"] .header .dropdown-menu { color: white; background: rgba(33,21,47,.98); }
+html[data-nav-theme="light"] .header .mobile-menu { color: white; background: var(--midnight); }

@@ -7,7 +7,7 @@ export default defineNuxtConfig({
   },
   components: [{ path: '~/components', pathPrefix: false }],
   typescript: { strict: true },
-  runtimeConfig: { djangoApiUrl: '', public: { siteUrl: 'http://localhost:3000' } },
+  runtimeConfig: { djangoApiUrl: '', public: { siteUrl: process.env.NUXT_PUBLIC_SITE_URL || '' } },
   modules: ['@nuxt/icon'],
   icon: { clientBundle: { scan: true } },
   css: ['@fontsource-variable/manrope', '@fontsource-variable/inter', '~/assets/css/main.css'],
@@ -20,7 +20,9 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#21152F' }
+        { name: 'theme-color', content: '#21152F' },
+        { name: 'description', content: 'MONARQ conçoit des produits numériques, développe des solutions sur mesure et modernise les systèmes des organisations.' },
+        { name: 'color-scheme', content: 'dark light' }
       ]
     }
   }

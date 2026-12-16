@@ -7,4 +7,3 @@
 
 ## À compléter
 Textes légaux, adresse e-mail, réseaux sociaux, logos et URL des produits.
-"# monarq-inc" 
