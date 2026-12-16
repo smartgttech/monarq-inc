@@ -1,0 +1,2 @@
+<script setup lang="ts">useSeoMeta({ title: 'Mentions légales' })</script>
+<template><div><section class="page-hero section-dark"><div class="container" v-reveal><p class="eyebrow">Informations légales</p><h1 class="display">Mentions légales.</h1></div></section><section class="section section-light"><div class="container legal-copy"><h2>Éditeur du site</h2><p>MONARQ — Construire ce qui compte.</p><h2>Contact</h2><p><a href="mailto:contact@monarq.com">contact@monarq.com</a></p></div></section></div></template>

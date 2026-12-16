@@ -1,0 +1,7 @@
+html[data-theme="light"] :is(.hero, .page-hero) { background: var(--lavender); color: var(--ink); }
+html[data-theme="light"] :is(.hero, .page-hero) .lead, html[data-theme="light"] .hero-activities a, html[data-theme="light"] .hero button { color: var(--royal); }
+html[data-theme="light"] .hero .button-secondary { border-color: var(--royal); }
+html[data-theme="light"] .header { background: var(--off-white); color: var(--ink); }
+html[data-theme="light"] .header .nav-link { color: var(--ink); }
+html[data-theme="light"] .header .menu-button span { background: var(--ink); }
+html[data-theme="light"] .header :is(.dropdown-menu, .mobile-menu) { color: white; }
