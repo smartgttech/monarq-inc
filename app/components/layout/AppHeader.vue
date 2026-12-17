@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
+const { t } = useSitePreferences()
 const menuOpen = ref(false)
 const expertisesOpen = ref(false)
 const header = ref<HTMLElement | null>(null)
@@ -43,37 +44,38 @@ function handleDropdownFocusOut(event: FocusEvent) {
         <span>MONARQ</span>
       </NuxtLink>
 
-      <nav class="desktop-nav" aria-label="Navigation principale">
-        <NuxtLink to="/" class="nav-link" exact-active-class="is-active">Accueil</NuxtLink>
+      <nav class="desktop-nav"  :aria-label="t.mainNav">
+        <NuxtLink to="/" class="nav-link" exact-active-class="is-active">{{ t.home }}</NuxtLink>
         <div class="dropdown" @mouseenter="expertisesOpen = true" @mouseleave="expertisesOpen = false" @focusin="expertisesOpen = true" @focusout="handleDropdownFocusOut">
           <div class="expertise-nav-control">
-            <NuxtLink to="/expertises" class="nav-link" :class="{ 'is-active': route.path.startsWith('/expertises') }">Expertises</NuxtLink>
-            <button class="dropdown-toggle" type="button" :aria-expanded="expertisesOpen" aria-label="Afficher les expertises" @click="expertisesOpen = !expertisesOpen">
+            <NuxtLink to="/expertises" class="nav-link" :class="{ 'is-active': route.path.startsWith('/expertises') }">{{ t.expertise }}</NuxtLink>
+            <button class="dropdown-toggle" type="button" :aria-expanded="expertisesOpen"  :aria-label="t.dropdownLabel" @click="expertisesOpen = !expertisesOpen">
               <Icon name="mdi:chevron-down" size="17" />
             </button>
           </div>
           <Transition name="menu-pop">
             <div v-if="expertisesOpen" class="dropdown-menu">
-              <p class="dropdown-kicker">Nos trois domaines</p>
+              <p class="dropdown-kicker">{{ t.domains }}</p>
               <NuxtLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" @click="closeMenu">
                 <span class="dropdown-number">{{ item.number }}</span>
                 <span class="dropdown-copy"><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span>
                 <Icon name="mdi:arrow-top-right" size="16" />
               </NuxtLink>
-              <NuxtLink to="/expertises" class="dropdown-all" @click="closeMenu">Explorer toutes nos expertises <Icon name="mdi:arrow-right" size="15" /></NuxtLink>
+              <NuxtLink to="/expertises" class="dropdown-all" @click="closeMenu">{{ t.allExpertises }} <Icon name="mdi:arrow-right" size="15" /></NuxtLink>
             </div>
           </Transition>
         </div>
-        <NuxtLink to="/services" class="nav-link">Services</NuxtLink>
-        <NuxtLink to="/produits" class="nav-link">Produits</NuxtLink>
-        <NuxtLink to="/a-propos" class="nav-link">À propos</NuxtLink>
-        <NuxtLink to="/contact" class="nav-link">Contact</NuxtLink>
+        <NuxtLink to="/services" class="nav-link">{{ t.services }}</NuxtLink>
+        <NuxtLink to="/produits" class="nav-link">{{ t.products }}</NuxtLink>
+        <NuxtLink to="/a-propos" class="nav-link">{{ t.about }}</NuxtLink>
+        <NuxtLink to="/contact" class="nav-link">{{ t.contact }}</NuxtLink>
       </nav>
 
       <div class="nav-actions">
+        <LocaleSwitcher />
         <ThemeSwitcher />
-        <NuxtLink to="/demander-un-projet" class="button header-cta">Parler de votre projet <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
-        <button class="menu-button" :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'" aria-controls="mobile-navigation" @click="menuOpen = !menuOpen">
+        <NuxtLink to="/demander-un-projet" class="button header-cta">{{ t.project }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+        <button class="menu-button" :aria-expanded="menuOpen" :aria-label="menuOpen ? t.closeMenu : t.openMenu" aria-controls="mobile-navigation" @click="menuOpen = !menuOpen">
           <span></span><span></span>
         </button>
       </div>
@@ -81,16 +83,16 @@ function handleDropdownFocusOut(event: FocusEvent) {
 
     <Transition name="mobile-panel">
       <div v-if="menuOpen" id="mobile-navigation" class="mobile-menu">
-        <nav aria-label="Navigation mobile">
-          <NuxtLink to="/" exact-active-class="is-active" @click="closeMenu">Accueil</NuxtLink>
+        <nav  :aria-label="t.mobileNav">
+          <NuxtLink to="/" exact-active-class="is-active" @click="closeMenu">{{ t.home }}</NuxtLink>
           <NuxtLink to="/expertises" @click="closeMenu">Expertises <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
           <NuxtLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" class="sub" @click="closeMenu">{{ item.title }}</NuxtLink>
-          <NuxtLink to="/services" @click="closeMenu">Services</NuxtLink>
-          <NuxtLink to="/produits" @click="closeMenu">Produits</NuxtLink>
-          <NuxtLink to="/a-propos" @click="closeMenu">À propos</NuxtLink>
-          <NuxtLink to="/contact" @click="closeMenu">Contact</NuxtLink>
+          <NuxtLink to="/services" @click="closeMenu">{{ t.services }}</NuxtLink>
+          <NuxtLink to="/produits" @click="closeMenu">{{ t.products }}</NuxtLink>
+          <NuxtLink to="/a-propos" @click="closeMenu">{{ t.about }}</NuxtLink>
+          <NuxtLink to="/contact" @click="closeMenu">{{ t.contact }}</NuxtLink>
         </nav>
-        <NuxtLink to="/demander-un-projet" class="button button-primary" @click="closeMenu">Démarrer un projet <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink>
+        <NuxtLink to="/demander-un-projet" class="button button-primary" @click="closeMenu">{{ t.start }} <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink>
       </div>
     </Transition>
   </header>

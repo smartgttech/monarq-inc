@@ -1,10 +1,53 @@
-/* Le sélecteur clair/sombre est volontairement limité à la barre de navigation. */
-html[data-nav-theme="light"] .header { color: var(--ink); background: rgba(250,248,251,.94); border-bottom-color: transparent; }
-html[data-nav-theme="light"] .header .nav-link { color: rgba(33,21,47,.72); }
-html[data-nav-theme="light"] .header .nav-link:hover,
-html[data-nav-theme="light"] .header .nav-link.is-active { color: var(--royal); }
-html[data-nav-theme="light"] .header .theme { border-color: rgba(33,21,47,.2); color: var(--royal); }
-html[data-nav-theme="light"] .header .theme:hover { background: rgba(48,26,75,.06); }
-html[data-nav-theme="light"] .header .menu-button span { background: var(--ink); }
-html[data-nav-theme="light"] .header .dropdown-menu { color: white; background: rgba(33,21,47,.98); }
-html[data-nav-theme="light"] .header .mobile-menu { color: white; background: var(--midnight); }
+/* Thème global : la palette MONARQ reste inchangée, seules les surfaces et les contrastes s'adaptent. */
+:root, html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #21152f;
+  --surface: #301a4b;
+  --surface-raised: #38234f;
+  --page-text: #f7f5f9;
+  --page-muted: #c7bdcf;
+  --line: rgba(247,245,249,.14);
+  --card-bg: rgba(48,26,75,.58);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f7f5f9;
+  --surface: #e8e1ef;
+  --surface-raised: #fff;
+  --page-text: #21152f;
+  --page-muted: #665d6c;
+  --line: rgba(33,21,47,.14);
+  --card-bg: rgba(255,255,255,.78);
+}
+html, body { background:var(--page-bg); color:var(--page-text); transition:background-color .35s ease,color .35s ease; }
+html[data-theme="light"] .header { color:var(--ink); background:rgba(250,248,251,.78); }
+html[data-theme="dark"] .header { color:#fff; background:rgba(33,21,47,.16); }
+html[data-theme="light"] .header .nav-link { color:rgba(33,21,47,.76); }
+html[data-theme="light"] .header .nav-link:hover, html[data-theme="light"] .header .nav-link.is-active { color:var(--royal); }
+html[data-theme="light"] .header .theme { border-color:rgba(33,21,47,.22); color:var(--royal); }
+html[data-theme="light"] .header .menu-button span { background:var(--ink); }
+html[data-theme="light"] .header .dropdown-menu { color:white; background:rgba(33,21,47,.98); }
+html[data-theme="light"] .header .mobile-menu { color:white; background:var(--midnight); }
+html[data-theme="dark"] .section-light, html[data-theme="dark"] .section-lavender { color:var(--page-text); background:var(--surface); }
+html[data-theme="light"] .section-dark { color:var(--page-text); background:var(--surface); }
+html[data-theme="light"] .section-lavender { color:var(--page-text); background:#eee8f3; }
+html[data-theme="light"] .section-dark .lead, html[data-theme="light"] .section-dark p { color:var(--page-muted); }
+html[data-theme="dark"] .section-light p, html[data-theme="dark"] .section-lavender p { color:var(--page-muted); }
+html[data-theme="light"] .interior-grid article, html[data-theme="light"] .service-grid article, html[data-theme="light"] .catalog-grid article { border-color:var(--line); background:var(--card-bg); }
+html[data-theme="dark"] .interior-grid article, html[data-theme="dark"] .service-grid article, html[data-theme="dark"] .catalog-grid article { border-color:var(--line); background:var(--card-bg); }
+html[data-theme="light"] .page-hero, html[data-theme="light"] .section { color:var(--page-text); }
+html[data-theme="dark"] .page-hero { color:var(--page-text); }
+html[data-theme="light"] .page-cta { color:var(--page-text); }
+html[data-theme="dark"] .page-cta { color:var(--page-text); }
+html[data-theme="light"] .mobile-menu nav a { border-color:rgba(255,255,255,.12); }
+@media (prefers-reduced-motion:reduce) { html,body { transition:none; } }
+html[data-theme="light"] .hero { color:#21152f; background:#f7f5f9; }
+html[data-theme="light"] .hero-atmosphere { background:radial-gradient(ellipse at 76% 46%,rgba(118,80,168,.22),transparent 42%),linear-gradient(180deg,#f7f5f9 0%,#e8e1ef 68%,#f7f5f9 100%); }
+html[data-theme="light"] .hero-eyebrow { color:#563875; }
+html[data-theme="light"] .hero-description { color:rgba(33,21,47,.76); }
+html[data-theme="light"] .hero-secondary, html[data-theme="light"] .hero-bottom p, html[data-theme="light"] .scroll-cue { color:rgba(33,21,47,.72); }
+html[data-theme="light"] .hero-index { color:#8e3f55; }
+html[data-theme="light"] .hero-index i, html[data-theme="light"] .hero-bottom { border-color:rgba(33,21,47,.18); }
+html[data-theme="light"] .hero-grid-lines { opacity:.13; }
+html[data-theme="light"] .hero-city { opacity:.4; }
+html[data-theme="light"] .hero-horizon { opacity:.55; }

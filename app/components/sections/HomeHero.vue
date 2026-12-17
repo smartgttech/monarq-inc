@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t, locale } = useSitePreferences()
 const pillars = [
   { number: '01', title: 'Nous imaginons', text: 'Des idées utiles, ancrées dans le réel.' },
   { number: '02', title: 'Nous construisons', text: 'Des expériences et des produits qui durent.' },
@@ -20,28 +21,29 @@ const pillars = [
 
     <div class="hero-inner container">
       <div class="hero-copy">
-        <p class="hero-eyebrow"><span /> L'indépendance de penser. La précision de construire.</p>
+        <p class="hero-eyebrow"><span /> {{ t.eyebrow }}</p>
         <h1 id="home-title" class="hero-title">
-          Nous donnons <span>forme</span><br class="desktop-break"> aux idées qui font avancer.
+          {{ t.titleA }} <span>{{ t.titleAccent }}</span><br class="desktop-break"> {{ t.titleB }}
         </h1>
-        <p class="hero-description">Nous imaginons et construisons des produits numériques, des expériences et des systèmes qui rendent les ambitions possibles.</p>
+        <p class="hero-description">{{ t.description }}</p>
         <div class="hero-actions">
-          <NuxtLink to="/demander-un-projet" class="hero-primary">Parlons de votre projet <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
-          <NuxtLink to="/expertises" class="hero-secondary">Découvrir notre approche <span>↗</span></NuxtLink>
+          <NuxtLink to="/demander-un-projet" class="hero-primary">{{ t.project }} <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
+          <NuxtLink to="/expertises" class="hero-secondary">{{ t.explore }} <span>↗</span></NuxtLink>
         </div>
       </div>
 
       <div class="hero-emblem" aria-hidden="true">
-        <div class="emblem-ring ring-one" />
-        <div class="emblem-ring ring-two" />
-        <div class="emblem-core"><img src="/brand/monarq-butterfly.svg" alt="" width="220" height="220" fetchpriority="high"></div>
-        <span class="emblem-caption">BUILD WHAT MATTERS</span>
+        <div class="emblem-light light-coral" /><div class="emblem-light light-violet" />
+        <div class="emblem-stage"><div class="emblem-ring ring-one" /><div class="emblem-ring ring-two" />
+          <div class="emblem-shadow" /><div class="emblem-core"><img src="/brand/monarq-butterfly.svg" alt="" width="320" height="280" fetchpriority="high"></div>
+          <span class="emblem-caption">MONARQ · BUILD WHAT MATTERS</span>
+        </div>
       </div>
 
       <div class="hero-bottom">
         <span class="hero-index">01 <i /> 03</span>
-        <p>De la première intuition<br>à ce qui change vraiment.</p>
-        <a href="#notre-approche" aria-label="Faire défiler vers la suite" class="scroll-cue"><span>Défiler</span><i /></a>
+        <p>{{ t.bottom }}</p>
+        <a href="#notre-approche"  :aria-label="locale === 'fr' ? 'Faire défiler vers la suite' : 'Scroll to the next section'" class="scroll-cue"><span>{{ t.scroll }}</span><i /></a>
       </div>
     </div>
   </section>
@@ -62,12 +64,17 @@ const pillars = [
 .hero-secondary { display: inline-flex; align-items: center; gap: 12px; color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; transition: color .2s ease; }
 .hero-secondary:hover { color: var(--coral); }
 .hero-secondary span { color: var(--coral); font-size: 16px; }
-.hero-emblem { position: absolute; z-index: 1; width: min(48vw, 570px); aspect-ratio: 1; right: -2%; top: 45%; transform: translateY(-50%); display: grid; place-items: center; animation: emblem-in 1.3s .15s cubic-bezier(.2,.75,.25,1) both; }
-.emblem-core { position: relative; z-index: 2; display: grid; place-items: center; width: 48%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(118,80,168,.26), rgba(48,26,75,.04) 68%, transparent 70%); filter: drop-shadow(0 20px 65px rgba(255,118,109,.13)); }
-.emblem-core img { width: 72%; height: auto; object-fit: contain; animation: emblem-float 7s ease-in-out infinite; }
+.hero-emblem { perspective: 1100px; position: absolute; z-index: 1; width: min(48vw, 570px); aspect-ratio: 1; right: -2%; top: 45%; transform: translateY(-50%); display: grid; place-items: center; animation: emblem-in 1.3s .15s cubic-bezier(.2,.75,.25,1) both; }
+.emblem-stage { position:relative; width:100%; height:100%; display:grid; place-items:center; transform-style:preserve-3d; animation:stage-drift 10s ease-in-out infinite; }
+.emblem-light { position:absolute; width:58%; height:48%; border-radius:50%; filter:blur(58px); mix-blend-mode:screen; pointer-events:none; }
+.light-coral { background:radial-gradient(ellipse,rgba(255,118,109,.45),transparent 68%); transform:translate(-18%,22%); }
+.light-violet { background:radial-gradient(ellipse,rgba(142,91,211,.55),transparent 70%); transform:translate(18%,-20%); }
+.emblem-shadow { position:absolute; width:42%; height:10%; bottom:27%; border-radius:50%; background:#090510; filter:blur(22px); transform:rotateX(72deg) translateZ(-50px); opacity:.7; }
+.emblem-core { position: relative; z-index: 2; display: grid; place-items: center; width: 48%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(118,80,168,.26), rgba(48,26,75,.04) 68%, transparent 70%); filter: drop-shadow(0 28px 32px rgba(8,3,18,.55)) drop-shadow(0 0 48px rgba(255,118,109,.28)); transform:rotateY(-16deg) rotateX(8deg) translateZ(48px); }
+.emblem-core img { width: 84%; height: auto; object-fit: contain; animation: emblem-float 7s ease-in-out infinite; transform:translateZ(60px); }
 .emblem-ring { position: absolute; border: 1px solid rgba(255,226,222,.16); border-radius: 50%; transform: rotate(-28deg) scaleY(.72); }
-.ring-one { inset: 8%; animation: orbit 28s linear infinite; }
-.ring-two { inset: 18%; border-color: rgba(255,118,109,.24); transform: rotate(38deg) scaleY(.72); animation: orbit-reverse 34s linear infinite; }
+.ring-one { inset: 8%; animation: orbit 28s linear infinite; transform:rotateX(64deg) rotateZ(-18deg); }
+.ring-two { inset: 18%; border-color: rgba(255,118,109,.24); transform: rotate(38deg) scaleY(.72); animation: orbit-reverse 34s linear infinite; transform:rotateX(64deg) rotateZ(18deg); }
 .emblem-caption { position: absolute; bottom: 12%; color: rgba(255,226,222,.54); font-size: 8px; letter-spacing: .32em; }
 .hero-atmosphere { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 76% 48%, rgba(86,56,117,.48), transparent 39%), linear-gradient(180deg, #21152f 0%, #301a4b 62%, #21152f 100%); }
 .hero-glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .34; }
@@ -90,6 +97,7 @@ const pillars = [
 .hero-bottom p { margin: 0 0 0 28px; color: rgba(255,255,255,.62); font-size: 10px; line-height: 1.6; }
 .scroll-cue { display: flex; align-items: center; gap: 14px; margin-left: auto; color: rgba(255,255,255,.65); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .scroll-cue i { display: block; width: 1px; height: 29px; background: var(--coral); transform-origin: top; animation: scroll-pulse 1.8s ease-in-out infinite; }
+@keyframes stage-drift { 0%,100% { transform:rotateY(-5deg) rotateX(2deg) translateY(0); } 50% { transform:rotateY(5deg) rotateX(-2deg) translateY(-13px); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes emblem-in { from { opacity: 0; transform: translate(25px,-46%) scale(.94); } to { opacity: 1; transform: translate(0,-50%) scale(1); } }
 @keyframes emblem-float { 50% { transform: translateY(-10px) rotate(2deg); } }
@@ -97,6 +105,6 @@ const pillars = [
 @keyframes orbit-reverse { to { transform: rotate(-322deg) scaleY(.72); } }
 @keyframes scroll-pulse { 50% { transform: scaleY(.55); opacity: .55; } }
 @media (max-width: 900px) { .hero-copy { width: 76%; } .hero-emblem { right: -14%; width: 54vw; opacity: .82; } }
-@media (max-width: 650px) { .hero { min-height: 780px; padding-top: 60px; } .hero-inner { min-height: 720px; padding-top: 50px; } .hero-copy { width: 100%; padding: 0 0 245px; } .hero-eyebrow { max-width: 300px; font-size: 8px; line-height: 1.7; } .hero-title { max-width: 470px; font-size: clamp(35px, 10vw, 49px); } .desktop-break { display: none; } .hero-description { max-width: 390px; font-size: 13px; } .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; } .hero-primary { min-height: 42px; } .hero-emblem { top: auto; bottom: 105px; right: -4%; width: 290px; transform: none; opacity: .78; } .emblem-caption { bottom: 8%; } .hero-city { height: 27%; } .hero-bottom { min-height: 65px; } .hero-bottom p { margin-left: 15px; font-size: 9px; } .scroll-cue { gap: 8px; font-size: 8px; } }
+@media (max-width: 650px) { .emblem-core { transform:rotateY(-10deg) translateZ(28px); } .hero { min-height: 780px; padding-top: 60px; } .hero-inner { min-height: 720px; padding-top: 50px; } .hero-copy { width: 100%; padding: 0 0 245px; } .hero-eyebrow { max-width: 300px; font-size: 8px; line-height: 1.7; } .hero-title { max-width: 470px; font-size: clamp(35px, 10vw, 49px); } .desktop-break { display: none; } .hero-description { max-width: 390px; font-size: 13px; } .hero-actions { align-items: flex-start; flex-direction: column; gap: 18px; } .hero-primary { min-height: 42px; } .hero-emblem { top: auto; bottom: 105px; right: -4%; width: 290px; transform: none; opacity: .78; } .emblem-caption { bottom: 8%; } .hero-city { height: 27%; } .hero-bottom { min-height: 65px; } .hero-bottom p { margin-left: 15px; font-size: 9px; } .scroll-cue { gap: 8px; font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { .hero-copy, .hero-emblem, .emblem-core img, .emblem-ring, .scroll-cue i { animation: none !important; } }
 </style>

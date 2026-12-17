@@ -10,8 +10,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: "Inter Variable", sans-serif;
-  color: var(--ink);
-  background: var(--midnight);
+  color: var(--page-text);
+  background: var(--page-bg);
   -webkit-font-smoothing: antialiased;
 }
 body.menu-open { overflow: hidden; }

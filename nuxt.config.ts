@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'fr' },
+      htmlAttrs: { lang: 'fr', 'data-theme': 'dark' },
       titleTemplate: '%s — MONARQ',
       meta: [
         { charset: 'utf-8' },

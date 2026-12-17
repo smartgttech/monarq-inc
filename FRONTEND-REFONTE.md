@@ -36,3 +36,9 @@ npm run build
 ```
 
 Aucun code Django, endpoint métier ou fonctionnalité backend n’a été ajouté ou modifié.
+
+## Évolution cinématique — landing page
+- Le papillon MONARQ est présenté comme un emblème volumétrique en CSS 3D : profondeur, inclinaison, orbites, ombres portées et éclairages violet/corail.
+- Les animations restent CSS natives et respectent `prefers-reduced-motion`.
+- Le thème clair/sombre est maintenant global (`data-theme`) et mémorisé dans le cookie `monarq-theme`.
+- La base multilingue FR/EN est centralisée dans `app/composables/useSitePreferences.ts`. Le sélecteur de langue et les libellés de navigation/landing page sont actifs. Les traductions éditoriales des pages secondaires devront être ajoutées progressivement à ce dictionnaire avant activation complète de ces pages en anglais.
