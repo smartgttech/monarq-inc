@@ -95,15 +95,7 @@ img { max-width: 100%; display: block; }
   .button { width: 100%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-  .reveal { opacity: 1; transform: none; }
-}
+
 
 .hero { position: relative; min-height: 820px; overflow: hidden; padding-top: 92px; }
 .hero-grid { min-height: 650px; display: grid; grid-template-columns: 58% 42%; align-items: center; }

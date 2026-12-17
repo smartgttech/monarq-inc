@@ -20,5 +20,5 @@ button { background: none; border: 0; color: #d0c8d7; font-size: 12px; min-heigh
 .paused * { animation-play-state: paused; }
 @keyframes flap { 50% { transform: scaleX(.65); } }
 @keyframes float { 50% { transform: translateY(-12px); } }
-@media (prefers-reduced-motion: reduce) { svg, .wing { animation: none; } button { display: none; } }
+
 </style>

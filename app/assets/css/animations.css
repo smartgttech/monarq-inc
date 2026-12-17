@@ -8,4 +8,4 @@
 .page-enter-from { opacity: 0; transform: translateY(8px); }
 .page-leave-to { opacity: 0; transform: translateY(-5px); }
 .page-enter-from, .page-leave-to { opacity: 0; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .product-window { transition: transform .4s; } .product-card:hover .product-window { transform: perspective(800px) translateY(-10px); } }
+@media (hover: hover) { .product-window { transition: transform .4s; } .product-card:hover .product-window { transform: perspective(800px) translateY(-10px); } }

@@ -40,7 +40,7 @@ html[data-theme="dark"] .page-hero { color:var(--page-text); }
 html[data-theme="light"] .page-cta { color:var(--page-text); }
 html[data-theme="dark"] .page-cta { color:var(--page-text); }
 html[data-theme="light"] .mobile-menu nav a { border-color:rgba(255,255,255,.12); }
-@media (prefers-reduced-motion:reduce) { html,body { transition:none; } }
+
 html[data-theme="light"] .hero { color:#21152f; background:#f7f5f9; }
 html[data-theme="light"] .hero-atmosphere { background:radial-gradient(ellipse at 76% 46%,rgba(118,80,168,.22),transparent 42%),linear-gradient(180deg,#f7f5f9 0%,#e8e1ef 68%,#f7f5f9 100%); }
 html[data-theme="light"] .hero-eyebrow { color:#563875; }

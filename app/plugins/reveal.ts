@@ -1,8 +1,7 @@
 export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.directive('reveal', {
     mounted(el: HTMLElement) {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reducedMotion || !('IntersectionObserver' in window)) {
+      if (!('IntersectionObserver' in window)) {
         el.classList.add('is-visible')
         return
       }
