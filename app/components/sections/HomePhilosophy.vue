@@ -1,5 +1,5 @@
 <template>
-    <section class="section section-light philosophy">
+    <section id="notre-approche" class="section section-light philosophy">
       <div class="container philosophy-grid">
         <div v-reveal>
           <p class="eyebrow">Notre philosophie</p>

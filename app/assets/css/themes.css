@@ -1,5 +1,5 @@
 /* Le sélecteur clair/sombre est volontairement limité à la barre de navigation. */
-html[data-nav-theme="light"] .header { color: var(--ink); background: rgba(250,248,251,.92); border-bottom-color: rgba(33,21,47,.1); }
+html[data-nav-theme="light"] .header { color: var(--ink); background: rgba(250,248,251,.94); border-bottom-color: transparent; }
 html[data-nav-theme="light"] .header .nav-link { color: rgba(33,21,47,.72); }
 html[data-nav-theme="light"] .header .nav-link:hover,
 html[data-nav-theme="light"] .header .nav-link.is-active { color: var(--royal); }
