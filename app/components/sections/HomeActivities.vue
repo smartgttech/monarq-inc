@@ -164,8 +164,14 @@ function onLeave(event: PointerEvent) {
 .act-lead { margin: 10px 0 0; color: var(--a-muted); font-size: 13.5px; line-height: 1.6; }
 
 /* ───────────── Grille de cartes ───────────── */
-.act-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+/* Disposition « bento » : 1 grande carte verticale à gauche + 2 cartes horizontales empilées à droite.
+   Gap de 5 px. La hauteur s'adapte à l'écran pour que la section tienne dans 100vh. */
+.act-grid {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(min-content, 1fr)); gap: 5px;
+  min-height: clamp(440px, calc(100svh - 270px), 640px); margin: 0; padding: 0; list-style: none;
+}
 .act-grid > li { display: flex; }
+.act-grid > li:first-child { grid-row: 1 / span 2; }
 
 .card {
   --acc: #ff786e; --acc2: #7650a8;
@@ -194,6 +200,16 @@ function onLeave(event: PointerEvent) {
 }
 /* Balayage de lumière diagonal sur toute la scène (décalé d'une carte à l'autre) */
 .stage::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.11) 50%, transparent 62%); background-size: 300% 100%; background-position: 130% 0; animation: stage-sweep 8s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1.6s); }
+/* Grande carte (Products) : la scène occupe toute la hauteur disponible */
+.card-products .stage { flex: 1; height: auto; min-height: 240px; }
+.card-products .text { font-size: 21px; }
+/* Cartes compactes (Studio, Systems) : disposition horizontale */
+.card-studio, .card-systems { flex-direction: row; }
+.card-studio .stage, .card-systems .stage { flex: 0 0 46%; height: auto; min-height: 0; border-bottom: 0; border-right: 1px solid rgba(255,255,255,.08); }
+.card-studio .card-body, .card-systems .card-body { justify-content: center; padding: 18px 22px; gap: 8px; }
+.card-studio .text, .card-systems .text { font-size: 16.5px; }
+.card-studio .detail, .card-systems .detail { font-size: 12.5px; line-height: 1.55; }
+.card-studio .go, .card-systems .go { margin-top: 4px; min-height: 34px; padding-top: 4px; }
 .num { position: absolute; top: 14px; left: 16px; z-index: 4; color: rgba(255,226,222,.75); font-family: 'Manrope Variable', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 /* Cône de projecteur qui oscille doucement */
 .beam { position: absolute; top: -12%; left: 50%; width: 74%; height: 125%; translate: -50% 0; transform-origin: 50% 0; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,255,255,.26), transparent 78%); filter: blur(9px); mix-blend-mode: screen; opacity: .55; animation: beam-sway 9s ease-in-out infinite alternate; transition: opacity 1.4s ease calc(.4s + var(--d, 0) * .18s); }
@@ -268,8 +284,11 @@ function onLeave(event: PointerEvent) {
   /* Cartes empilées : la section dépasse alors naturellement la hauteur de l'écran */
   .act { align-items: flex-start; padding: 96px 0 56px; }
   .act-inner { width: min(calc(100% - 32px), var(--max-width)); }
-  .act-grid { grid-template-columns: 1fr; gap: 18px; max-width: 560px; margin-inline: auto; }
-  .stage { height: 220px; }
+  .act-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 5px; min-height: 0; max-width: 560px; margin-inline: auto; }
+  .act-grid > li:first-child { grid-row: auto; }
+  .card-studio, .card-systems { flex-direction: column; }
+  .card-products .stage, .card-studio .stage, .card-systems .stage { flex: none; height: 220px; min-height: 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .card-studio .card-body, .card-systems .card-body { justify-content: flex-start; padding: 22px 24px 24px; }
 }
 </style>
 

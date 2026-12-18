@@ -17,9 +17,17 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fr', 'data-theme': 'dark' },
       titleTemplate: '%s — MONARQ',
+      // Favicons : .ico (navigateurs anciens + crawlers), .svg (moderne, net à toutes les tailles), icône iOS, manifeste PWA
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' }
+      ],
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'application-name', content: 'MONARQ' },
         { name: 'theme-color', content: '#21152F' },
         { name: 'description', content: 'MONARQ conçoit des produits numériques, développe des solutions sur mesure et modernise les systèmes des organisations.' },
         { name: 'color-scheme', content: 'dark light' }

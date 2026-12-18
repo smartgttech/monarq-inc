@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Contacter MONARQ', description: 'Contactez MONARQ pour présenter votre projet, poser une question ou discuter d’une collaboration.' })
+useSeoMeta({ title: 'Nous contacter', description: 'Contactez MONARQ pour présenter votre projet, poser une question ou discuter d’une collaboration.' })
 const { pending, sent: submitted, error, send } = useLead()
 const form = reactive({ name:'', email:'', type:'Projet', message:'', website:'' })
 function submit(){ send({ ...form, mode: 'contact' }) }
