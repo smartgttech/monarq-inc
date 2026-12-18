@@ -121,20 +121,7 @@ img { max-width: 100%; display: block; }
 .hero-activities span { color: var(--coral); }
 
 
-.activities-section { background: #eeeaF2; }
 .section-heading { max-width: 900px; margin-bottom: 58px; }
-.activities-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.activity-card { min-height: 520px; display: flex; flex-direction: column; padding: 28px; border: 1px solid rgba(33,21,47,.11); border-radius: 16px; background: var(--off-white); transition: transform .28s ease, box-shadow .28s ease; }
-.activity-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(33,21,47,.1); }
-.activity-top { height: 210px; display: flex; justify-content: space-between; }
-.activity-top > span { color: var(--digital); font-family: "Manrope Variable"; font-size: 13px; }
-.activity-glyph { width: 145px; height: 145px; align-self: center; }
-.activity-glyph.products { border-radius: 50%; border: 22px solid var(--lavender); border-right-color: var(--coral); transform: rotate(-20deg); }
-.activity-glyph.studio { background: linear-gradient(135deg, transparent 50%, var(--digital) 50%), linear-gradient(45deg, var(--lavender) 50%, var(--royal) 50%); clip-path: polygon(20% 0,100% 0,80% 100%,0 100%); }
-.activity-glyph.systems { border: 1px solid var(--digital); transform: rotate(45deg); box-shadow: 26px 26px 0 var(--lavender), -26px -26px 0 rgba(255,120,110,.45); }
-.activity-card h3 { margin: auto 0 12px; font-size: 24px; letter-spacing: -.03em; }
-.activity-card p { color: #686070; line-height: 1.6; }
-.activity-card .activity-lead { color: var(--ink); font-size: 17px; font-weight: 600; }
 .text-link { margin-top: 20px; font-weight: 700; }
 
 .products-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 48px; }
@@ -190,8 +177,7 @@ img { max-width: 100%; display: block; }
   .hero-activities { height: 78px; width: calc(100% - 32px); }
   .hero-activities a { font-size: 9px; }
   .hero-activities a span { display: none; }
-  .activities-grid, .product-grid, .process-grid, .why-grid { grid-template-columns: 1fr; }
-  .activity-card { min-height: 460px; }
+  .product-grid, .process-grid, .why-grid { grid-template-columns: 1fr; }
   .products-heading { display: grid; gap: 24px; }
   .product-visual { height: 260px; }
   .expertise-grid { grid-template-columns: 1fr 1fr; }
@@ -333,8 +319,6 @@ body { font-size: 14px; }
   .page-hero { min-height: 440px; padding-top: 132px; padding-bottom: 60px; }
 }
 /* Ajustements ciblés des composants historiques pour garder une échelle cohérente. */
-.activity-card h3 { font-size: 20px; }
-.activity-card .activity-lead { font-size: 14px; }
 .product-info h3 { font-size: 22px; }
 .process-grid h3 { font-size: 18px; }
 .why-grid h3 { font-size: 19px; }

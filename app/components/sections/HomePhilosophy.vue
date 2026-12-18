@@ -341,14 +341,6 @@ const lineBWords = computed(() => c.value.lineB.split(' '))
   .story-item:not(:last-child)::after { top: auto; right: auto; bottom: -25px; left: calc(50% - 11px); }
   .story-item:not(:last-child)::before { top: auto; right: auto; bottom: -17px; left: calc(50% - 4px); transform: rotate(135deg); }
 }
-
-/* Accessibilité : mouvement réduit → états finaux immédiats, aucune transition */
-@media (prefers-reduced-motion: reduce) {
-  .word, .bar, .trend, .story-item, .ap-link { transition: none !important; }
-  .reveal:not(.is-visible) .word { opacity: 1; transform: none; }
-  .reveal:not(.is-visible) .bar { transform: none; }
-  .reveal:not(.is-visible) .trend { stroke-dashoffset: 0; }
-}
 </style>
 
 <!-- Mode clair : bloc NON scopé, car le compilateur CSS déplaçait les variables sur <html>
