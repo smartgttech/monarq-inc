@@ -1,16 +1,25 @@
 <script setup lang="ts">
+/** Fiche produit : hero principal + 3 points forts (liste ordonnée) + CTA. Bilingue FR/EN. */
 const route = useRoute()
+const { locale } = useSitePreferences()
 const product = products.find(p => p.slug === route.params.slug)
-if (!product) throw createError({ statusCode: 404, statusMessage: 'Produit introuvable', fatal: true })
-useSeoMeta({ title: product.name, description: product.text, ogTitle: product.name, ogDescription: product.text })
+if (!product) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
+const txt = computed(() => productCopy[locale.value][product.slug]!)
+const c = useCopy({
+  fr: { back: 'Tous les produits', adv: 'Plus-value', advTitle: 'Ce que ce produit apporte.', visit: 'Ouvrir la plateforme', ask: 'Nous interroger sur ce produit', domain: 'Domaine d’activité', note: 'UN PRODUIT MONARQ', talk: 'Un projet similaire ?' },
+  en: { back: 'All products', adv: 'Added value', advTitle: 'What this product brings.', visit: 'Open the platform', ask: 'Ask us about this product', domain: 'Field', note: 'A MONARQ PRODUCT', talk: 'A similar project?' }
+})
+useSeoMeta({ title: product.name, description: () => txt.value.text, ogTitle: product.name, ogDescription: () => txt.value.text })
+const ctas = computed(() => [
+  product.url ? { to: product.url, label: c.value.visit } : { to: '/contact', label: c.value.ask },
+  { to: '/demander-un-projet', label: c.value.talk, variant: 'ghost' as const }
+])
 </script>
+
 <template>
   <div v-if="product">
-    <section class="page-hero section-dark"><div class="container"><p>{{ product.status }}</p><h1 class="display">{{ product.name }}</h1><p class="lead">{{ product.text }}</p></div></section>
-    <section class="section section-light"><div class="container legal-copy">
-      <h2>Domaine d’activité</h2><p>{{ product.domain }}</p>
-      <a v-if="product.url" :href="product.url" class="button button-dark" rel="noopener">Ouvrir la plateforme</a>
-      <NuxtLink v-else to="/contact" class="button button-dark">Nous interroger sur ce produit</NuxtLink>
-    </div></section>
+    <PageHero :eyebrow="`${statusLabel[locale][product.status]} · ${txt.domain}`" :title="product.name" :description="txt.text" object="orb" :note="c.note" :back="{ to: '/produits', label: c.back }" :ctas="ctas" />
+    <NumberedRows :eyebrow="c.adv" :title="c.advTitle" :items="txt.points" tone="plain" />
+    <HomeCta />
   </div>
 </template>

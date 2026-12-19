@@ -1,10 +1,35 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'À propos', description: 'Découvrez la vision, la mission et la philosophie de MONARQ.' })
+/** À propos : hero principal (architecture landing) + vision/mission + valeurs en liste ordonnée. */
+const c = useCopy({
+  fr: {
+    seoTitle: 'À propos', seoDesc: 'Découvrez la vision, la mission et la philosophie de MONARQ.',
+    eyebrow: 'À propos', title: 'Une entreprise indépendante', accent: 'qui construit des technologies.',
+    lead: 'MONARQ conçoit ses propres produits et accompagne les organisations dans la transformation de leurs idées et systèmes.',
+    note: 'INDÉPENDANTS, EXIGEANTS', cta: 'Nous contacter', ctaB: 'Nos produits',
+    vision: 'Notre vision', visionT: 'Faire de la technologie un avantage clair, utile et durable.',
+    mission: 'Notre mission', missionT: 'Comprendre les problèmes réels, concevoir les bonnes solutions et les rendre évolutives.',
+    valuesEyebrow: 'Nos valeurs', valuesTitle: 'Ce qui guide chacune de nos décisions.',
+    values: [['Utilité', 'Chaque fonctionnalité doit servir un objectif réel.'], ['Exigence', 'Nous construisons pour la qualité, la fiabilité et le temps long.'], ['Clarté', 'Nous rendons les décisions complexes compréhensibles.'], ['Évolution', 'Nous concevons des systèmes capables de grandir.']]
+  },
+  en: {
+    seoTitle: 'About', seoDesc: 'Discover MONARQ’s vision, mission and philosophy.',
+    eyebrow: 'About', title: 'An independent company', accent: 'that builds technology.',
+    lead: 'MONARQ designs its own products and helps organisations turn their ideas and systems into something better.',
+    note: 'INDEPENDENT, DEMANDING', cta: 'Contact us', ctaB: 'Our products',
+    vision: 'Our vision', visionT: 'Make technology a clear, useful and lasting advantage.',
+    mission: 'Our mission', missionT: 'Understand real problems, design the right solutions and make them able to grow.',
+    valuesEyebrow: 'Our values', valuesTitle: 'What guides each of our decisions.',
+    values: [['Usefulness', 'Every feature must serve a real goal.'], ['Rigor', 'We build for quality, reliability and the long term.'], ['Clarity', 'We make complex decisions understandable.'], ['Evolution', 'We design systems that are able to grow.']]
+  }
+})
+useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
 </script>
+
 <template>
   <div>
-    <section class="page-hero section-dark"><div class="container" v-reveal><p class="eyebrow">À propos</p><h1 class="display">Une entreprise indépendante qui construit des technologies.</h1><p class="lead">MONARQ conçoit ses propres produits et accompagne les organisations dans la transformation de leurs idées et systèmes.</p></div></section>
-    <section class="section section-light"><div class="container about-grid"><article v-reveal><span>Notre vision</span><h2>Faire de la technologie un avantage clair, utile et durable.</h2></article><article v-reveal><span>Notre mission</span><h2>Comprendre les problèmes réels, concevoir les bonnes solutions et les rendre évolutives.</h2></article></div></section>
-    <section class="section section-lavender"><div class="container"><p class="eyebrow">Nos valeurs</p><div class="values-grid"><article v-reveal><strong>01</strong><h3>Utilité</h3><p>Chaque fonctionnalité doit servir un objectif réel.</p></article><article v-reveal><strong>02</strong><h3>Exigence</h3><p>Nous construisons pour la qualité, la fiabilité et le temps long.</p></article><article v-reveal><strong>03</strong><h3>Clarté</h3><p>Nous rendons les décisions complexes compréhensibles.</p></article><article v-reveal><strong>04</strong><h3>Évolution</h3><p>Nous concevons des systèmes capables de grandir.</p></article></div></div></section>
+    <PageHero :eyebrow="c.eyebrow" :title="c.title" :accent="c.accent" :description="c.lead" object="butterfly" :note="c.note"
+      :ctas="[{ to: '/contact', label: c.cta }, { to: '/produits', label: c.ctaB, variant: 'ghost' }]" />
+    <section class="section section-light"><div class="container about-grid"><article v-reveal><span>{{ c.vision }}</span><h2>{{ c.visionT }}</h2></article><article v-reveal="1"><span>{{ c.mission }}</span><h2>{{ c.missionT }}</h2></article></div></section>
+    <NumberedSteps :eyebrow="c.valuesEyebrow" :title="c.valuesTitle" :items="c.values" tone="deep" />
   </div>
 </template>

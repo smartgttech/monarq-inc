@@ -1,16 +1,52 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Nous contacter', description: 'Contactez MONARQ pour présenter votre projet, poser une question ou discuter d’une collaboration.' })
+/** Contact : hero principal + coordonnées + formulaire (bilingue). Envoi via useLead (API leads). */
+const { locale } = useSitePreferences()
+const c = useCopy({
+  fr: {
+    seoTitle: 'Nous contacter', seoDesc: 'Contactez MONARQ pour présenter votre projet, poser une question ou discuter d’une collaboration.',
+    eyebrow: 'Contact', title: 'Parlons de votre', accent: 'prochain défi.', lead: 'Un projet, une question, une idée de collaboration : écrivez-nous.', note: 'PARLONS-EN',
+    cta: 'Écrire un message', ctaB: 'Réserver une consultation',
+    info: 'Informations', infoTitle: 'Une équipe prête à comprendre votre besoin.', quote: 'Demander un devis', consult: 'Réserver une consultation', follow: 'Retrouvez-nous',
+    name: 'Nom', namePh: 'Votre nom', email: 'E-mail', emailPh: 'vous@entreprise.com', kind: 'Nature de la demande', kinds: ['Projet', 'Devis', 'Produit', 'Partenariat'],
+    message: 'Message', messagePh: 'Expliquez-nous votre besoin', consent: 'J’accepte que MONARQ utilise ces informations pour répondre à ma demande.', more: 'En savoir plus', send: 'Envoyer le message', sending: 'Envoi…',
+    okTitle: 'Message envoyé', okText: 'Nous vous répondrons dans les meilleurs délais.'
+  },
+  en: {
+    seoTitle: 'Contact us', seoDesc: 'Contact MONARQ to present your project, ask a question or discuss a collaboration.',
+    eyebrow: 'Contact', title: 'Let’s talk about your', accent: 'next challenge.', lead: 'A project, a question, an idea for collaboration: write to us.', note: 'LET’S TALK',
+    cta: 'Write a message', ctaB: 'Book a consultation',
+    info: 'Information', infoTitle: 'A team ready to understand your need.', quote: 'Request a quote', consult: 'Book a consultation', follow: 'Find us on',
+    name: 'Name', namePh: 'Your name', email: 'Email', emailPh: 'you@company.com', kind: 'Type of request', kinds: ['Project', 'Quote', 'Product', 'Partnership'],
+    message: 'Message', messagePh: 'Tell us about your need', consent: 'I agree that MONARQ may use this information to answer my request.', more: 'Learn more', send: 'Send message', sending: 'Sending…',
+    okTitle: 'Message sent', okText: 'We will get back to you as soon as possible.'
+  }
+})
+useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
 const { pending, sent: submitted, error, send } = useLead()
-const form = reactive({ name:'', email:'', type:'Projet', message:'', website:'' })
-function submit(){ send({ ...form, mode: 'contact' }) }
+const form = reactive({ name: '', email: '', type: 0, message: '', website: '' })
+// On envoie le libellé FR de la nature de demande (cohérent côté backend), quelle que soit la langue affichée
+const kindsFr = ['Projet', 'Devis', 'Produit', 'Partenariat']
+function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.value, mode: 'contact' }) }
 </script>
+
 <template>
   <div>
-    <section class="page-hero section-dark"><div class="container" v-reveal><p class="eyebrow">Contact</p><h1 class="display">Parlons de votre prochain défi.</h1></div></section>
-    <section class="section section-light"><div class="container contact-grid">
-      <aside v-reveal><p class="eyebrow">Informations</p><h2>Une équipe prête à comprendre votre besoin.</h2><a href="mailto:contact@monarq.com">contact@monarq.com</a><div class="contact-links"><NuxtLink to="/demander-un-devis">Demander un devis</NuxtLink><NuxtLink to="/consultation">Réserver une consultation</NuxtLink></div></aside>
-      <form v-if="!submitted" class="contact-form" v-reveal @submit.prevent="submit"><label>Nom<input v-model="form.name" required placeholder="Votre nom"></label><label>E-mail<input v-model="form.email" type="email" required placeholder="vous@entreprise.com"></label><label>Nature de la demande<select v-model="form.type"><option>Projet</option><option>Devis</option><option>Produit</option><option>Partenariat</option></select></label><label>Message<textarea v-model="form.message" required rows="6" placeholder="Expliquez-nous votre besoin"></textarea></label><label class="consent"><input type="checkbox" required><span>J’accepte que MONARQ utilise ces informations pour répondre à ma demande. <NuxtLink to="/confidentialite">En savoir plus</NuxtLink></span></label><input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap"><p v-if="error" role="alert" class="form-error">{{ error }}</p><button class="button button-dark" type="submit" :disabled="pending">Envoyer le message</button></form>
-      <div v-else class="form-success" v-reveal><span>✓</span><h2>Message envoyé</h2><p>Nous vous répondrons dans les meilleurs délais.</p></div>
+    <PageHero :eyebrow="c.eyebrow" :title="c.title" :accent="c.accent" :description="c.lead" object="orb" :note="c.note"
+      :ctas="[{ to: '#formulaire', label: c.cta }, { to: '/consultation', label: c.ctaB, variant: 'ghost' }]" />
+    <section id="formulaire" class="section section-light"><div class="container contact-grid">
+      <aside v-reveal><p class="eyebrow">{{ c.info }}</p><h2>{{ c.infoTitle }}</h2><a :href="`mailto:${site.email}`">{{ site.email }}</a>
+        <div class="contact-links"><NuxtLink to="/demander-un-devis">{{ c.quote }}</NuxtLink><NuxtLink to="/consultation">{{ c.consult }}</NuxtLink><a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></div></aside>
+      <form v-if="!submitted" class="contact-form" v-reveal="1" @submit.prevent="submit">
+        <label>{{ c.name }}<input v-model="form.name" required :placeholder="c.namePh" autocomplete="name"></label>
+        <label>{{ c.email }}<input v-model="form.email" type="email" required :placeholder="c.emailPh" autocomplete="email"></label>
+        <label>{{ c.kind }}<select v-model="form.type"><option v-for="(k, i) in c.kinds" :key="k" :value="i">{{ k }}</option></select></label>
+        <label>{{ c.message }}<textarea v-model="form.message" required rows="6" :placeholder="c.messagePh" /></label>
+        <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <NuxtLink to="/confidentialite">{{ c.more }}</NuxtLink></span></label>
+        <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <p v-if="error" role="alert" class="form-error">{{ error }}</p>
+        <button class="button button-dark" type="submit" :disabled="pending">{{ pending ? c.sending : c.send }}</button>
+      </form>
+      <div v-else class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p></div>
     </div></section>
   </div>
 </template>

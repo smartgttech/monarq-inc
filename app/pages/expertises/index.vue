@@ -1,85 +1,80 @@
 <script setup lang="ts">
-const domains = [
-  { number: '01', name: 'MONARQ Products', slug: 'products', promise: 'Créer ce qui n’existe pas encore.', text: 'Nous imaginons et faisons grandir nos propres produits numériques. Chaque produit part d’un usage concret, évolue avec ses utilisateurs et s’inscrit dans la durée.', capabilities: ['SaaS et plateformes', 'Logiciels métier', 'Produits spécialisés'], outcome: 'Des produits utiles, cohérents et prêts à évoluer.', accent: 'products' },
-  { number: '02', name: 'MONARQ Studio', slug: 'studio', promise: 'Donner une forme solide aux idées.', text: 'Nous accompagnons les organisations de la première intuition jusqu’à la mise en production : stratégie, expérience, architecture et développement.', capabilities: ['Stratégie produit et MVP', 'UX/UI et développement', 'Architecture et intégration'], outcome: 'Un produit numérique clair, fiable et exploitable.', accent: 'studio' },
-  { number: '03', name: 'MONARQ Systems', slug: 'systems', promise: 'Faire mieux fonctionner l’existant.', text: 'Nous connectons les outils, simplifions les opérations et modernisons les fondations techniques pour rendre les organisations plus efficaces.', capabilities: ['Automatisation et IA', 'API et intégrations', 'Données, cloud et modernisation'], outcome: 'Des systèmes connectés, maîtrisés et évolutifs.', accent: 'systems' }
-]
-const method = [
-  { number: '01', title: 'Écouter', text: 'Comprendre le contexte, les utilisateurs, les contraintes et le résultat attendu.' },
-  { number: '02', title: 'Clarifier', text: 'Définir la bonne réponse avant de choisir la technologie.' },
-  { number: '03', title: 'Construire', text: 'Avancer par étapes, avec des choix explicites et une qualité vérifiable.' },
-  { number: '04', title: 'Faire grandir', text: 'Mesurer, ajuster et accompagner la solution après son lancement.' }
-]
-useSeoMeta({
-  title: 'Nos expertises — Products, Studio & Systems',
-  description: 'Découvrez les trois domaines MONARQ : création de produits numériques, développement de solutions sur mesure et modernisation des systèmes.',
-  ogTitle: 'Les expertises MONARQ',
-  ogDescription: 'Trois domaines complémentaires pour concevoir, construire et faire évoluer les technologies qui comptent.'
+/** Expertises : hero principal, 3 domaines (liens vers les pages Products/Studio/Systems), méthode, CTA final. */
+const c = useCopy({
+  fr: {
+    seoTitle: 'Nos expertises — Products, Studio & Systems', seoDesc: 'Découvrez les trois domaines MONARQ : création de produits numériques, développement de solutions sur mesure et modernisation des systèmes.',
+    eyebrow: 'Ce que nous faisons', title: 'Trois expertises.', accent: 'Une même exigence.',
+    lead: 'Une idée devient un produit. Un produit s’intègre à une organisation. Un système bien pensé lui permet d’aller plus loin. MONARQ intervient à chaque étape de cette trajectoire.',
+    note: 'TROIS EXPERTISES · UNE EXIGENCE', explore: 'Explorer nos domaines', talk: 'Parler de votre projet',
+    headEyebrow: 'Nos domaines d’intervention', headTitle: 'De la première idée à l’écosystème complet.', headIntro: 'Chaque domaine répond à un enjeu différent. Ensemble, ils forment une approche continue de la transformation numérique.',
+    kicker: 'Explorer ce domaine', covers: 'Ce que cela couvre',
+    domains: [
+      { slug: 'products', name: 'MONARQ Products', promise: 'Créer ce qui n’existe pas encore.', text: 'Nous imaginons et faisons grandir nos propres produits numériques. Chaque produit part d’un usage concret, évolue avec ses utilisateurs et s’inscrit dans la durée.', caps: ['SaaS et plateformes', 'Logiciels métier', 'Produits spécialisés'], outcome: 'Des produits utiles, cohérents et prêts à évoluer.' },
+      { slug: 'studio', name: 'MONARQ Studio', promise: 'Donner une forme solide aux idées.', text: 'Nous accompagnons les organisations de la première intuition jusqu’à la mise en production : stratégie, expérience, architecture et développement.', caps: ['Stratégie produit et MVP', 'UX/UI et développement', 'Architecture et intégration'], outcome: 'Un produit numérique clair, fiable et exploitable.' },
+      { slug: 'systems', name: 'MONARQ Systems', promise: 'Faire mieux fonctionner l’existant.', text: 'Nous connectons les outils, simplifions les opérations et modernisons les fondations techniques pour rendre les organisations plus efficaces.', caps: ['Automatisation et IA', 'API et intégrations', 'Données, cloud et modernisation'], outcome: 'Des systèmes connectés, maîtrisés et évolutifs.' }
+    ],
+    methodEyebrow: 'Notre manière d’avancer', methodTitle: 'Pas de technologie pour la technologie.',
+    method: [['Écouter', 'Comprendre le contexte, les utilisateurs, les contraintes et le résultat attendu.'], ['Clarifier', 'Définir la bonne réponse avant de choisir la technologie.'], ['Construire', 'Avancer par étapes, avec des choix explicites et une qualité vérifiable.'], ['Faire grandir', 'Mesurer, ajuster et accompagner la solution après son lancement.']]
+  },
+  en: {
+    seoTitle: 'Our expertise — Products, Studio & Systems', seoDesc: 'Discover MONARQ’s three disciplines: building digital products, developing tailor-made solutions and modernising systems.',
+    eyebrow: 'What we do', title: 'Three disciplines.', accent: 'One standard.',
+    lead: 'An idea becomes a product. A product fits into an organisation. A well-designed system lets it go further. MONARQ is involved at every step of that journey.',
+    note: 'THREE DISCIPLINES · ONE STANDARD', explore: 'Explore our disciplines', talk: 'Talk about your project',
+    headEyebrow: 'Where we work', headTitle: 'From the first idea to the complete ecosystem.', headIntro: 'Each discipline answers a different challenge. Together they form a continuous approach to digital transformation.',
+    kicker: 'Explore this discipline', covers: 'What it covers',
+    domains: [
+      { slug: 'products', name: 'MONARQ Products', promise: 'Create what doesn’t exist yet.', text: 'We imagine and grow our own digital products. Each product starts from a real use, evolves with its users and is built to last.', caps: ['SaaS and platforms', 'Business software', 'Specialised products'], outcome: 'Useful, coherent products ready to evolve.' },
+      { slug: 'studio', name: 'MONARQ Studio', promise: 'Give ideas a solid shape.', text: 'We support organisations from the first intuition to production: strategy, experience, architecture and development.', caps: ['Product strategy and MVP', 'UX/UI and development', 'Architecture and integration'], outcome: 'A clear, reliable, usable digital product.' },
+      { slug: 'systems', name: 'MONARQ Systems', promise: 'Make what exists work better.', text: 'We connect tools, simplify operations and modernise technical foundations to make organisations more efficient.', caps: ['Automation and AI', 'APIs and integrations', 'Data, cloud and modernisation'], outcome: 'Connected, controlled, scalable systems.' }
+    ],
+    methodEyebrow: 'How we move forward', methodTitle: 'No technology for technology’s sake.',
+    method: [['Listen', 'Understand the context, the users, the constraints and the expected result.'], ['Clarify', 'Define the right answer before choosing the technology.'], ['Build', 'Move step by step, with explicit choices and verifiable quality.'], ['Grow', 'Measure, adjust and support the solution after launch.']]
+  }
 })
+useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc, ogTitle: () => c.value.seoTitle, ogDescription: () => c.value.seoDesc })
 </script>
 
 <template>
   <div class="expertise-page">
-    <section class="page-hero section-dark expertise-hero">
-      <div class="container" v-reveal>
-        <p class="eyebrow">Ce que nous faisons</p>
-        <h1 class="display">Trois expertises.<br><span class="text-accent">Une même exigence.</span></h1>
-        <p class="lead">Une idée devient un produit. Un produit s’intègre à une organisation. Un système bien pensé lui permet d’aller plus loin. MONARQ intervient à chaque étape de cette trajectoire.</p>
-        <a class="hero-scroll" href="#domaines">Explorer nos domaines <Icon name="mdi:arrow-down" size="16" /></a>
-      </div>
-      <div class="expertise-hero-mark" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div>
-    </section>
+    <PageHero :eyebrow="c.eyebrow" :title="c.title" :accent="c.accent" :description="c.lead" object="prism" :note="c.note"
+      :ctas="[{ to: '#domaines', label: c.explore }, { to: '/demander-un-projet', label: c.talk, variant: 'ghost' }]" />
 
     <section id="domaines" class="section section-light domains-section">
       <div class="container">
         <div class="section-heading" v-reveal>
-          <p class="eyebrow">Nos domaines d’intervention</p>
-          <h2 class="section-title">De la première idée<br>à l’écosystème complet.</h2>
-          <p class="section-intro">Chaque domaine répond à un enjeu différent. Ensemble, ils forment une approche continue de la transformation numérique.</p>
+          <p class="eyebrow">{{ c.headEyebrow }}</p>
+          <h2 class="section-title">{{ c.headTitle }}</h2>
+          <p class="section-intro">{{ c.headIntro }}</p>
         </div>
-        <div class="domain-list">
-          <article v-for="domain in domains" :key="domain.slug" class="domain-card" :class="`domain-${domain.accent}`" v-reveal>
-            <div class="domain-index">{{ domain.number }} <span> / 03</span></div>
+        <ol class="domain-list">
+          <li v-for="(d, i) in c.domains" :key="d.slug" class="domain-card" v-reveal="i">
+            <div class="domain-index">{{ String(i + 1).padStart(2, '0') }} <span> / 03</span></div>
             <div class="domain-main">
-              <p class="domain-kicker">{{ domain.name }}</p>
-              <h3>{{ domain.promise }}</h3>
-              <p class="domain-description">{{ domain.text }}</p>
-              <NuxtLink :to="`/expertises/${domain.slug}`" class="text-link">Explorer ce domaine <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
+              <p class="domain-kicker">{{ d.name }}</p>
+              <h3>{{ d.promise }}</h3>
+              <p class="domain-description">{{ d.text }}</p>
+              <NuxtLink :to="`/expertises/${d.slug}`" class="text-link">{{ c.kicker }} <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
             </div>
             <div class="domain-aside">
-              <span class="aside-label">Ce que cela couvre</span>
-              <ul><li v-for="item in domain.capabilities" :key="item">{{ item }}</li></ul>
-              <p class="domain-outcome">{{ domain.outcome }}</p>
+              <span class="aside-label">{{ c.covers }}</span>
+              <ul><li v-for="item in d.caps" :key="item">{{ item }}</li></ul>
+              <p class="domain-outcome">{{ d.outcome }}</p>
             </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section section-lavender method-section">
-      <div class="container">
-        <div class="method-heading" v-reveal><p class="eyebrow">Notre manière d’avancer</p><h2 class="section-title">Pas de technologie<br>pour la technologie.</h2><p class="section-intro">Nous partons du problème, pas d’une solution préfabriquée. La méthode s’adapte au contexte, mais l’exigence reste la même.</p></div>
-        <ol class="method-timeline"><li v-for="step in method" :key="step.number" v-reveal><span>{{ step.number }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></li></ol>
-      </div>
-    </section>
-
-    <section class="section section-dark expertise-cta">
-      <div class="container expertise-cta-inner" v-reveal><div><p class="eyebrow">La suite commence ici</p><h2 class="section-title">Vous avez un défi.<br>Construisons la réponse.</h2><p class="lead">Présentez-nous votre contexte. Nous vous aiderons à identifier le bon point de départ.</p></div><NuxtLink to="/demander-un-projet" class="button button-primary">Parler de votre projet <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink></div>
-    </section>
+    <NumberedSteps :eyebrow="c.methodEyebrow" :title="c.methodTitle" :items="c.method" tone="deep" />
+    <HomeCta />
   </div>
 </template>
 
 <style scoped>
-.expertise-hero { min-height: 610px; padding-top: 190px; padding-bottom: 90px; position: relative; overflow: hidden; }
-.expertise-hero .container { position: relative; z-index: 1; max-width: 1120px; }
-.expertise-hero .display { max-width: 920px; font-size: clamp(42px, 6.2vw, 76px); }
-.text-accent { color: var(--coral); }
-.expertise-hero .lead { max-width: 690px; margin-top: 25px; font-size: 16px; }
-.hero-scroll { display: inline-flex; align-items: center; gap: 10px; margin-top: 38px; color: #e9e1ee; font-size: 11px; font-weight: 700; }
-.expertise-hero-mark { position: absolute; right: max(6vw, calc((100vw - 1440px)/2)); bottom: 65px; display: flex; gap: 10px; opacity: .15; font-size: clamp(36px, 5vw, 72px); font-weight: 800; letter-spacing: -.08em; }
 .section-heading { max-width: 780px; margin-bottom: 54px; }
 .section-intro { max-width: 620px; margin-top: 18px; color: #6d6373; font-size: 14px; line-height: 1.8; }
-.domain-list { border-top: 1px solid rgba(33,21,47,.16); }
+.domain-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(33,21,47,.16); }
 .domain-card { display: grid; grid-template-columns: 100px minmax(0,1.25fr) minmax(220px,.75fr); gap: 35px; padding: 42px 0; border-bottom: 1px solid rgba(33,21,47,.16); }
 .domain-index { color: var(--digital); font-size: 12px; font-weight: 750; }
 .domain-index span { color: #9c93a2; }
@@ -92,18 +87,6 @@ useSeoMeta({
 .domain-aside li { color: #51475a; font-size: 12px; }
 .domain-aside li::before { content: '↗'; margin-right: 9px; color: var(--coral); }
 .domain-outcome { margin: 24px 0 0; color: #83778d; font-size: 11px; line-height: 1.65; }
-.method-section .container { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; }
-.method-heading .section-intro { max-width: 430px; }
-.method-timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.method-timeline li { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(33,21,47,.14); }
-.method-timeline li:first-child { padding-top: 0; }
-.method-timeline li > span { color: var(--digital); font-size: 11px; font-weight: 800; }
-.method-timeline h3 { margin: 0 0 6px; font-size: 18px; }
-.method-timeline p { max-width: 430px; margin: 0; color: #665d6c; font-size: 12px; line-height: 1.75; }
-.expertise-cta-inner { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
-.expertise-cta .section-title { font-size: clamp(34px, 4vw, 52px); }
-.expertise-cta .lead { max-width: 530px; margin-top: 18px; font-size: 14px; }
-.expertise-cta .button { flex: 0 0 auto; width: auto; }
-@media (max-width: 800px) { .domain-card { grid-template-columns: 45px 1fr; gap: 18px; } .domain-aside { grid-column: 2; } .method-section .container { grid-template-columns: 1fr; gap: 40px; } }
-@media (max-width: 600px) { .expertise-hero { min-height: 570px; padding-top: 150px; } .expertise-hero .display { font-size: clamp(39px, 11vw, 56px); } .expertise-hero-mark { right: 20px; bottom: 28px; } .domain-card { padding: 30px 0; } .domain-main h3 { font-size: 26px; } .expertise-cta-inner { align-items: stretch; flex-direction: column; } }
+@media (max-width: 800px) { .domain-card { grid-template-columns: 45px 1fr; gap: 18px; } .domain-aside { grid-column: 2; } }
+@media (max-width: 600px) { .domain-card { padding: 30px 0; } .domain-main h3 { font-size: 26px; } }
 </style>

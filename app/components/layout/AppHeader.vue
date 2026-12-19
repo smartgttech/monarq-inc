@@ -1,15 +1,19 @@
 <script setup lang="ts">
 const route = useRoute()
-const { t } = useSitePreferences()
+const { t, locale } = useSitePreferences()
 const menuOpen = ref(false)
 const expertisesOpen = ref(false)
 const header = ref<HTMLElement | null>(null)
 
-const expertiseLinks = [
-  { to: '/expertises/products', title: 'MONARQ Products', description: 'Des produits numériques pensés pour durer.', number: '01' },
-  { to: '/expertises/studio', title: 'MONARQ Studio', description: 'De l’idée au produit prêt à grandir.', number: '02' },
-  { to: '/expertises/systems', title: 'MONARQ Systems', description: 'Des systèmes plus intelligents et connectés.', number: '03' }
-]
+// Descriptions du menu Expertises : FR/EN (les noms de marque restent identiques)
+const expertiseLinks = computed(() => {
+  const fr = locale.value === 'fr'
+  return [
+    { to: '/expertises/products', title: 'MONARQ Products', description: fr ? 'Des produits numériques pensés pour durer.' : 'Digital products built to last.', number: '01' },
+    { to: '/expertises/studio', title: 'MONARQ Studio', description: fr ? 'De l’idée au produit prêt à grandir.' : 'From idea to a product ready to grow.', number: '02' },
+    { to: '/expertises/systems', title: 'MONARQ Systems', description: fr ? 'Des systèmes plus intelligents et connectés.' : 'Smarter, connected systems.', number: '03' }
+  ]
+})
 
 watch(() => route.fullPath, () => {
   menuOpen.value = false
@@ -39,7 +43,7 @@ function handleDropdownFocusOut(event: FocusEvent) {
 <template>
   <header ref="header" class="header" @keydown.esc="closeMenu">
     <div class="container nav-wrap">
-      <NuxtLink to="/" class="brand" aria-label="MONARQ — Accueil" @click="closeMenu">
+      <NuxtLink to="/" class="brand" :aria-label="locale === 'fr' ? 'MONARQ — Accueil' : 'MONARQ — Home'" @click="closeMenu">
         <img class="brand-symbol" src="/brand/monarq-butterfly.svg" alt="" width="34" height="30" fetchpriority="high">
         <span>MONARQ</span>
       </NuxtLink>
@@ -85,7 +89,7 @@ function handleDropdownFocusOut(event: FocusEvent) {
       <div v-if="menuOpen" id="mobile-navigation" class="mobile-menu">
         <nav  :aria-label="t.mobileNav">
           <NuxtLink to="/" exact-active-class="is-active" @click="closeMenu">{{ t.home }}</NuxtLink>
-          <NuxtLink to="/expertises" @click="closeMenu">Expertises <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
+          <NuxtLink to="/expertises" @click="closeMenu">{{ t.expertise }} <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
           <NuxtLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" class="sub" @click="closeMenu">{{ item.title }}</NuxtLink>
           <NuxtLink to="/services" @click="closeMenu">{{ t.services }}</NuxtLink>
           <NuxtLink to="/produits" @click="closeMenu">{{ t.products }}</NuxtLink>

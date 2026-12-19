@@ -1,2 +1,21 @@
-// Laisser vide tant que non confirmé : le footer masque les champs vides
-export const site = { email: 'contact@monarq.com', location: '', socials: [] as { name: string; url: string; icon: string }[] }
+/**
+ * Informations publiques de MONARQ — source unique (footer, contact, pages légales, SEO).
+ * Les champs « À COMPLÉTER » seront remplacés dès que la société sera immatriculée
+ * et que le nom de domaine propre sera acheté.
+ */
+export const site = {
+  name: 'MONARQ',
+  legalName: 'MONARQ Inc.',
+  email: 'hosjosplatform@gmail.com',
+  location: { fr: 'Bekoko, Littoral, Cameroun', en: 'Bekoko, Littoral, Cameroon' },
+  // Domaine provisoire (Vercel) : à remplacer par le domaine propre
+  domain: 'monarq-inc.vercel.app',
+  host: 'Vercel Inc.',
+  registration: '[À COMPLÉTER : numéro d’immatriculation]',
+  socials: [
+    { name: 'Facebook', url: 'https://web.facebook.com/profile.php?id=61597658520652', icon: 'mdi:facebook' },
+    // wa.me exige l'indicatif pays sans « + » : 237 = Cameroun
+    { name: 'WhatsApp', url: 'https://wa.me/237686852808', icon: 'mdi:whatsapp' }
+    // Instagram : à ajouter quand le compte existera
+  ] as { name: string; url: string; icon: string }[]
+}

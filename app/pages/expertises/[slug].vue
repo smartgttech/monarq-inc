@@ -1,49 +1,64 @@
 <script setup lang="ts">
+/**
+ * Pages MONARQ Products / Studio / Systems : traitées comme des landing pages.
+ * Même palette et mêmes briques que l'accueil : hero principal (objet propre à chaque activité),
+ * conviction, compétences, méthode en liste ordonnée, engagements, CTA final plein écran.
+ * Contenu bilingue FR/EN par activité.
+ */
 const route = useRoute()
-const pages: Record<string, { title: string; promise: string; text: string; intro: string; items: string[]; steps: { title: string; text: string }[]; result: string }> = {
-  products: { title: 'MONARQ Products', promise: 'Créer des produits numériques qui répondent à de vrais usages.', text: 'Nous imaginons, concevons et exploitons nos propres produits numériques.', intro: 'Un produit ne commence pas par une liste de fonctionnalités. Il commence par un besoin récurrent, une friction à supprimer ou une possibilité à rendre accessible.', items: ['SaaS et plateformes', 'Logiciels métier', 'Outils de productivité', 'Solutions de réservation', 'Technologies spécialisées', 'Écosystèmes numériques'], steps: [{ title: 'Repérer', text: 'Identifier un problème concret et vérifier qu’il mérite une réponse.' }, { title: 'Valider', text: 'Confronter l’idée aux usages et définir une première proposition de valeur.' }, { title: 'Lancer', text: 'Construire un produit cohérent, mesurable et prêt à être utilisé.' }, { title: 'Améliorer', text: 'Faire évoluer le produit à partir des retours et des usages réels.' }], result: 'Des produits utiles, maintenables et conçus pour progresser.' },
-  studio: { title: 'MONARQ Studio', promise: 'Passer d’une vision à un produit numérique concret.', text: 'Nous accompagnons les organisations dans la conception et le développement de solutions sur mesure.', intro: 'Une bonne idée a besoin d’un cadre, d’une expérience claire et d’une architecture solide. Studio réunit ces compétences pour transformer une intention en produit exploitable.', items: ['Discovery et cadrage produit', 'Conception UX/UI', 'Prototypage et MVP', 'Développement frontend', 'Développement backend et API', 'Architecture applicative', 'Intégration de services', 'Maintenance évolutive'], steps: [{ title: 'Cadrer', text: 'Aligner les objectifs, les utilisateurs, le périmètre et les contraintes.' }, { title: 'Concevoir', text: 'Structurer les parcours et prototyper les expériences essentielles.' }, { title: 'Développer', text: 'Construire par étapes, tester et documenter les décisions.' }, { title: 'Mettre en service', text: 'Préparer le lancement et organiser les évolutions.' }], result: 'Un produit adapté au contexte métier, sans complexité inutile.' },
-  systems: { title: 'MONARQ Systems', promise: 'Connecter, simplifier et faire évoluer les systèmes.', text: 'Nous modernisons les fondations numériques et fluidifions les opérations des organisations.', intro: 'Les outils isolés, les tâches répétitives et les systèmes vieillissants freinent la croissance. Systems aide à rendre l’ensemble plus cohérent, plus lisible et plus efficace.', items: ['Automatisation des processus', 'Intelligence artificielle appliquée', 'API et interopérabilité', 'Architecture et modernisation', 'Données et intégration', 'Cloud et infrastructure', 'Sécurité applicative'], steps: [{ title: 'Cartographier', text: 'Comprendre les outils, les flux de données et les points de friction.' }, { title: 'Prioriser', text: 'Identifier les améliorations qui apportent une valeur mesurable.' }, { title: 'Connecter', text: 'Intégrer les services et automatiser les opérations ciblées.' }, { title: 'Maîtriser', text: 'Documenter, surveiller et faire évoluer les systèmes.' }], result: 'Un environnement numérique mieux connecté, plus fiable et évolutif.' }
+const { locale } = useSitePreferences()
+type Page = { title: string; promise: string; accent: string; text: string; intro: string; items: string[]; steps: string[][]; result: string; commitments: string[][]; note: string }
+const content: Record<'fr' | 'en', Record<string, Page>> = {
+  fr: {
+    products: { title: 'MONARQ Products', promise: 'Créer des produits numériques', accent: 'qui répondent à de vrais usages.', note: 'PRODUITS CONÇUS POUR DURER', text: 'Nous imaginons, concevons et exploitons nos propres produits numériques.', intro: 'Un produit ne commence pas par une liste de fonctionnalités. Il commence par un besoin récurrent, une friction à supprimer ou une possibilité à rendre accessible.', items: ['SaaS et plateformes', 'Logiciels métier', 'Outils de productivité', 'Solutions de réservation', 'Technologies spécialisées', 'Écosystèmes numériques'], steps: [['Repérer', 'Identifier un problème concret et vérifier qu’il mérite une réponse.'], ['Valider', 'Confronter l’idée aux usages et définir une première proposition de valeur.'], ['Lancer', 'Construire un produit cohérent, mesurable et prêt à être utilisé.'], ['Améliorer', 'Faire évoluer le produit à partir des retours et des usages réels.']], result: 'Des produits utiles, maintenables et conçus pour progresser.', commitments: [['Utilité d’abord', 'Un produit n’existe que s’il résout un problème réel.'], ['Qualité dans la durée', 'Nous exploitons nos produits : nous les construisons pour qu’ils tiennent.'], ['Écoute des usages', 'Les retours des utilisateurs orientent chaque évolution.']] },
+    studio: { title: 'MONARQ Studio', promise: 'Passer d’une vision', accent: 'à un produit numérique concret.', note: 'DE L’IDÉE AU PRODUIT', text: 'Nous accompagnons les organisations dans la conception et le développement de solutions sur mesure.', intro: 'Une bonne idée a besoin d’un cadre, d’une expérience claire et d’une architecture solide. Studio réunit ces compétences pour transformer une intention en produit exploitable.', items: ['Discovery et cadrage produit', 'Conception UX/UI', 'Prototypage et MVP', 'Développement frontend', 'Développement backend et API', 'Architecture applicative', 'Intégration de services', 'Maintenance évolutive'], steps: [['Cadrer', 'Aligner les objectifs, les utilisateurs, le périmètre et les contraintes.'], ['Concevoir', 'Structurer les parcours et prototyper les expériences essentielles.'], ['Développer', 'Construire par étapes, tester et documenter les décisions.'], ['Mettre en service', 'Préparer le lancement et organiser les évolutions.']], result: 'Un produit adapté au contexte métier, sans complexité inutile.', commitments: [['Un interlocuteur, une vision', 'Stratégie, design et développement restent connectés du début à la fin.'], ['Des livraisons progressives', 'Vous voyez avancer le produit, étape après étape.'], ['Un code qui vous appartient', 'Architecture claire et décisions documentées pour pouvoir évoluer.']] },
+    systems: { title: 'MONARQ Systems', promise: 'Connecter, simplifier', accent: 'et faire évoluer les systèmes.', note: 'DES SYSTÈMES CONNECTÉS', text: 'Nous modernisons les fondations numériques et fluidifions les opérations des organisations.', intro: 'Les outils isolés, les tâches répétitives et les systèmes vieillissants freinent la croissance. Systems aide à rendre l’ensemble plus cohérent, plus lisible et plus efficace.', items: ['Automatisation des processus', 'Intelligence artificielle appliquée', 'API et interopérabilité', 'Architecture et modernisation', 'Données et intégration', 'Cloud et infrastructure', 'Sécurité applicative'], steps: [['Cartographier', 'Comprendre les outils, les flux de données et les points de friction.'], ['Prioriser', 'Identifier les améliorations qui apportent une valeur mesurable.'], ['Connecter', 'Intégrer les services et automatiser les opérations ciblées.'], ['Maîtriser', 'Documenter, surveiller et faire évoluer les systèmes.']], result: 'Un environnement numérique mieux connecté, plus fiable et évolutif.', commitments: [['Des gains mesurables', 'Nous priorisons ce qui fait gagner du temps ou réduit les erreurs.'], ['Une transition maîtrisée', 'Moderniser sans interrompre l’activité de l’organisation.'], ['Des systèmes documentés', 'Chaque intégration est expliquée, surveillée et maintenable.']] }
+  },
+  en: {
+    products: { title: 'MONARQ Products', promise: 'Build digital products', accent: 'that answer real uses.', note: 'PRODUCTS BUILT TO LAST', text: 'We imagine, design and operate our own digital products.', intro: 'A product does not start with a list of features. It starts with a recurring need, a friction to remove or a possibility to make accessible.', items: ['SaaS and platforms', 'Business software', 'Productivity tools', 'Booking solutions', 'Specialised technologies', 'Digital ecosystems'], steps: [['Spot', 'Identify a concrete problem and check that it deserves an answer.'], ['Validate', 'Test the idea against real uses and define a first value proposition.'], ['Launch', 'Build a coherent, measurable product that is ready to use.'], ['Improve', 'Evolve the product based on feedback and real usage.']], result: 'Useful, maintainable products designed to improve.', commitments: [['Usefulness first', 'A product only exists if it solves a real problem.'], ['Quality over time', 'We operate our products: we build them to last.'], ['Listening to usage', 'User feedback guides every evolution.']] },
+    studio: { title: 'MONARQ Studio', promise: 'Move from a vision', accent: 'to a concrete digital product.', note: 'FROM IDEA TO PRODUCT', text: 'We support organisations in designing and building tailor-made solutions.', intro: 'A good idea needs a frame, a clear experience and a solid architecture. Studio brings these skills together to turn an intention into a usable product.', items: ['Product discovery and scoping', 'UX/UI design', 'Prototyping and MVP', 'Frontend development', 'Backend and API development', 'Application architecture', 'Service integration', 'Evolving maintenance'], steps: [['Scope', 'Align goals, users, scope and constraints.'], ['Design', 'Structure the journeys and prototype the essential experiences.'], ['Build', 'Develop step by step, test and document decisions.'], ['Go live', 'Prepare the launch and organise what comes next.']], result: 'A product adapted to your business context, with no needless complexity.', commitments: [['One partner, one vision', 'Strategy, design and development stay connected from start to finish.'], ['Progressive delivery', 'You see the product move forward, step after step.'], ['Code you can build on', 'Clear architecture and documented decisions so it can evolve.']] },
+    systems: { title: 'MONARQ Systems', promise: 'Connect, simplify', accent: 'and evolve your systems.', note: 'CONNECTED SYSTEMS', text: 'We modernise digital foundations and make organisations’ operations smoother.', intro: 'Isolated tools, repetitive tasks and ageing systems hold growth back. Systems helps make the whole more coherent, readable and efficient.', items: ['Process automation', 'Applied artificial intelligence', 'APIs and interoperability', 'Architecture and modernisation', 'Data and integration', 'Cloud and infrastructure', 'Application security'], steps: [['Map', 'Understand the tools, data flows and friction points.'], ['Prioritise', 'Identify the improvements that bring measurable value.'], ['Connect', 'Integrate services and automate targeted operations.'], ['Control', 'Document, monitor and evolve the systems.']], result: 'A better connected, more reliable and scalable digital environment.', commitments: [['Measurable gains', 'We prioritise what saves time or reduces errors.'], ['A controlled transition', 'Modernise without interrupting the organisation’s activity.'], ['Documented systems', 'Every integration is explained, monitored and maintainable.']] }
+  }
 }
-const slug = computed(() => String(route.params.slug))
-const page = computed(() => pages[slug.value])
-if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Expertise introuvable', fatal: true })
-useSeoMeta({ title: () => `${page.value!.title} — Expertise MONARQ`, description: () => page.value!.text, ogTitle: () => page.value!.title, ogDescription: () => page.value!.text })
+const slug = String(route.params.slug)
+if (!content.fr[slug]) throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
+const page = computed(() => content[locale.value][slug]!)
+// Objet d'ambiance propre à chaque activité (même palette MONARQ)
+const objectBySlug = { products: 'orb', studio: 'prism', systems: 'nodes' } as const
+const c = useCopy({
+  fr: { all: 'Toutes les expertises', eyebrow: 'Expertise', talk: 'Démarrer un projet', how: 'Notre méthode', convEyebrow: 'Notre conviction', capEyebrow: 'Notre champ d’action', capTitle: 'Les compétences mobilisées.', stepsEyebrow: 'Du besoin au résultat', stepsTitle: 'Une progression lisible à chaque étape.', comEyebrow: 'Nos engagements', seoSuffix: 'Expertise MONARQ' },
+  en: { all: 'All expertise', eyebrow: 'Expertise', talk: 'Start a project', how: 'Our method', convEyebrow: 'Our belief', capEyebrow: 'Where we act', capTitle: 'The skills we bring.', stepsEyebrow: 'From need to result', stepsTitle: 'Clear progress at every step.', comEyebrow: 'Our commitments', seoSuffix: 'MONARQ expertise' }
+})
+useSeoMeta({ title: () => `${page.value.title} — ${c.value.seoSuffix}`, description: () => page.value.text, ogTitle: () => page.value.title, ogDescription: () => page.value.text })
 </script>
 
 <template>
-  <div v-if="page" class="expertise-detail">
-    <section class="page-hero section-dark detail-hero"><div class="container" v-reveal><NuxtLink to="/expertises" class="back-link"><Icon name="mdi:arrow-left" size="15" /> Toutes les expertises</NuxtLink><p class="eyebrow">Expertise / {{ page.title }}</p><h1 class="display">{{ page.promise }}</h1><p class="lead">{{ page.text }}</p></div></section>
-    <section class="section section-light"><div class="container detail-intro" v-reveal><p class="eyebrow">Notre conviction</p><h2 class="section-title">{{ page.intro }}</h2></div></section>
-    <section class="section section-lavender"><div class="container"><div class="section-heading" v-reveal><p class="eyebrow">Notre champ d’action</p><h2 class="section-title">Les compétences mobilisées.</h2></div><div class="service-grid"><article v-for="(item,index) in page.items" :key="item" v-reveal><span>{{ String(index+1).padStart(2,'0') }}</span><h2>{{ item }}</h2></article></div></div></section>
-    <section class="section section-light"><div class="container detail-process"><div v-reveal><p class="eyebrow">Du besoin au résultat</p><h2 class="section-title">Une progression<br>lisible à chaque étape.</h2></div><ol class="detail-steps"><li v-for="(step,index) in page.steps" :key="step.title" v-reveal><span>{{ String(index+1).padStart(2,'0') }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></li></ol></div></section>
-    <section class="section section-dark"><div class="container detail-result" v-reveal><div><p class="eyebrow">Ce que nous visons</p><h2 class="section-title">{{ page.result }}</h2></div><NuxtLink to="/demander-un-projet" class="button button-primary">Échanger sur votre besoin <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink></div></section>
+  <div class="expertise-detail">
+    <PageHero :eyebrow="`${c.eyebrow} / ${page.title}`" :title="page.promise" :accent="page.accent" :description="page.text" :object="objectBySlug[slug as keyof typeof objectBySlug]" :note="page.note"
+      :back="{ to: '/expertises', label: c.all }" :ctas="[{ to: '/demander-un-projet', label: c.talk }, { to: '#methode', label: c.how, variant: 'ghost' }]" />
+
+    <section class="section section-light"><div class="container detail-intro" v-reveal><p class="eyebrow">{{ c.convEyebrow }}</p><h2 class="section-title">{{ page.intro }}</h2></div></section>
+
+    <section class="section section-lavender"><div class="container">
+      <div class="section-heading" v-reveal><p class="eyebrow">{{ c.capEyebrow }}</p><h2 class="section-title">{{ c.capTitle }}</h2></div>
+      <ol class="service-grid"><li v-for="(item, index) in page.items" :key="item" v-reveal="index % 4"><span>{{ String(index + 1).padStart(2, '0') }}</span><h3>{{ item }}</h3></li></ol>
+    </div></section>
+
+    <div id="methode"><NumberedSteps :eyebrow="c.stepsEyebrow" :title="c.stepsTitle" :items="page.steps" tone="deep" /></div>
+    <NumberedRows :eyebrow="c.comEyebrow" :title="page.result" :items="page.commitments" tone="plain" />
+    <HomeCta />
   </div>
 </template>
 
 <style scoped>
-.detail-hero { min-height: 590px; padding-top: 170px; padding-bottom: 90px; }
-.detail-hero .container { max-width: 1100px; }
-.back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 48px; color: #c9bdcf; font-size: 11px; }
-.detail-hero .display { max-width: 900px; font-size: clamp(40px, 6vw, 72px); }
-.detail-hero .lead { max-width: 680px; margin-top: 24px; font-size: 15px; }
 .detail-intro { max-width: 1050px; }
-.detail-intro .section-title { max-width: 950px; font-size: clamp(28px, 4vw, 48px); line-height: 1.18; }
+.detail-intro .section-title { max-width: 950px; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.2; }
 .section-heading { margin-bottom: 40px; }
-.service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-.service-grid article { min-height: 170px; display: flex; flex-direction: column; padding: 22px; border: 1px solid rgba(33,21,47,.12); border-radius: 12px; background: rgba(250,248,251,.5); }
-.service-grid article span { color: var(--digital); font-size: 11px; font-weight: 800; }
-.service-grid article h2 { margin: auto 0 0; font-size: 17px; }
-.detail-process { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; }
-.detail-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.detail-steps li { display: grid; grid-template-columns: 45px 1fr; gap: 15px; padding: 20px 0; border-bottom: 1px solid rgba(33,21,47,.14); }
-.detail-steps li:first-child { padding-top: 0; }
-.detail-steps li > span { color: var(--digital); font-size: 11px; font-weight: 800; }
-.detail-steps h3 { margin: 0 0 7px; font-size: 18px; }
-.detail-steps p { margin: 0; color: #665d6c; font-size: 12px; line-height: 1.7; }
-.detail-result { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
-.detail-result .section-title { max-width: 730px; font-size: clamp(32px, 4vw, 52px); }
-.detail-result .button { flex: 0 0 auto; width: auto; }
-@media (max-width: 760px) { .service-grid { grid-template-columns: repeat(2,1fr); } .detail-process { grid-template-columns: 1fr; gap: 35px; } .detail-result { align-items: stretch; flex-direction: column; } }
-@media (max-width: 480px) { .service-grid { grid-template-columns: 1fr; } .detail-hero { padding-top: 140px; } }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.service-grid li { min-height: 160px; display: flex; flex-direction: column; padding: 22px; border: 1px solid rgba(33,21,47,.12); border-radius: 12px; background: rgba(250,248,251,.5); transition: transform .3s ease, border-color .3s ease; }
+.service-grid li:hover { transform: translateY(-4px); border-color: var(--digital); }
+.service-grid li span { color: var(--digital); font-size: 11px; font-weight: 800; }
+.service-grid li h3 { margin: auto 0 0; font-size: 17px; }
+@media (max-width: 760px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .service-grid { grid-template-columns: 1fr; } }
 </style>
