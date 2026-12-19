@@ -3,14 +3,14 @@
  * HomeProducts — section « MONARQ Products » (landing page)
  *
  * Une « carte double » par produit : visuel d'un côté, détails de l'autre, côtés alternés.
- * Chaque carte occupe ~90vh et son animation est PILOTÉE PAR LE SCROLL :
- *   - entrée : glissement depuis la gauche / la droite (alterné) + rotation 3D à 360°
- *   - sortie : fondu + léger recul quand la carte quitte l'écran
- *   - détails : apparition sobre en cascade une fois la carte posée
- * Revenir en arrière rejoue l'animation à l'envers (progression liée au scroll).
+ * Un seul produit à la fois : chaque bloc fait ~90vh, la carte (≈65vh) y est centrée.
+ *   - ENTRÉE : se joue UNE FOIS quand la carte atteint le « focus » (proche du centre de l'écran) :
+ *     glissement depuis la gauche / la droite (alterné) + rotation 3D à 360°, puis détails en cascade.
+ *     Elle se ré-arme quand la carte repasse sous l'écran (remontée dans la page).
+ *   - SORTIE : suit le scroll (fondu + léger recul pendant que la carte quitte l'écran).
  *
- * Technique : un seul écouteur de scroll (rAF) calcule 3 variables CSS par carte
- * (--e entrée, --l sortie, --p parallaxe) ; tout le rendu est fait en CSS (transform/opacity).
+ * Technique : un seul écouteur de scroll (rAF) calcule --l (sortie) et --p (parallaxe) et bascule
+ * la classe `is-in` ; l'entrée est une transition CSS déclenchée par cette classe.
  * Cette section n'applique volontairement aucun repli prefers-reduced-motion (choix produit).
  *
  * Contenus produit : textes PROVISOIRES à valider ; logos et maquettes sont temporaires
@@ -152,7 +152,6 @@ const root = ref<HTMLElement | null>(null)
 const itemRefs = ref<HTMLElement[]>([])
 let frame = 0
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 
 function update(force = false) {
   frame = 0
@@ -165,9 +164,13 @@ function update(force = false) {
     const r = el.getBoundingClientRect()
     // d : position du centre du bloc par rapport au centre de l'écran (en hauteurs d'écran)
     const d = (r.top + r.height / 2 - vh / 2) / vh
-    el.style.setProperty('--e', easeOut(clamp((0.55 - d) / 0.5)).toFixed(3)) // entrée 0 → 1
-    el.style.setProperty('--l', clamp((-d - 0.15) / 0.5).toFixed(3))        // sortie 0 → 1
-    el.style.setProperty('--p', clamp(d, -1, 1).toFixed(3))                  // parallaxe du visuel
+    el.style.setProperty('--l', clamp((-d - 0.15) / 0.5).toFixed(3)) // sortie 0 → 1 (liée au scroll)
+    el.style.setProperty('--p', clamp(d, -1, 1).toFixed(3))           // parallaxe du visuel
+    // « armed » : active les états cachés (sans JS, les cartes restent visibles)
+    el.classList.add('armed')
+    // Focus atteint → l'entrée se joue ; carte repassée sous l'écran → on ré-arme
+    if (d < 0.14) el.classList.add('is-in')
+    else if (d > 0.5) el.classList.remove('is-in')
   }
 }
 const onScroll = () => { if (!frame) frame = requestAnimationFrame(() => update()) }
@@ -197,6 +200,7 @@ onBeforeUnmount(() => {
     <div class="pr-list">
       <!-- Un bloc de ~90vh par produit : la carte y est centrée et animée selon le scroll -->
       <div v-for="(item, i) in items" :key="item.slug" :ref="(el) => { itemRefs[i] = el as HTMLElement }" class="pr-item" :style="{ '--dir': item.dir }">
+        <div class="pr-exit">
         <article class="pr-card" :class="{ 'is-flip': item.dir === 1 }" :aria-label="item.name">
           <!-- Côté visuel -->
           <div class="pr-visual" :style="{ '--acc': glow[item.slug] }">
@@ -225,6 +229,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </article>
+        </div>
       </div>
     </div>
 
@@ -254,26 +259,26 @@ onBeforeUnmount(() => {
 
 /* Bloc de 90vh par produit. Valeurs par défaut = carte visible (sans JS ou avant hydratation) */
 .pr-list { position: relative; }
-.pr-item { --e: 1; --l: 0; --p: 0; display: flex; align-items: center; justify-content: center; min-height: 90vh; min-height: 90svh; padding: 4svh 24px; }
+.pr-item { --l: 0; --p: 0; display: flex; align-items: center; justify-content: center; min-height: 90vh; min-height: 90svh; padding: 4svh 24px; }
 
-/* Carte double : transformation 100 % pilotée par --e (entrée) et --l (sortie) */
+/* Enveloppe : gère uniquement la SORTIE (liée au scroll via --l) */
+.pr-exit { width: min(1080px, 100%); transform: translate3d(0, calc(var(--l) * -46px), 0) scale(calc(1 - .05 * var(--l))); opacity: calc(1 - var(--l)); will-change: transform, opacity; }
+
+/* Carte double (≈65vh). L'ENTRÉE est une transition déclenchée par .is-in sur le bloc */
 .pr-card {
-  width: min(1120px, 100%); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  min-height: min(72svh, 600px); overflow: hidden;
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  min-height: min(65svh, 540px); overflow: hidden;
   border: 1px solid rgba(255,255,255,.11); border-radius: 26px;
   background: linear-gradient(180deg, #2a1a40, #1e1330); box-shadow: 0 50px 90px -40px rgba(0,0,0,.7);
-  /* entrée : arrive de la gauche/droite (--dir) en tournant sur 360° ; sortie : recule et s'efface */
-  transform: perspective(1600px)
-    translate3d(calc((1 - var(--e)) * var(--dir) * 26vw), calc(var(--l) * -46px), 0)
-    rotateY(calc((1 - var(--e)) * var(--dir) * 360deg))
-    scale(calc(.8 + .2 * var(--e) - .05 * var(--l)));
-  opacity: calc(clamp(0, var(--e) * 2, 1) * (1 - var(--l)));
-  will-change: transform, opacity;
+  transform: perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  transition: transform 1.6s cubic-bezier(.16, 1, .3, 1), opacity .7s ease;
 }
+/* État « avant focus » : hors champ, retourné de 360°, invisible */
+.pr-item.armed:not(.is-in) .pr-card { opacity: 0; transform: perspective(1600px) translate3d(calc(var(--dir) * 26vw), 0, 0) rotateY(calc(var(--dir) * 360deg)) scale(.8); }
 .pr-card.is-flip .pr-visual { order: 2; }
 
 /* Visuel */
-.pr-visual { position: relative; display: grid; place-items: center; padding: clamp(24px, 3.4vw, 44px); overflow: hidden; background: radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--acc) 34%, transparent), transparent 66%), linear-gradient(180deg, #25163a, #1a1027); }
+.pr-visual { position: relative; display: grid; place-items: center; padding: clamp(20px, 2.8vw, 36px); overflow: hidden; background: radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--acc) 34%, transparent), transparent 66%), linear-gradient(180deg, #25163a, #1a1027); }
 .pr-card:not(.is-flip) .pr-visual { border-right: 1px solid rgba(255,255,255,.08); }
 .pr-card.is-flip .pr-visual { border-left: 1px solid rgba(255,255,255,.08); }
 /* Parallaxe discrète : le visuel glisse légèrement pendant le scroll */
@@ -283,8 +288,9 @@ onBeforeUnmount(() => {
 .pr-status.is-on i { background: #6ee7b0; box-shadow: 0 0 10px #6ee7b0; }
 
 /* Détails : apparition sobre en cascade, une fois la carte posée */
-.pr-info { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(26px, 3.4vw, 46px); }
-.pr-line { --t: clamp(0, calc((var(--e) - .55 - var(--k) * .06) * 4), 1); margin: 0; opacity: var(--t); transform: translate3d(0, calc((1 - var(--t)) * 14px), 0); }
+.pr-info { display: flex; flex-direction: column; justify-content: center; gap: 15px; padding: clamp(22px, 2.8vw, 38px); }
+.pr-line { margin: 0; transition: opacity .6s ease calc(.85s + var(--k) * .09s), transform .7s cubic-bezier(.16, 1, .3, 1) calc(.85s + var(--k) * .09s); }
+.pr-item.armed:not(.is-in) .pr-line { opacity: 0; transform: translate3d(0, 14px, 0); transition-delay: 0s; }
 .pr-count { color: #ff9a8f; font-family: 'Manrope Variable', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
 .pr-count span { color: rgba(247,245,249,.4); }
 .pr-id { display: flex; align-items: center; gap: 14px; }
@@ -322,7 +328,8 @@ onBeforeUnmount(() => {
 /* Responsive : les deux moitiés s'empilent (visuel au-dessus) */
 @media (max-width: 899px) {
   .pr-item { min-height: 0; padding: 7svh 16px; }
-  .pr-card { grid-template-columns: 1fr; min-height: 0; transform: perspective(1200px) translate3d(calc((1 - var(--e)) * var(--dir) * 40vw), calc(var(--l) * -30px), 0) rotateY(calc((1 - var(--e)) * var(--dir) * 360deg)) scale(calc(.85 + .15 * var(--e) - .04 * var(--l))); }
+  .pr-card { grid-template-columns: 1fr; min-height: 0; }
+  .pr-item.armed:not(.is-in) .pr-card { transform: perspective(1200px) translate3d(calc(var(--dir) * 40vw), 0, 0) rotateY(calc(var(--dir) * 360deg)) scale(.85); }
   .pr-card.is-flip .pr-visual { order: 0; }
   .pr-card .pr-visual { border: 0; border-bottom: 1px solid rgba(255,255,255,.08); padding: 22px 18px 18px; }
   .pr-status { top: 12px; left: 12px; }
