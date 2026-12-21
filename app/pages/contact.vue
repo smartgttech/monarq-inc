@@ -3,7 +3,6 @@
 const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
-    seoTitle: 'Nous contacter', seoDesc: 'Contactez MONARQ pour présenter votre projet, poser une question ou discuter d’une collaboration.',
     eyebrow: 'Contact', title: 'Parlons de votre', accent: 'prochain défi.', lead: 'Un projet, une question, une idée de collaboration : écrivez-nous.', note: 'PARLONS-EN',
     cta: 'Écrire un message', ctaB: 'Réserver une consultation',
     info: 'Informations', infoTitle: 'Une équipe prête à comprendre votre besoin.', quote: 'Demander un devis', consult: 'Réserver une consultation', follow: 'Retrouvez-nous',
@@ -12,7 +11,6 @@ const c = useCopy({
     okTitle: 'Message envoyé', okText: 'Nous vous répondrons dans les meilleurs délais.'
   },
   en: {
-    seoTitle: 'Contact us', seoDesc: 'Contact MONARQ to present your project, ask a question or discuss a collaboration.',
     eyebrow: 'Contact', title: 'Let’s talk about your', accent: 'next challenge.', lead: 'A project, a question, an idea for collaboration: write to us.', note: 'LET’S TALK',
     cta: 'Write a message', ctaB: 'Book a consultation',
     info: 'Information', infoTitle: 'A team ready to understand your need.', quote: 'Request a quote', consult: 'Book a consultation', follow: 'Find us on',
@@ -21,7 +19,9 @@ const c = useCopy({
     okTitle: 'Message sent', okText: 'We will get back to you as soon as possible.'
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('contact')
+const abs = useAbsUrl()
+useSchema(() => ({ '@context': 'https://schema.org', '@type': 'ContactPage', name: SEO.contact![locale.value].t, url: abs('/contact'), mainEntity: { '@type': 'Organization', name: 'MONARQ', email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Bekoko', addressRegion: 'Littoral', addressCountry: 'CM' } } }))
 const { pending, sent: submitted, error, send } = useLead()
 const form = reactive({ name: '', email: '', type: 0, message: '', website: '' })
 // On envoie le libellé FR de la nature de demande (cohérent côté backend), quelle que soit la langue affichée

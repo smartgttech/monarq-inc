@@ -2,7 +2,7 @@
 /** Mentions légales — FR/EN. Champs « À COMPLÉTER » = informations pas encore disponibles (immatriculation, domaine). */
 const c = useCopy({
   fr: {
-    seoTitle: 'Mentions légales', seoDesc: 'Informations légales relatives au site et à l’éditeur MONARQ.', eyebrow: 'Informations légales', title: 'Mentions légales.',
+    eyebrow: 'Informations légales', title: 'Mentions légales.',
     intro: 'Informations légales concernant le site {domain} et son éditeur.', updated: 'Dernière mise à jour : 19 décembre 2026',
     sections: [
       { h: 'Éditeur du site', p: ['Le site {domain} est édité par {legal}, société en cours de création et d’immatriculation au Cameroun.'], l: ['Dénomination : {legal}', 'Siège : {address}', 'Immatriculation : {reg} (en cours)', 'Forme juridique et capital : [À COMPLÉTER à l’immatriculation]', 'Courriel : {email}'] },
@@ -19,7 +19,7 @@ const c = useCopy({
     ]
   },
   en: {
-    seoTitle: 'Legal notice', seoDesc: 'Legal information about the website and its publisher MONARQ.', eyebrow: 'Legal information', title: 'Legal notice.',
+    eyebrow: 'Legal information', title: 'Legal notice.',
     intro: 'Legal information about the website {domain} and its publisher.', updated: 'Last updated: 19 December 2026',
     sections: [
       { h: 'Website publisher', p: ['The website {domain} is published by {legal}, a company currently being incorporated and registered in Cameroon.'], l: ['Name: {legal}', 'Registered office: {address}', 'Registration: {reg} (in progress)', 'Legal form and share capital: [TO BE COMPLETED upon registration]', 'Email: {email}'] },
@@ -36,6 +36,6 @@ const c = useCopy({
     ]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('legal')
 </script>
 <template><LegalDoc :eyebrow="c.eyebrow" :title="c.title" :intro="c.intro" :updated="c.updated" :sections="c.sections" /></template>

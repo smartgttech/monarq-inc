@@ -6,7 +6,7 @@
  */
 const c = useCopy({
   fr: {
-    seoTitle: 'Politique de confidentialité', seoDesc: 'Découvrez comment MONARQ collecte, utilise et protège les informations transmises via son site.', eyebrow: 'Informations légales', title: 'Politique de confidentialité.',
+    eyebrow: 'Informations légales', title: 'Politique de confidentialité.',
     intro: 'MONARQ respecte votre vie privée. Cette page explique quelles données nous collectons via {domain}, pourquoi, et comment exercer vos droits.', updated: 'Dernière mise à jour : 19 décembre 2026',
     sections: [
       { h: 'Qui est responsable de vos données ?', p: ['Le responsable du traitement est {legal}, société en cours de création au Cameroun, dont le siège est situé à {address}. Contact : {email}.'] },
@@ -24,7 +24,7 @@ const c = useCopy({
     ]
   },
   en: {
-    seoTitle: 'Privacy policy', seoDesc: 'Learn how MONARQ collects, uses and protects the information sent through its website.', eyebrow: 'Legal information', title: 'Privacy policy.',
+    eyebrow: 'Legal information', title: 'Privacy policy.',
     intro: 'MONARQ respects your privacy. This page explains what data we collect through {domain}, why, and how to exercise your rights.', updated: 'Last updated: 19 December 2026',
     sections: [
       { h: 'Who is responsible for your data?', p: ['The data controller is {legal}, a company being incorporated in Cameroon, with its registered office at {address}. Contact: {email}.'] },
@@ -42,6 +42,6 @@ const c = useCopy({
     ]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('privacy')
 </script>
 <template><LegalDoc :eyebrow="c.eyebrow" :title="c.title" :intro="c.intro" :updated="c.updated" :sections="c.sections" /></template>

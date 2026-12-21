@@ -2,7 +2,6 @@
 /** Expertises : hero principal, 3 domaines (liens vers les pages Products/Studio/Systems), méthode, CTA final. */
 const c = useCopy({
   fr: {
-    seoTitle: 'Nos expertises — Products, Studio & Systems', seoDesc: 'Découvrez les trois domaines MONARQ : création de produits numériques, développement de solutions sur mesure et modernisation des systèmes.',
     eyebrow: 'Ce que nous faisons', title: 'Trois expertises.', accent: 'Une même exigence.',
     lead: 'Une idée devient un produit. Un produit s’intègre à une organisation. Un système bien pensé lui permet d’aller plus loin. MONARQ intervient à chaque étape de cette trajectoire.',
     note: 'TROIS EXPERTISES · UNE EXIGENCE', explore: 'Explorer nos domaines', talk: 'Parler de votre projet',
@@ -17,7 +16,6 @@ const c = useCopy({
     method: [['Écouter', 'Comprendre le contexte, les utilisateurs, les contraintes et le résultat attendu.'], ['Clarifier', 'Définir la bonne réponse avant de choisir la technologie.'], ['Construire', 'Avancer par étapes, avec des choix explicites et une qualité vérifiable.'], ['Faire grandir', 'Mesurer, ajuster et accompagner la solution après son lancement.']]
   },
   en: {
-    seoTitle: 'Our expertise — Products, Studio & Systems', seoDesc: 'Discover MONARQ’s three disciplines: building digital products, developing tailor-made solutions and modernising systems.',
     eyebrow: 'What we do', title: 'Three disciplines.', accent: 'One standard.',
     lead: 'An idea becomes a product. A product fits into an organisation. A well-designed system lets it go further. MONARQ is involved at every step of that journey.',
     note: 'THREE DISCIPLINES · ONE STANDARD', explore: 'Explore our disciplines', talk: 'Talk about your project',
@@ -32,7 +30,7 @@ const c = useCopy({
     method: [['Listen', 'Understand the context, the users, the constraints and the expected result.'], ['Clarify', 'Define the right answer before choosing the technology.'], ['Build', 'Move step by step, with explicit choices and verifiable quality.'], ['Grow', 'Measure, adjust and support the solution after launch.']]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc, ogTitle: () => c.value.seoTitle, ogDescription: () => c.value.seoDesc })
+usePageSeo('expertises')
 </script>
 
 <template>

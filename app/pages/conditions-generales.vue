@@ -2,7 +2,7 @@
 /** Conditions générales d'utilisation du site — FR/EN. Les contrats de prestation font l'objet de devis/accords séparés. */
 const c = useCopy({
   fr: {
-    seoTitle: 'Conditions d’utilisation', seoDesc: 'Conditions générales d’utilisation du site MONARQ.', eyebrow: 'Informations légales', title: 'Conditions d’utilisation.',
+    eyebrow: 'Informations légales', title: 'Conditions d’utilisation.',
     intro: 'Règles d’utilisation du site {domain}. En le consultant, vous les acceptez.', updated: 'Dernière mise à jour : 19 décembre 2026',
     sections: [
       { h: 'Objet', p: ['Ces conditions encadrent l’accès au site de {legal} et son utilisation. Elles ne remplacent pas les devis ou contrats conclus pour des prestations : ceux-ci prévalent pour la prestation concernée.'] },
@@ -19,7 +19,7 @@ const c = useCopy({
     ]
   },
   en: {
-    seoTitle: 'Terms of use', seoDesc: 'General terms of use of the MONARQ website.', eyebrow: 'Legal information', title: 'Terms of use.',
+    eyebrow: 'Legal information', title: 'Terms of use.',
     intro: 'Rules for using the website {domain}. By browsing it, you accept them.', updated: 'Last updated: 19 December 2026',
     sections: [
       { h: 'Purpose', p: ['These terms govern access to and use of the {legal} website. They do not replace quotes or contracts concluded for services: those prevail for the service concerned.'] },
@@ -36,6 +36,6 @@ const c = useCopy({
     ]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('terms')
 </script>
 <template><LegalDoc :eyebrow="c.eyebrow" :title="c.title" :intro="c.intro" :updated="c.updated" :sections="c.sections" /></template>

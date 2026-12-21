@@ -9,7 +9,10 @@ const c = useCopy({
   fr: { back: 'Tous les produits', adv: 'Plus-value', advTitle: 'Ce que ce produit apporte.', visit: 'Ouvrir la plateforme', ask: 'Nous interroger sur ce produit', domain: 'Domaine d’activité', note: 'UN PRODUIT MONARQ', talk: 'Un projet similaire ?' },
   en: { back: 'All products', adv: 'Added value', advTitle: 'What this product brings.', visit: 'Open the platform', ask: 'Ask us about this product', domain: 'Field', note: 'A MONARQ PRODUCT', talk: 'A similar project?' }
 })
-useSeoMeta({ title: product.name, description: () => txt.value.text, ogTitle: product.name, ogDescription: () => txt.value.text })
+usePageSeo(`product-${product.slug}`)
+// SoftwareApplication : décrit le produit aux moteurs de recherche
+const abs = useAbsUrl()
+useSchema(() => ({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: product.name, description: txt.value.text, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: locale.value, publisher: { '@type': 'Organization', name: 'MONARQ' }, url: abs(`/produits/${product.slug}`) }))
 const ctas = computed(() => [
   product.url ? { to: product.url, label: c.value.visit } : { to: '/contact', label: c.value.ask },
   { to: '/demander-un-projet', label: c.value.talk, variant: 'ghost' as const }

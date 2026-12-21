@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { public: { siteUrl } } = useRuntimeConfig()
+const { public: { siteUrl, gscVerification } } = useRuntimeConfig()
 const route = useRoute()
 const { locale } = useSitePreferences()
 const canonicalUrl = computed(() => siteUrl ? `${siteUrl.replace(/\/$/, '')}${route.path}` : undefined)
@@ -14,10 +14,14 @@ const organizationSchema = computed(() => ({
   logo: siteUrl ? `${siteUrl.replace(/\/$/, '')}/brand/monarq-logo.png` : undefined,
   slogan: slogan.value,
   description: isFr.value
-    ? 'Independent Technology Company : MONARQ conçoit ses propres produits, construit ceux des entreprises et transforme leurs systèmes.'
-    : 'Independent Technology Company: MONARQ designs its own products, builds those of businesses and transforms their systems.',
+    ? 'Entreprise technologique indépendante : MONARQ conçoit ses propres produits SaaS, développe des applications web sur mesure et modernise les systèmes des entreprises.'
+    : 'Independent technology company: MONARQ builds its own SaaS products, develops custom web applications and modernises businesses’ systems.',
   email: site.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Bekoko', addressRegion: 'Littoral', addressCountry: 'CM' },
+  areaServed: { '@type': 'Country', name: isFr.value ? 'Cameroun' : 'Cameroon' },
+  knowsAbout: isFr.value
+    ? ['développement logiciel sur mesure', 'plateformes SaaS', 'applications web', 'automatisation des processus', 'intelligence artificielle', 'intégration d’API', 'modernisation de systèmes d’information', 'UX/UI']
+    : ['custom software development', 'SaaS platforms', 'web applications', 'process automation', 'artificial intelligence', 'API integration', 'information system modernisation', 'UX/UI'],
   sameAs: site.socials.map(s => s.url)
 }))
 // Schéma WebSite : aide les moteurs à associer le nom de marque au domaine
@@ -38,6 +42,7 @@ useSeoMeta({
   robots: 'index, follow, max-image-preview:large'
 })
 useHead({
+  meta: computed(() => gscVerification ? [{ name: 'google-site-verification', content: gscVerification }] : []),
   link: computed(() => canonicalUrl.value ? [{ rel: 'canonical', href: canonicalUrl.value }] : []),
   script: computed(() => [
     { type: 'application/ld+json', innerHTML: JSON.stringify(organizationSchema.value) },

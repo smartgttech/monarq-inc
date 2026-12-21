@@ -2,7 +2,6 @@
 /** Services : hero sobre + catalogue des 6 prestations (liste ordonnée) + appel à la consultation. */
 const c = useCopy({
   fr: {
-    seoTitle: 'Services digitaux — Conseil, conception et développement', seoDesc: 'Conseil digital, UX/UI, développement logiciel, intelligence artificielle, automatisation et maintenance par MONARQ.',
     eyebrow: 'Nos services', title: 'Les bonnes compétences, au bon moment.', lead: 'Du cadrage initial à l’évolution continue, nous réunissons les expertises nécessaires pour transformer vos enjeux en solutions concrètes.',
     head: 'Ce que nous pouvons prendre en charge', headTitle: 'Un accompagnement qui suit votre réalité.', quoteFor: 'Demander un devis pour',
     endEyebrow: 'Un besoin particulier', endTitle: 'Commençons par votre objectif.', endText: 'Le périmètre et les compétences sont définis en fonction de votre contexte, pas l’inverse.', endCta: 'Demander une consultation',
@@ -16,7 +15,6 @@ const c = useCopy({
     ]
   },
   en: {
-    seoTitle: 'Digital services — Consulting, design and development', seoDesc: 'Digital consulting, UX/UI, software development, artificial intelligence, automation and maintenance by MONARQ.',
     eyebrow: 'Our services', title: 'The right skills, at the right time.', lead: 'From the first scoping to continuous evolution, we bring together the expertise needed to turn your challenges into concrete solutions.',
     head: 'What we can take on', headTitle: 'Support that follows your reality.', quoteFor: 'Request a quote for',
     endEyebrow: 'A specific need', endTitle: 'Let’s start with your goal.', endText: 'Scope and skills are defined by your context, not the other way around.', endCta: 'Book a consultation',
@@ -30,7 +28,7 @@ const c = useCopy({
     ]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('services')
 </script>
 
 <template>

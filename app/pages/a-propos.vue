@@ -2,7 +2,6 @@
 /** À propos : hero principal (architecture landing) + vision/mission + valeurs en liste ordonnée. */
 const c = useCopy({
   fr: {
-    seoTitle: 'À propos', seoDesc: 'Découvrez la vision, la mission et la philosophie de MONARQ.',
     eyebrow: 'À propos', title: 'Une entreprise indépendante', accent: 'qui construit des technologies.',
     lead: 'MONARQ conçoit ses propres produits et accompagne les organisations dans la transformation de leurs idées et systèmes.',
     note: 'INDÉPENDANTS, EXIGEANTS', cta: 'Nous contacter', ctaB: 'Nos produits',
@@ -12,7 +11,6 @@ const c = useCopy({
     values: [['Utilité', 'Chaque fonctionnalité doit servir un objectif réel.'], ['Exigence', 'Nous construisons pour la qualité, la fiabilité et le temps long.'], ['Clarté', 'Nous rendons les décisions complexes compréhensibles.'], ['Évolution', 'Nous concevons des systèmes capables de grandir.']]
   },
   en: {
-    seoTitle: 'About', seoDesc: 'Discover MONARQ’s vision, mission and philosophy.',
     eyebrow: 'About', title: 'An independent company', accent: 'that builds technology.',
     lead: 'MONARQ designs its own products and helps organisations turn their ideas and systems into something better.',
     note: 'INDEPENDENT, DEMANDING', cta: 'Contact us', ctaB: 'Our products',
@@ -22,7 +20,10 @@ const c = useCopy({
     values: [['Usefulness', 'Every feature must serve a real goal.'], ['Rigor', 'We build for quality, reliability and the long term.'], ['Clarity', 'We make complex decisions understandable.'], ['Evolution', 'We design systems that are able to grow.']]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('about')
+const { locale } = useSitePreferences()
+const abs = useAbsUrl()
+useSchema(() => ({ '@context': 'https://schema.org', '@type': 'AboutPage', name: SEO.about![locale.value].t, url: abs('/a-propos'), about: { '@type': 'Organization', name: 'MONARQ' } }))
 </script>
 
 <template>

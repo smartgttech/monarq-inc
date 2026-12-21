@@ -3,7 +3,6 @@
 const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
-    seoTitle: 'Produits', seoDesc: 'Découvrez les produits conçus et exploités par MONARQ.',
     eyebrow: 'MONARQ Products', title: 'Des idées transformées', accent: 'en produits.',
     lead: 'Nous concevons, développons et faisons évoluer des technologies pensées pour produire un impact réel.',
     note: 'DES IDÉES, DES PRODUITS', cta: 'Voir le catalogue', ctaTalk: 'Proposer une idée',
@@ -11,7 +10,6 @@ const c = useCopy({
     cats: { Tous: 'Tous', SaaS: 'SaaS', Technologie: 'Technologie', Réservation: 'Réservation', Collaboration: 'Collaboration' }
   },
   en: {
-    seoTitle: 'Products', seoDesc: 'Discover the products designed and operated by MONARQ.',
     eyebrow: 'MONARQ Products', title: 'Ideas turned', accent: 'into products.',
     lead: 'We design, build and evolve technologies made to create real impact.',
     note: 'IDEAS, PRODUCTS', cta: 'Browse the catalogue', ctaTalk: 'Suggest an idea',
@@ -19,7 +17,7 @@ const c = useCopy({
     cats: { Tous: 'All', SaaS: 'SaaS', Technologie: 'Technology', Réservation: 'Booking', Collaboration: 'Collaboration' }
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('produits')
 const active = ref('Tous')
 const categories = ['Tous', 'SaaS', 'Technologie', 'Réservation', 'Collaboration']
 const filtered = computed(() => active.value === 'Tous' ? products : products.filter(p => p.category === active.value))

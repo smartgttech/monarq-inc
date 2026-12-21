@@ -3,7 +3,6 @@
 const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
-    seoTitle: 'Réserver une consultation', seoDesc: 'Réservez une consultation avec MONARQ.',
     eyebrow: 'Consultation', title: '30 minutes pour clarifier votre besoin.', lead: 'Présentez votre contexte. Nous identifierons ensemble les prochaines étapes.',
     aboutTitle: 'À propos de la consultation', aboutText: 'Échange stratégique de 30 minutes pour comprendre votre projet, vos contraintes et les options possibles.', points: ['Analyse du besoin', 'Conseil technique', 'Prochaines étapes'],
     formTitle: 'Proposez un créneau', date: 'Date', time: 'Heure (Cameroun, UTC+1)', name: 'Nom', email: 'E-mail',
@@ -11,7 +10,6 @@ const c = useCopy({
     okTitle: 'Demande de créneau envoyée', okText: 'Nous vous confirmerons ce créneau par e-mail.'
   },
   en: {
-    seoTitle: 'Book a consultation', seoDesc: 'Book a consultation with MONARQ.',
     eyebrow: 'Consultation', title: '30 minutes to clarify your need.', lead: 'Tell us about your context. Together we will identify the next steps.',
     aboutTitle: 'About the consultation', aboutText: 'A 30-minute strategic conversation to understand your project, your constraints and the possible options.', points: ['Needs analysis', 'Technical advice', 'Next steps'],
     formTitle: 'Suggest a time slot', date: 'Date', time: 'Time (Cameroon, UTC+1)', name: 'Name', email: 'Email',
@@ -19,7 +17,7 @@ const c = useCopy({
     okTitle: 'Slot request sent', okText: 'We will confirm this slot by email.'
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('consultation')
 const form = reactive({ name: '', email: '', date: '', time: '', website: '' })
 const { pending, sent, error, send } = useLead()
 const today = new Date().toISOString().slice(0, 10)

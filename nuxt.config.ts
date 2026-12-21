@@ -7,7 +7,16 @@ export default defineNuxtConfig({
   },
   components: [{ path: '~/components', pathPrefix: false }],
   typescript: { strict: true },
-  runtimeConfig: { djangoApiUrl: '', public: { siteUrl: process.env.NUXT_PUBLIC_SITE_URL || '' } },
+  runtimeConfig: {
+    // E-mails (privé, jamais envoyé au navigateur) — valeurs réelles via variables d'environnement Vercel NUXT_*
+    smtpHost: 'smtp.gmail.com', smtpPort: 465, smtpUser: '', smtpPass: '',
+    mailTo: 'hosjosplatform@gmail.com', mailFrom: '', sendConfirmation: true,
+    public: {
+      // URL publique : variable explicite, sinon l'URL de production fournie par Vercel (évite un sitemap/canonical vides)
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''),
+      gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
+    }
+  },
   modules: ['@nuxt/icon'],
   icon: { clientBundle: { scan: true } },
   css: ['@fontsource-variable/manrope', '@fontsource-variable/inter', '~/assets/css/main.css'],

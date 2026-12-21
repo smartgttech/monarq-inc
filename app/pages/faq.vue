@@ -2,7 +2,6 @@
 /** FAQ : hero sobre + questions en accordéon (details/summary natifs, accessibles au clavier). */
 const c = useCopy({
   fr: {
-    seoTitle: 'Questions fréquentes', seoDesc: 'Retrouvez les réponses aux questions courantes sur les services, les produits et la méthode de travail de MONARQ.',
     eyebrow: 'FAQ', title: 'Questions fréquentes.', lead: 'L’essentiel pour démarrer sereinement avec MONARQ.',
     qa: [
       ['MONARQ travaille-t-elle avec les entreprises et les particuliers ?', 'Oui. Nous adaptons nos interventions au contexte, au niveau d’exigence et aux objectifs de chaque client.'],
@@ -14,7 +13,6 @@ const c = useCopy({
     ]
   },
   en: {
-    seoTitle: 'FAQ', seoDesc: 'Find answers to common questions about MONARQ’s services, products and way of working.',
     eyebrow: 'FAQ', title: 'Frequently asked questions.', lead: 'The essentials to get started with MONARQ with confidence.',
     qa: [
       ['Does MONARQ work with both businesses and individuals?', 'Yes. We adapt our work to the context, level of ambition and goals of each client.'],
@@ -26,7 +24,9 @@ const c = useCopy({
     ]
   }
 })
-useSeoMeta({ title: () => c.value.seoTitle, description: () => c.value.seoDesc })
+usePageSeo('faq')
+// Données structurées FAQPage : permet l'affichage des questions/réponses directement dans Google
+useSchema(() => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.value.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }))
 </script>
 
 <template>
