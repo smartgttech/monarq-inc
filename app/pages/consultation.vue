@@ -3,8 +3,8 @@
 const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
-    eyebrow: 'Consultation', title: '30 minutes pour clarifier votre besoin.', lead: 'Présentez votre contexte. Nous identifierons ensemble les prochaines étapes.',
-    aboutTitle: 'À propos de la consultation', aboutText: 'Échange stratégique de 30 minutes pour comprendre votre projet, vos contraintes et les options possibles.', points: ['Analyse du besoin', 'Conseil technique', 'Prochaines étapes'],
+    eyebrow: 'Consultation', title: '30 minutes pour parler de votre projet.', lead: 'Expliquez-nous votre situation. Nous voyons ensemble quoi faire ensuite.',
+    aboutTitle: 'À propos de la consultation', aboutText: 'Un échange de 30 minutes pour comprendre votre projet, vos limites de budget ou de temps, et les solutions possibles.', points: ['Analyse du besoin', 'Conseil technique', 'Prochaines étapes'],
     formTitle: 'Proposez un créneau', date: 'Date', time: 'Heure (Cameroun, UTC+1)', name: 'Nom', email: 'E-mail',
     consent: 'J’accepte que MONARQ utilise ces informations pour répondre à ma demande.', more: 'En savoir plus', send: 'Demander ce créneau', sending: 'Envoi…',
     okTitle: 'Demande de créneau envoyée', okText: 'Nous vous confirmerons ce créneau par e-mail.'

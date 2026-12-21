@@ -19,13 +19,13 @@ const { locale } = useSitePreferences()
 const copy = {
   fr: {
     eyebrow: 'Nos activités',
-    title: 'Trois métiers. Une seule exigence.',
-    lead: 'Du produit à l’infrastructure, chaque activité répond à un besoin précis.',
+    title: 'Trois façons de vous aider.',
+    lead: 'Nos produits, votre projet ou vos outils actuels : choisissez votre point de départ.',
     cta: 'Découvrir',
     items: [
-      { type: 'products', n: '01', name: 'MONARQ PRODUCTS', text: 'Nous concevons nos propres produits.', detail: 'SaaS, plateformes, logiciels métier et technologies spécialisées.', caps: ['SaaS', 'Plateformes', 'Logiciels métier', 'Technologies'], link: '/expertises/products' },
-      { type: 'studio', n: '02', name: 'MONARQ STUDIO', text: 'Nous construisons les produits des entreprises.', detail: 'Stratégie, conception, UX/UI, développement et lancement.', caps: ['Stratégie', 'UX/UI', 'Développement', 'Lancement'], link: '/expertises/studio' },
-      { type: 'systems', n: '03', name: 'MONARQ SYSTEMS', text: 'Nous transformons les systèmes des entreprises.', detail: 'Automatisation, IA, intégration, données, infrastructure et modernisation.', caps: ['Automatisation', 'IA', 'Intégration', 'Infrastructure'], link: '/expertises/systems' }
+      { type: 'products', n: '01', name: 'MONARQ PRODUCTS', text: 'Nous concevons nos propres produits.', detail: 'Des logiciels en ligne pour des métiers précis.', caps: ['Logiciels en ligne', 'Plateformes', 'Outils métier', 'Innovation'], link: '/expertises/products' },
+      { type: 'studio', n: '02', name: 'MONARQ STUDIO', text: 'Nous créons votre application.', detail: 'De l’idée à la mise en ligne : conseil, design et développement.', caps: ['Conseil', 'Design', 'Développement', 'Mise en ligne'], link: '/expertises/studio' },
+      { type: 'systems', n: '03', name: 'MONARQ SYSTEMS', text: 'Nous améliorons vos outils actuels.', detail: 'Moins de saisie à la main, des outils reliés entre eux, l’IA quand elle est utile.', caps: ['Automatisation', 'IA', 'Intégration', 'Infrastructure'], link: '/expertises/systems' }
     ]
   },
   en: {
@@ -126,7 +126,7 @@ function onLeave(event: PointerEvent) {
                 <li v-for="cap in item.caps" :key="cap">{{ cap }}</li>
               </ul>
               <!-- Le ::after du lien étend la zone cliquable à toute la carte -->
-              <NuxtLink :to="item.link" class="go">{{ c.cta }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+              <NuxtLink :to="item.link" class="go">{{ c.cta }}<span class="sr-only"> : {{ item.name }}</span> <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
             </div>
           </article>
         </li>

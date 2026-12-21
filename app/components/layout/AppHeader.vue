@@ -9,9 +9,9 @@ const header = ref<HTMLElement | null>(null)
 const expertiseLinks = computed(() => {
   const fr = locale.value === 'fr'
   return [
-    { to: '/expertises/products', title: 'MONARQ Products', description: fr ? 'Des produits numériques pensés pour durer.' : 'Digital products built to last.', number: '01' },
-    { to: '/expertises/studio', title: 'MONARQ Studio', description: fr ? 'De l’idée au produit prêt à grandir.' : 'From idea to a product ready to grow.', number: '02' },
-    { to: '/expertises/systems', title: 'MONARQ Systems', description: fr ? 'Des systèmes plus intelligents et connectés.' : 'Smarter, connected systems.', number: '03' }
+    { to: '/expertises/products', title: 'MONARQ Products', description: fr ? 'Nos propres logiciels.' : 'Digital products built to last.', number: '01' },
+    { to: '/expertises/studio', title: 'MONARQ Studio', description: fr ? 'Nous créons votre application.' : 'From idea to a product ready to grow.', number: '02' },
+    { to: '/expertises/systems', title: 'MONARQ Systems', description: fr ? 'Nous améliorons vos outils actuels.' : 'Smarter, connected systems.', number: '03' }
   ]
 })
 

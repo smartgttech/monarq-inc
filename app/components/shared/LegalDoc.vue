@@ -8,7 +8,7 @@ const props = defineProps<{ eyebrow: string; title: string; intro?: string; upda
 const { locale } = useSitePreferences()
 const fill = (t: string) => t
   .replaceAll('{email}', site.email).replaceAll('{domain}', site.domain).replaceAll('{legal}', site.legalName)
-  .replaceAll('{address}', site.location[locale.value]).replaceAll('{reg}', site.registration).replaceAll('{host}', site.host)
+  .replaceAll('{address}', site.location[locale.value]).replaceAll('{director}', site.director).replaceAll('{host}', site.host)
 const mailto = computed(() => `mailto:${site.email}`)
 </script>
 

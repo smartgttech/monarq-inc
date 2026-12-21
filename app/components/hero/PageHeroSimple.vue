@@ -12,7 +12,7 @@ defineProps<{ eyebrow?: string; title: string; description?: string }>()
     <div class="hs-glow" aria-hidden="true" />
     <div :key="title" class="container hs-inner">
       <p v-if="eyebrow" class="hs-eyebrow"><span />{{ eyebrow }}</p>
-      <h1 id="hs-title" class="hs-title"><span v-for="(w, i) in title.split(' ')" :key="i" class="hs-mask"><span class="hs-word" :style="{ '--k': i }">{{ w }}</span></span></h1>
+      <h1 id="hs-title" class="hs-title"><span v-for="(w, i) in title.split(' ')" :key="i" class="hs-mask"><span class="hs-word" :style="{ '--k': i }">{{ w }}</span>{{ ' ' }}</span></h1>
       <i class="hs-rule" aria-hidden="true" />
       <p v-if="description" class="hs-desc">{{ description }}</p>
     </div>

@@ -3,9 +3,9 @@
 const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
-    eyebrow: 'Contact', title: 'Parlons de votre', accent: 'prochain défi.', lead: 'Un projet, une question, une idée de collaboration : écrivez-nous.', note: 'PARLONS-EN',
+    eyebrow: 'Contact', title: 'Parlons de votre', accent: 'projet.', lead: 'Un projet, une question, une idée de collaboration : écrivez-nous.', note: 'PARLONS-EN',
     cta: 'Écrire un message', ctaB: 'Réserver une consultation',
-    info: 'Informations', infoTitle: 'Une équipe prête à comprendre votre besoin.', quote: 'Demander un devis', consult: 'Réserver une consultation', follow: 'Retrouvez-nous',
+    info: 'Informations', infoTitle: 'Dites-nous ce dont vous avez besoin.', quote: 'Demander un devis', consult: 'Réserver une consultation', follow: 'Retrouvez-nous',
     name: 'Nom', namePh: 'Votre nom', email: 'E-mail', emailPh: 'vous@entreprise.com', kind: 'Nature de la demande', kinds: ['Projet', 'Devis', 'Produit', 'Partenariat'],
     message: 'Message', messagePh: 'Expliquez-nous votre besoin', consent: 'J’accepte que MONARQ utilise ces informations pour répondre à ma demande.', more: 'En savoir plus', send: 'Envoyer le message', sending: 'Envoi…',
     okTitle: 'Message envoyé', okText: 'Nous vous répondrons dans les meilleurs délais.'
@@ -35,7 +35,7 @@ function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.val
       :ctas="[{ to: '#formulaire', label: c.cta }, { to: '/consultation', label: c.ctaB, variant: 'ghost' }]" />
     <section id="formulaire" class="section section-light"><div class="container contact-grid">
       <aside v-reveal><p class="eyebrow">{{ c.info }}</p><h2>{{ c.infoTitle }}</h2><a :href="`mailto:${site.email}`">{{ site.email }}</a>
-        <div class="contact-links"><NuxtLink to="/demander-un-devis">{{ c.quote }}</NuxtLink><NuxtLink to="/consultation">{{ c.consult }}</NuxtLink><a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></div></aside>
+        <div class="contact-links"><NuxtLink to="/demander-un-projet?type=devis">{{ c.quote }}</NuxtLink><NuxtLink to="/consultation">{{ c.consult }}</NuxtLink><a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></div></aside>
       <form v-if="!submitted" class="contact-form" v-reveal="1" @submit.prevent="submit">
         <label>{{ c.name }}<input v-model="form.name" required :placeholder="c.namePh" autocomplete="name"></label>
         <label>{{ c.email }}<input v-model="form.email" type="email" required :placeholder="c.emailPh" autocomplete="email"></label>

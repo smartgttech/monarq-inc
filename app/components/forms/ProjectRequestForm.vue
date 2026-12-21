@@ -4,7 +4,10 @@
  * Les valeurs des listes sont stockées par INDEX et envoyées au backend avec leur libellé FR,
  * pour que les données restent homogènes quelle que soit la langue d'affichage.
  */
-const props = defineProps<{ mode: 'projet' | 'devis' }>()
+// Un seul formulaire : le type vient de l'adresse (?type=devis&besoin=2) et reste modifiable à l'étape 1
+const route = useRoute()
+const mode = ref<'projet' | 'devis'>(route.query.type === 'devis' ? 'devis' : 'projet')
+const askedNeed = Number(route.query.besoin ?? -1)
 const { locale } = useSitePreferences()
 const step = ref(1)
 const { pending, sent: submitted, error, send } = useLead()
@@ -12,8 +15,8 @@ const c = useCopy({
   fr: {
     asideEyebrow: 'Votre demande', asideTitle: 'Quelques informations suffisent pour bien démarrer.', steps: ['Votre profil', 'Votre besoin', 'Vos coordonnées', 'Vérification'],
     okTitle: 'Demande envoyée', okText: 'Merci pour votre confiance. Notre équipe vous recontactera pour définir les prochaines étapes.', home: 'Retour à l’accueil',
-    q1: 'Vous êtes ?', q2: 'Quel est votre besoin ?', q3: 'Vos coordonnées', q4: 'Vérifiez votre demande',
-    needLabel: 'Type de besoin', needPh: 'Sélectionnez une option', descLabel: 'Description du projet', descPh: 'Contexte, objectifs et problématique', featLabel: 'Fonctionnalités attendues', featPh: 'Listez les principales fonctionnalités',
+    q1: 'Vous êtes ?', modeLabel: 'Que souhaitez-vous ?', modes: { projet: 'Présenter un projet', devis: 'Recevoir un devis' }, q2: 'Quel est votre besoin ?', q3: 'Vos coordonnées', q4: 'Vérifiez votre demande',
+    needLabel: 'Type de besoin', needPh: 'Sélectionnez une option', descLabel: 'Description du projet', descPh: 'Votre situation, ce que vous voulez obtenir, ce qui vous bloque', featLabel: 'Ce que l’outil doit faire', featPh: 'Listez les principales actions',
     budgetLabel: 'Budget indicatif', delayLabel: 'Délai souhaité', undefinedOpt: 'Non défini',
     nameLabel: 'Nom complet', companyLabel: 'Entreprise', emailLabel: 'E-mail professionnel', phoneLabel: 'Téléphone',
     consent: 'J’accepte que MONARQ utilise ces informations pour répondre à ma demande.', more: 'En savoir plus',
@@ -23,7 +26,7 @@ const c = useCopy({
   en: {
     asideEyebrow: 'Your request', asideTitle: 'A few details are enough to get started.', steps: ['Your profile', 'Your need', 'Your details', 'Review'],
     okTitle: 'Request sent', okText: 'Thank you for your trust. Our team will get back to you to define the next steps.', home: 'Back to home',
-    q1: 'You are…', q2: 'What do you need?', q3: 'Your details', q4: 'Review your request',
+    q1: 'You are…', modeLabel: 'What would you like?', modes: { projet: 'Present a project', devis: 'Get a quote' }, q2: 'What do you need?', q3: 'Your details', q4: 'Review your request',
     needLabel: 'Type of need', needPh: 'Select an option', descLabel: 'Project description', descPh: 'Context, goals and challenge', featLabel: 'Expected features', featPh: 'List the main features',
     budgetLabel: 'Indicative budget', delayLabel: 'Desired timeline', undefinedOpt: 'Not defined',
     nameLabel: 'Full name', companyLabel: 'Company', emailLabel: 'Work email', phoneLabel: 'Phone',
@@ -41,7 +44,7 @@ const lists = {
 } as const
 const li = computed(() => (locale.value === 'fr' ? 0 : 1))
 const label = (k: keyof typeof lists, i: number) => (i < 0 ? '' : lists[k][i]![li.value])
-const form = reactive({ profile: -1, need: -1, description: '', features: '', budget: -1, delay: -1, name: '', email: '', phone: '', company: '', website: '' })
+const form = reactive({ profile: -1, need: Number.isInteger(askedNeed) && askedNeed >= 0 && askedNeed < 7 ? askedNeed : -1, description: '', features: '', budget: -1, delay: -1, name: '', email: '', phone: '', company: '', website: '' })
 const canContinue = computed(() => {
   if (step.value === 1) return form.profile >= 0
   if (step.value === 2) return form.need >= 0 && Boolean(form.description)
@@ -51,7 +54,7 @@ function submit() {
   if (!canContinue.value) return
   if (step.value < 4) { step.value++; return }
   const fr = (k: keyof typeof lists, i: number) => (i < 0 ? '' : lists[k][i]![0])
-  send({ ...form, profile: fr('profile', form.profile), need: fr('need', form.need), budget: fr('budget', form.budget), delay: fr('delay', form.delay), locale: locale.value, mode: props.mode })
+  send({ ...form, profile: fr('profile', form.profile), need: fr('need', form.need), budget: fr('budget', form.budget), delay: fr('delay', form.delay), locale: locale.value, mode: mode.value })
 }
 </script>
 
@@ -66,6 +69,7 @@ function submit() {
       <div v-if="submitted" class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p><NuxtLink to="/" class="button button-dark">{{ c.home }}</NuxtLink></div>
       <form v-else class="request-form" v-reveal="1" @submit.prevent="submit">
         <template v-if="step === 1">
+          <fieldset class="mode"><legend>{{ c.modeLabel }}</legend><label v-for="m in (['projet', 'devis'] as const)" :key="m"><input v-model="mode" type="radio" :value="m"> {{ c.modes[m] }}</label></fieldset>
           <h2>{{ c.q1 }}</h2>
           <div class="choice-grid"><label v-for="(p, i) in lists.profile" :key="p[0]"><input v-model="form.profile" type="radio" :value="i"><span>{{ p[li] }}</span></label></div>
         </template>
@@ -96,3 +100,11 @@ function submit() {
     </div>
   </section>
 </template>
+
+<style scoped>
+.mode { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; padding: 0; border: 0; font-size: 14px; }
+.mode legend { margin-bottom: 8px; font-weight: 700; }
+.mode label { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; }
+.mode input { width: auto; }
+.mode label { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+</style>

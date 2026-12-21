@@ -13,12 +13,12 @@ const { locale } = useSitePreferences()
 const copy = {
   fr: {
     eyebrow: 'Pourquoi MONARQ',
-    title: 'Une approche construite pour durer.',
+    title: 'Ce que vous y gagnez.',
     items: [
-      ['Vision produit', 'Nous partons des usages et des objectifs commerciaux.'],
-      ['Ingénierie logicielle', 'Nous construisons des systèmes robustes et maintenables.'],
-      ['Approche intégrée', 'Stratégie, design, développement et exploitation restent connectés.'],
-      ['Évolution continue', 'Nous créons pour accompagner les prochaines étapes de croissance.']
+      ['Utile', 'Nous partons de vos clients et de vos objectifs.'],
+      ['Solide', 'Un outil fiable et facile à réparer.'],
+      ['Simple à suivre', 'Conseil, design et développement avancent ensemble.'],
+      ['Durable', 'Votre outil suit la croissance de votre activité.']
     ]
   },
   en: {

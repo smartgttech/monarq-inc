@@ -31,8 +31,8 @@ withDefaults(defineProps<{
         <NuxtLink v-if="back" :to="back.to" class="ph-back"><Icon name="mdi:arrow-left" size="15" /> {{ back.label }}</NuxtLink>
         <p class="ph-eyebrow"><span />{{ eyebrow }}</p>
         <h1 id="ph-title" class="ph-title">
-          <span class="ph-line"><span v-for="(w, i) in title.split(' ')" :key="`t-${i}`" class="ph-mask"><span class="ph-word" :style="{ '--k': i }">{{ w }}</span></span></span>
-          <span v-if="accent" class="ph-line ph-accent"><span v-for="(w, i) in accent.split(' ')" :key="`a-${i}`" class="ph-mask"><span class="ph-word" :style="{ '--k': i + title.split(' ').length }">{{ w }}</span></span></span>
+          <span class="ph-line"><span v-for="(w, i) in title.split(' ')" :key="`t-${i}`" class="ph-mask"><span class="ph-word" :style="{ '--k': i }">{{ w }}</span>{{ ' ' }}</span></span>
+          <span v-if="accent" class="ph-line ph-accent"><span v-for="(w, i) in accent.split(' ')" :key="`a-${i}`" class="ph-mask"><span class="ph-word" :style="{ '--k': i + title.split(' ').length }">{{ w }}</span>{{ ' ' }}</span></span>
         </h1>
         <p v-if="description" class="ph-desc">{{ description }}</p>
         <div v-if="ctas?.length" class="ph-actions">

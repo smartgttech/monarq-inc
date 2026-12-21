@@ -2,15 +2,15 @@
 /** Expertises : hero principal, 3 domaines (liens vers les pages Products/Studio/Systems), méthode, CTA final. */
 const c = useCopy({
   fr: {
-    eyebrow: 'Ce que nous faisons', title: 'Trois expertises.', accent: 'Une même exigence.',
-    lead: 'Une idée devient un produit. Un produit s’intègre à une organisation. Un système bien pensé lui permet d’aller plus loin. MONARQ intervient à chaque étape de cette trajectoire.',
-    note: 'TROIS EXPERTISES · UNE EXIGENCE', explore: 'Explorer nos domaines', talk: 'Parler de votre projet',
-    headEyebrow: 'Nos domaines d’intervention', headTitle: 'De la première idée à l’écosystème complet.', headIntro: 'Chaque domaine répond à un enjeu différent. Ensemble, ils forment une approche continue de la transformation numérique.',
+    eyebrow: 'Ce que nous faisons', title: 'Trois façons', accent: 'de vous aider.',
+    lead: 'Créer un produit, construire votre application ou améliorer vos outils : MONARQ intervient à chaque étape.',
+    note: 'PRODUITS · STUDIO · SYSTEMS', explore: 'Explorer nos domaines', talk: 'Démarrer un projet',
+    headEyebrow: 'Nos domaines d’intervention', headTitle: 'De la première idée à l’outil complet.', headIntro: 'Chaque domaine répond à un besoin différent. Ensemble, ils couvrent tout votre projet.',
     kicker: 'Explorer ce domaine', covers: 'Ce que cela couvre',
     domains: [
-      { slug: 'products', name: 'MONARQ Products', promise: 'Créer ce qui n’existe pas encore.', text: 'Nous imaginons et faisons grandir nos propres produits numériques. Chaque produit part d’un usage concret, évolue avec ses utilisateurs et s’inscrit dans la durée.', caps: ['SaaS et plateformes', 'Logiciels métier', 'Produits spécialisés'], outcome: 'Des produits utiles, cohérents et prêts à évoluer.' },
-      { slug: 'studio', name: 'MONARQ Studio', promise: 'Donner une forme solide aux idées.', text: 'Nous accompagnons les organisations de la première intuition jusqu’à la mise en production : stratégie, expérience, architecture et développement.', caps: ['Stratégie produit et MVP', 'UX/UI et développement', 'Architecture et intégration'], outcome: 'Un produit numérique clair, fiable et exploitable.' },
-      { slug: 'systems', name: 'MONARQ Systems', promise: 'Faire mieux fonctionner l’existant.', text: 'Nous connectons les outils, simplifions les opérations et modernisons les fondations techniques pour rendre les organisations plus efficaces.', caps: ['Automatisation et IA', 'API et intégrations', 'Données, cloud et modernisation'], outcome: 'Des systèmes connectés, maîtrisés et évolutifs.' }
+      { slug: 'products', name: 'MONARQ Products', promise: 'Nos propres logiciels.', text: 'Nous imaginons et faisons grandir nos propres produits numériques. Chaque produit part d’un usage concret, évolue avec ses utilisateurs et s’inscrit dans la durée.', caps: ['SaaS et plateformes', 'Logiciels métier', 'Produits spécialisés'], outcome: 'Des produits utiles, cohérents et prêts à évoluer.' },
+      { slug: 'studio', name: 'MONARQ Studio', promise: 'Votre idée devient une application.', text: 'Nous accompagnons les organisations de la première intuition jusqu’à la mise en production : conseil, design et développement.', caps: ['Stratégie produit et MVP', 'UX/UI et développement', 'Architecture et intégration'], outcome: 'Un produit numérique clair, fiable et exploitable.' },
+      { slug: 'systems', name: 'MONARQ Systems', promise: 'Vos outils fonctionnent mieux.', text: 'Nous relions vos outils, supprimons les tâches inutiles et remettons à jour ce qui a vieilli.', caps: ['Automatisation et IA', 'API et intégrations', 'Données, cloud et modernisation'], outcome: 'Des outils reliés, fiables et à jour.' }
     ],
     methodEyebrow: 'Notre manière d’avancer', methodTitle: 'Pas de technologie pour la technologie.',
     method: [['Écouter', 'Comprendre le contexte, les utilisateurs, les contraintes et le résultat attendu.'], ['Clarifier', 'Définir la bonne réponse avant de choisir la technologie.'], ['Construire', 'Avancer par étapes, avec des choix explicites et une qualité vérifiable.'], ['Faire grandir', 'Mesurer, ajuster et accompagner la solution après son lancement.']]
@@ -18,7 +18,7 @@ const c = useCopy({
   en: {
     eyebrow: 'What we do', title: 'Three disciplines.', accent: 'One standard.',
     lead: 'An idea becomes a product. A product fits into an organisation. A well-designed system lets it go further. MONARQ is involved at every step of that journey.',
-    note: 'THREE DISCIPLINES · ONE STANDARD', explore: 'Explore our disciplines', talk: 'Talk about your project',
+    note: 'THREE DISCIPLINES · ONE STANDARD', explore: 'Explore our disciplines', talk: 'Start a project',
     headEyebrow: 'Where we work', headTitle: 'From the first idea to the complete ecosystem.', headIntro: 'Each discipline answers a different challenge. Together they form a continuous approach to digital transformation.',
     kicker: 'Explore this discipline', covers: 'What it covers',
     domains: [

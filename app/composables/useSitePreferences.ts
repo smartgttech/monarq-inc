@@ -4,7 +4,7 @@ export type SiteTheme = 'dark' | 'light'
 const messages = {
   fr: {
     home: 'Accueil', expertise: 'Expertises', services: 'Services', products: 'Produits', about: 'À propos', contact: 'Contact',
-    project: 'Parlons de votre projet', start: 'Démarrer un projet', explore: 'Découvrir notre approche',
+    project: 'Démarrer un projet', start: 'Démarrer un projet', explore: 'Découvrir notre approche',
     eyebrow: 'L’indépendance de penser. La précision de construire.',
     titleA: 'Nous donnons', titleAccent: 'forme', titleB: 'aux idées qui font avancer.',
     description: 'Nous imaginons et construisons des produits numériques, des expériences et des systèmes qui rendent les ambitions possibles.',
@@ -13,7 +13,7 @@ const messages = {
   },
   en: {
     home: 'Home', expertise: 'Expertise', services: 'Services', products: 'Products', about: 'About', contact: 'Contact',
-    project: 'Let’s talk about your project', start: 'Start a project', explore: 'Discover our approach',
+    project: 'Start a project', start: 'Start a project', explore: 'Discover our approach',
     eyebrow: 'Independent thinking. Precision in every build.',
     titleA: 'We give', titleAccent: 'shape', titleB: 'to ideas that move us forward.',
     description: 'We imagine and build digital products, meaningful experiences and systems that turn ambition into possibility.',

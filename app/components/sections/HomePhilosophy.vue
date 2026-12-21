@@ -20,25 +20,25 @@ const copy = {
   fr: {
     eyebrow: 'Notre approche',
     // Le titre est découpé en deux lignes : la 2e reçoit le dégradé de marque.
-    title: 'La technologie comme outil de résolution des problèmes',
-    lineA: 'La technologie comme outil',
-    lineB: 'de résolution des problèmes',
+    title: 'La technologie pour régler de vrais problèmes',
+    lineA: 'La technologie pour',
+    lineB: 'régler de vrais problèmes',
     intro: [
       'Chez MONARQ, chaque projet part d’un besoin réel : une tâche trop longue, des outils qui ne communiquent pas, une information introuvable. Nous commençons par comprendre ce qui bloque.',
-      'Puis nous unissons stratégie, conception et ingénierie pour construire une solution simple à utiliser, fiable au quotidien et capable d’évoluer avec votre activité.'
+      'Puis nous créons un outil simple, fiable au quotidien, qui grandit avec votre activité.'
     ],
     benefitsLabel: 'Ce que cela change pour vous',
-    benefits: ['Gain de temps', 'Moins d’erreurs', 'Données fiables', 'Évolutivité'],
+    benefits: ['Gain de temps', 'Moins d’erreurs', 'Informations à jour', 'Un outil qui grandit avec vous'],
     cta: 'Découvrir nos expertises',
     pillars: [
-      { n: '01', title: 'Partir du réel', text: 'Nous observons les usages avant de dessiner la moindre interface : qui utilise l’outil, à quel moment, et ce qui le ralentit.' },
+      { n: '01', title: 'Partir du réel', text: 'Nous observons les usages avant de dessiner le premier écran : qui utilise l’outil, à quel moment, et ce qui le ralentit.' },
       { n: '02', title: 'Simplifier avant d’ajouter', text: 'Chaque fonctionnalité doit justifier sa présence. Moins d’écrans et d’étapes, c’est plus d’adoption et moins d’erreurs.' },
-      { n: '03', title: 'Construire pour durer', text: 'Architecture évolutive, code maintenable, documentation claire : la solution reste utile quand votre activité grandit.' }
+      { n: '03', title: 'Faire du solide', text: 'Un outil bien construit et bien expliqué, qui reste utile quand votre activité grandit.' }
     ],
     storyLabel: 'Du problème à la solution',
     stories: [
       { tag: 'Le constat', title: 'Des outils qui ne se parlent pas', text: 'Tâches en double, informations dispersées, retards qui s’accumulent.' },
-      { tag: 'Notre travail', title: 'Comprendre, puis concevoir', text: 'Nous cartographions le besoin et dessinons la solution la plus simple.' },
+      { tag: 'Notre travail', title: 'Comprendre, puis concevoir', text: 'Nous notons vos besoins et dessinons la solution la plus simple.' },
       { tag: 'Le résultat', title: 'Un système clair et connecté', text: 'Une plateforme unique, des données à jour et une activité qui avance.' }
     ]
   },
@@ -87,10 +87,10 @@ const lineBWords = computed(() => c.value.lineB.split(' '))
         <!-- aria-label = titre complet ; les mots animés sont masqués aux lecteurs d'écran -->
         <h2 id="approach-title" class="ap-title" :aria-label="c.title">
           <span class="ap-line" aria-hidden="true">
-            <span v-for="(word, i) in lineAWords" :key="`a-${i}`" class="w-mask"><span class="word" :style="{ '--w': i }">{{ word }}</span></span>
+            <span v-for="(word, i) in lineAWords" :key="`a-${i}`" class="w-mask"><span class="word" :style="{ '--w': i }">{{ word }}</span>{{ ' ' }}</span>
           </span>
           <span class="ap-line ap-accent" aria-hidden="true">
-            <span v-for="(word, i) in lineBWords" :key="`b-${i}`" class="w-mask"><span class="word" :style="{ '--w': i + lineAWords.length }">{{ word }}</span></span>
+            <span v-for="(word, i) in lineBWords" :key="`b-${i}`" class="w-mask"><span class="word" :style="{ '--w': i + lineAWords.length }">{{ word }}</span>{{ ' ' }}</span>
           </span>
         </h2>
       </header>

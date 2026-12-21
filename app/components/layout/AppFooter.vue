@@ -11,7 +11,7 @@ const { open: openCookies } = useConsent()
 const c = useCopy({
   fr: {
     tagline: 'Construire ce qui compte.',
-    about: 'Une entreprise indépendante qui conçoit ses propres produits et transforme ceux des autres.',
+    about: 'Une entreprise indépendante qui crée ses propres logiciels et ceux de ses clients.',
     company: 'Entreprise', aboutLink: 'À propos', contact: 'Contact', faq: 'FAQ', services: 'Services',
     expertises: 'Expertises', products: 'Produits', info: 'Informations',
     legal: 'Mentions légales', privacy: 'Confidentialité', terms: 'Conditions d’utilisation', cookies: 'Gérer les cookies',
@@ -63,7 +63,7 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
       </div>
 
       <div class="ft-bottom">
-        <span>© {{ year }} {{ site.legalName }}. {{ c.rights }}</span>
+        <span>© {{ year }} {{ site.legalName }} {{ c.rights }}</span>
         <span class="ft-sign">MONARQ — {{ c.tagline }}</span>
         <button type="button" class="ft-top-btn" @click="scrollTop">{{ c.top }} <Icon name="mdi:arrow-up" size="15" /></button>
       </div>

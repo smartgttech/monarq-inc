@@ -4,7 +4,7 @@ const { locale } = useSitePreferences()
 const c = useCopy({
   fr: {
     eyebrow: 'MONARQ Products', title: 'Des idées transformées', accent: 'en produits.',
-    lead: 'Nous concevons, développons et faisons évoluer des technologies pensées pour produire un impact réel.',
+    lead: 'Des logiciels que nous créons et améliorons nous-mêmes.',
     note: 'DES IDÉES, DES PRODUITS', cta: 'Voir le catalogue', ctaTalk: 'Proposer une idée',
     filters: 'Filtrer les produits', discover: 'Découvrir',
     cats: { Tous: 'Tous', SaaS: 'SaaS', Technologie: 'Technologie', Réservation: 'Réservation', Collaboration: 'Collaboration' }

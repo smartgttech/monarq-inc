@@ -13,12 +13,12 @@ const { locale } = useSitePreferences()
 const copy = {
   fr: {
     eyebrow: 'Notre méthode',
-    title: 'De la vision à la réalité.',
+    title: 'De l’idée à l’outil.',
     steps: [
-      ['Comprendre', 'Identifier le besoin réel, les contraintes et les objectifs.'],
-      ['Concevoir', 'Transformer la vision en une expérience claire et structurée.'],
-      ['Construire', 'Développer avec exigence, fiabilité et évolutivité.'],
-      ['Faire évoluer', 'Mesurer, améliorer et accompagner la croissance.']
+      ['Comprendre', 'Votre besoin, votre budget, votre objectif.'],
+      ['Concevoir', 'Nous dessinons les écrans avec vous.'],
+      ['Construire', 'Nous développons par étapes et testons.'],
+      ['Améliorer', 'Nous corrigeons et ajoutons ce qui vous sert.']
     ]
   },
   en: {

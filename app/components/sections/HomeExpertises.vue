@@ -17,17 +17,17 @@ const { locale } = useSitePreferences()
 const copy = {
   fr: {
     eyebrow: 'Expertises techniques',
-    title: 'Une expertise qui couvre tout le cycle de vie d’un produit.',
-    lead: 'Huit domaines, une même racine : l’ingénierie logicielle.',
+    title: 'Nous vous accompagnons de l’idée au suivi.',
+    lead: 'Huit savoir-faire, réunis dans une seule équipe.',
     items: [
-      ['Développement logiciel', 'Applications web et mobiles robustes, du MVP à la production.'],
-      ['Architecture applicative', 'Des fondations claires, modulaires et prêtes à évoluer.'],
-      ['SaaS et multi-tenancy', 'Plateformes multi-clients avec des données bien isolées.'],
-      ['Intelligence artificielle', 'Assistants et analyses intelligentes intégrés à vos outils.'],
-      ['Automatisation', 'Les tâches répétitives transformées en flux fiables.'],
-      ['API et intégrations', 'Vos outils et vos données connectés de façon sûre.'],
-      ['Cloud et infrastructure', 'Hébergement, déploiement et supervision pour durer.'],
-      ['UX/UI et design systems', 'Des interfaces claires, cohérentes et accessibles.']
+      ['Applications', 'Sites et applications web et mobiles, de la première version à la version complète.'],
+      ['Base technique', 'Une base solide, facile à faire évoluer.'],
+      ['Logiciels en ligne (SaaS)', 'Un même service pour plusieurs clients, chacun avec ses données séparées.'],
+      ['Intelligence artificielle', 'Des assistants et des analyses ajoutés à vos outils.'],
+      ['Automatisation', 'Les tâches répétitives se font toutes seules.'],
+      ['Outils connectés', 'Vos logiciels échangent leurs informations en sécurité.'],
+      ['Hébergement', 'Mise en ligne et surveillance de votre service.'],
+      ['Design', 'Des écrans clairs, faciles à utiliser par tous.']
     ]
   },
   en: {

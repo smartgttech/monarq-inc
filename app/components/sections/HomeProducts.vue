@@ -22,8 +22,8 @@ const copy = {
   fr: {
     eyebrow: 'MONARQ Products',
     title: 'Des idées transformées en produits.',
-    lead: 'Des produits conçus, développés et exploités par MONARQ pour répondre à des besoins précis.',
-    advantage: 'Plus-value',
+    lead: 'Nos propres logiciels, créés et gérés par MONARQ.',
+    advantage: 'Ce que ça change',
     status: { Disponible: 'Disponible', 'En développement': 'En développement', 'Bientôt disponible': 'Bientôt disponible' },
     cta: 'Voir tous nos produits',
     ctaNote: 'Une idée de produit ? Parlons-en.',
@@ -31,7 +31,7 @@ const copy = {
     items: {
       ovialys: {
         domain: 'Gestion de salons de coiffure',
-        meta: 'SaaS · Beauté et bien-être',
+        meta: 'Logiciel en ligne · Beauté et bien-être',
         text: 'La plateforme qui simplifie le quotidien des salons : agenda, clients, équipe et activité réunis au même endroit.',
         points: [
           ['Un agenda qui s’adapte', 'Rendez-vous, plannings d’équipe et rappels dans une seule vue.'],
@@ -45,13 +45,13 @@ const copy = {
         text: 'Une technologie spécialisée, conçue autour de besoins avancés là où les solutions standard montrent leurs limites.',
         points: [
           ['Conçue sur mesure', 'Pensée pour des cas exigeants plutôt que pour le grand public.'],
-          ['Fiable dans la durée', 'Une architecture robuste, construite pour tenir dans le temps.'],
-          ['Prête à évoluer', 'Un socle technique qui accueille de nouvelles capacités.']
+          ['Fiable dans la durée', 'Une base solide, faite pour durer.'],
+          ['Prête à évoluer', 'De nouvelles fonctions peuvent être ajoutées.']
         ]
       },
       'booking-land': {
         domain: 'Réservation en ligne',
-        meta: 'SaaS · Réservation',
+        meta: 'Logiciel en ligne · Réservation',
         text: 'Une solution de réservation adaptée aux nouveaux usages : simple pour le client, claire pour l’équipe.',
         points: [
           ['Un parcours simple', 'Le client choisit son créneau et confirme en quelques étapes.'],

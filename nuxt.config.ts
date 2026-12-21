@@ -17,6 +17,12 @@ export default defineNuxtConfig({
       gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
     }
   },
+  routeRules: {
+    // Ancienne page de devis → formulaire unique (redirection définitive)
+    '/demander-un-devis': { redirect: { to: '/demander-un-projet?type=devis', statusCode: 301 } },
+    // En-têtes de sécurité de base
+    '/**': { headers: { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' } }
+  },
   modules: ['@nuxt/icon'],
   icon: { clientBundle: { scan: true } },
   css: ['@fontsource-variable/manrope', '@fontsource-variable/inter', '~/assets/css/main.css'],

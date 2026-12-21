@@ -1,12 +1,12 @@
 <script setup lang="ts">
-/** Mentions légales — FR/EN. Champs « À COMPLÉTER » = informations pas encore disponibles (immatriculation, domaine). */
+/** Mentions légales — FR/EN. Le directeur de la publication vient de utils/site.ts. */
 const c = useCopy({
   fr: {
     eyebrow: 'Informations légales', title: 'Mentions légales.',
-    intro: 'Informations légales concernant le site {domain} et son éditeur.', updated: 'Dernière mise à jour : 19 décembre 2026',
+    intro: 'Informations légales concernant le site {domain} et son éditeur.', updated: 'Dernière mise à jour : 21 décembre 2026',
     sections: [
-      { h: 'Éditeur du site', p: ['Le site {domain} est édité par {legal}, société en cours de création et d’immatriculation au Cameroun.'], l: ['Dénomination : {legal}', 'Siège : {address}', 'Immatriculation : {reg} (en cours)', 'Forme juridique et capital : [À COMPLÉTER à l’immatriculation]', 'Courriel : {email}'] },
-      { h: 'Directeur de la publication', p: ['[À COMPLÉTER : nom et fonction du directeur de la publication]'] },
+      { h: 'Éditeur du site', p: ['Le site {domain} est édité par {legal}, société en cours de création et d’immatriculation au Cameroun.'], l: ['Dénomination : {legal}', 'Siège : {address}', 'Immatriculation : en cours', 'Courriel : {email}'] },
+      ...(site.director ? [{ h: 'Directeur de la publication', p: ['{director}'] }] : []),
       { h: 'Conception et développement', p: ['Le site a été conçu et développé par MONARQ.'] },
       { h: 'Hébergement', p: ['Le site est hébergé par {host}, États-Unis (vercel.com). Le site est actuellement accessible à une adresse provisoire ; un nom de domaine propre à MONARQ sera mis en place ultérieurement.'] },
       { h: 'Propriété intellectuelle', p: ['L’ensemble des éléments du site (textes, visuels, logos, identité graphique, code, illustrations, animations) est protégé par le droit de la propriété intellectuelle et reste la propriété de MONARQ ou de ses ayants droit.', 'Toute reproduction, représentation, modification ou exploitation, totale ou partielle, sans autorisation écrite préalable est interdite.'] },
@@ -20,10 +20,10 @@ const c = useCopy({
   },
   en: {
     eyebrow: 'Legal information', title: 'Legal notice.',
-    intro: 'Legal information about the website {domain} and its publisher.', updated: 'Last updated: 19 December 2026',
+    intro: 'Legal information about the website {domain} and its publisher.', updated: 'Last updated: 21 December 2026',
     sections: [
-      { h: 'Website publisher', p: ['The website {domain} is published by {legal}, a company currently being incorporated and registered in Cameroon.'], l: ['Name: {legal}', 'Registered office: {address}', 'Registration: {reg} (in progress)', 'Legal form and share capital: [TO BE COMPLETED upon registration]', 'Email: {email}'] },
-      { h: 'Publication director', p: ['[TO BE COMPLETED: name and position of the publication director]'] },
+      { h: 'Website publisher', p: ['The website {domain} is published by {legal}, a company currently being incorporated and registered in Cameroon.'], l: ['Name: {legal}', 'Registered office: {address}', 'Registration: in progress', 'Email: {email}'] },
+      ...(site.director ? [{ h: 'Publication director', p: ['{director}'] }] : []),
       { h: 'Design and development', p: ['The website was designed and developed by MONARQ.'] },
       { h: 'Hosting', p: ['The website is hosted by {host}, United States (vercel.com). It is currently available at a temporary address; a dedicated MONARQ domain name will be set up later.'] },
       { h: 'Intellectual property', p: ['All elements of the website (texts, visuals, logos, brand identity, code, illustrations, animations) are protected by intellectual property law and remain the property of MONARQ or its rights holders.', 'Any reproduction, representation, modification or use, in whole or in part, without prior written permission is prohibited.'] },

@@ -3,12 +3,12 @@
 const c = useCopy({
   fr: {
     eyebrow: 'À propos', title: 'Une entreprise indépendante', accent: 'qui construit des technologies.',
-    lead: 'MONARQ conçoit ses propres produits et accompagne les organisations dans la transformation de leurs idées et systèmes.',
+    lead: 'MONARQ crée ses propres logiciels et aide les entreprises à concrétiser leurs idées et à améliorer leurs outils.',
     note: 'INDÉPENDANTS, EXIGEANTS', cta: 'Nous contacter', ctaB: 'Nos produits',
-    vision: 'Notre vision', visionT: 'Faire de la technologie un avantage clair, utile et durable.',
-    mission: 'Notre mission', missionT: 'Comprendre les problèmes réels, concevoir les bonnes solutions et les rendre évolutives.',
+    vision: 'Notre vision', visionT: 'Que la technologie vous aide vraiment, et longtemps.',
+    mission: 'Notre mission', missionT: 'Comprendre votre problème, créer la bonne solution et la faire grandir avec vous.',
     valuesEyebrow: 'Nos valeurs', valuesTitle: 'Ce qui guide chacune de nos décisions.',
-    values: [['Utilité', 'Chaque fonctionnalité doit servir un objectif réel.'], ['Exigence', 'Nous construisons pour la qualité, la fiabilité et le temps long.'], ['Clarté', 'Nous rendons les décisions complexes compréhensibles.'], ['Évolution', 'Nous concevons des systèmes capables de grandir.']]
+    values: [['Utilité', 'Chaque fonctionnalité doit servir un objectif réel.'], ['Exigence', 'Nous faisons un travail soigné, fiable et durable.'], ['Clarté', 'Nous expliquons les choix techniques avec des mots simples.'], ['Évolution', 'Nos outils peuvent grandir avec vous.']]
   },
   en: {
     eyebrow: 'About', title: 'An independent company', accent: 'that builds technology.',

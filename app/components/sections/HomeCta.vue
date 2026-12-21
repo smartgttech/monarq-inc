@@ -19,7 +19,7 @@ const copy = {
   fr: {
     eyebrow: 'Parlons-en',
     title: 'Vous avez un projet en tête ?',
-    lead: 'Une idée à concrétiser, un système à moderniser ou une solution à trouver ? Parlons-en.',
+    lead: 'Une idée, un outil à améliorer, un problème à régler ? Écrivez-nous.',
     start: 'Démarrer un projet',
     book: 'Réserver une consultation',
     marquee: 'Parlons-en'
