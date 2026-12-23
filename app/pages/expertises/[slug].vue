@@ -48,7 +48,7 @@ useSchema(() => ({ '@context': 'https://schema.org', '@type': 'Service', name: p
 
     <div id="methode"><NumberedSteps :eyebrow="c.stepsEyebrow" :title="c.stepsTitle" :items="page.steps" tone="deep" /></div>
     <NumberedRows :eyebrow="c.comEyebrow" :title="page.result" :items="page.commitments" tone="plain" />
-    <HomeCta />
+    <FinalCta :context="slug" />
   </div>
 </template>
 

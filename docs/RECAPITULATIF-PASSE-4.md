@@ -63,3 +63,24 @@ Autres changements :
 - Logos et maquettes de Reserv_AI : provisoires, comme les autres.
 
 **À fournir plus tard :** vrais logos et captures d'écran ; lien d'accès de Booking Land quand le parcours est complet (renseigner `url` dans `utils/products.ts`) ; modules réels de HIVE.
+
+---
+
+# Passe 6 — Section finale avant le pied de page (22 décembre 2026)
+
+Vérifié : 22 tests réussis, compilation réussie, rendu contrôlé sur ordinateur et mobile.
+
+| Point | Avant | Après |
+|---|---|---|
+| Bandeau « Parlons-en » | Répété 8 fois, défilement continu | **Supprimé** (plus de répétition dans la page ni pour les lecteurs d'écran) |
+| Fond | Corail plein, hauteur d'écran | **Violet profond**, comme prévu au cahier de conception, lueurs discrètes, papillon en filigrane fixe |
+| Contenu | Le même texte sur 9 pages | **Un texte adapté à chaque page** (accueil, expertises, Products, Studio, Systems, chaque produit) |
+| Conversion | 2 boutons identiques partout | **3 chemins** selon le niveau de décision : présenter un projet · recevoir un devis · réserver 30 minutes. Le plus adapté à la page est « Conseillé » |
+| Pré-remplissage | Aucun | Studio ouvre le devis « application », Systems le besoin « automatisation » |
+| Confiance | Aucune | Sans engagement · Sans jargon · Informations confidentielles |
+| Secours | Aucun | Lien WhatsApp |
+| Animations | Défilement permanent + anneaux animés | Apparition à l'entrée dans l'écran seulement |
+
+Pages concernées : accueil, `/expertises`, `/expertises/products|studio|systems`, les 5 fiches produit.
+Textes à modifier : `app/utils/ctaCopy.ts`. Composant : `app/components/sections/FinalCta.vue`.
+À vérifier par vous : « Sans engagement » est une promesse commerciale. Retirez-la dans `ctaLabels` si elle ne vous convient pas.

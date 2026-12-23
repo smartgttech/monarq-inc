@@ -23,6 +23,6 @@ const ctas = computed(() => [
   <div v-if="product">
     <PageHero :eyebrow="`${statusLabel[locale][product.status]} · ${txt.domain}`" :title="product.name" :description="txt.text" object="orb" :note="c.note" :back="{ to: '/produits', label: c.back }" :ctas="ctas" />
     <NumberedRows :eyebrow="c.adv" :title="c.advTitle" :items="txt.points" tone="plain" />
-    <HomeCta />
+    <FinalCta :context="product.slug" />
   </div>
 </template>

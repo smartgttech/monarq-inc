@@ -65,7 +65,7 @@ usePageSeo('expertises')
     </section>
 
     <NumberedSteps :eyebrow="c.methodEyebrow" :title="c.methodTitle" :items="c.method" tone="deep" />
-    <HomeCta />
+    <FinalCta context="expertises" />
   </div>
 </template>
 

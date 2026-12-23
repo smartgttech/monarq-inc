@@ -12,6 +12,6 @@ usePageSeo('home')
     <HomeExpertises />
     <HomeProcess />
     <HomeWhy />
-    <HomeCta />
+    <FinalCta context="home" />
   </div>
 </template>
