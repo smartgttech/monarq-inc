@@ -7,19 +7,19 @@ const c = useCopy({
     lead: 'Des logiciels que nous créons et améliorons nous-mêmes.',
     note: 'DES IDÉES, DES PRODUITS', cta: 'Voir le catalogue', ctaTalk: 'Proposer une idée',
     filters: 'Filtrer les produits', discover: 'Découvrir',
-    cats: { Tous: 'Tous', SaaS: 'SaaS', Technologie: 'Technologie', Réservation: 'Réservation', Collaboration: 'Collaboration' }
+    cats: { Tous: 'Tous', Logiciel: 'Logiciels en ligne', Gestion: 'Gestion d’entreprise', IA: 'Intelligence artificielle' }
   },
   en: {
     eyebrow: 'MONARQ Products', title: 'Ideas turned', accent: 'into products.',
-    lead: 'We design, build and evolve technologies made to create real impact.',
+    lead: 'Software we build and improve ourselves.',
     note: 'IDEAS, PRODUCTS', cta: 'Browse the catalogue', ctaTalk: 'Suggest an idea',
     filters: 'Filter products', discover: 'Discover',
-    cats: { Tous: 'All', SaaS: 'SaaS', Technologie: 'Technology', Réservation: 'Booking', Collaboration: 'Collaboration' }
+    cats: { Tous: 'All', Logiciel: 'Online software', Gestion: 'Business management', IA: 'Artificial intelligence' }
   }
 })
 usePageSeo('produits')
 const active = ref('Tous')
-const categories = ['Tous', 'SaaS', 'Technologie', 'Réservation', 'Collaboration']
+const categories = ['Tous', 'Logiciel', 'Gestion', 'IA'] as const
 const filtered = computed(() => active.value === 'Tous' ? products : products.filter(p => p.category === active.value))
 </script>
 

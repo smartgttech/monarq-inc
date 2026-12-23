@@ -24,104 +24,18 @@ const copy = {
     title: 'Des idées transformées en produits.',
     lead: 'Nos propres logiciels, créés et gérés par MONARQ.',
     advantage: 'Ce que ça change',
-    status: { Disponible: 'Disponible', 'En développement': 'En développement', 'Bientôt disponible': 'Bientôt disponible' },
     cta: 'Voir tous nos produits',
     ctaNote: 'Une idée de produit ? Parlons-en.',
-    open: { visit: 'Visiter la plateforme', discover: 'Découvrir le produit' },
-    items: {
-      ovialys: {
-        domain: 'Gestion de salons de coiffure',
-        meta: 'Logiciel en ligne · Beauté et bien-être',
-        text: 'La plateforme qui simplifie le quotidien des salons : agenda, clients, équipe et activité réunis au même endroit.',
-        points: [
-          ['Un agenda qui s’adapte', 'Rendez-vous, plannings d’équipe et rappels dans une seule vue.'],
-          ['Pensé pour plusieurs salons', 'Un compte, plusieurs établissements, des données bien séparées.'],
-          ['Une activité lisible', 'Clients, prestations et chiffre d’affaires suivis en un coup d’œil.']
-        ]
-      },
-      'ars-1': {
-        domain: 'Technologie spécialisée',
-        meta: 'Technologie · Usage avancé',
-        text: 'Une technologie spécialisée, conçue autour de besoins avancés là où les solutions standard montrent leurs limites.',
-        points: [
-          ['Conçue sur mesure', 'Pensée pour des cas exigeants plutôt que pour le grand public.'],
-          ['Fiable dans la durée', 'Une base solide, faite pour durer.'],
-          ['Prête à évoluer', 'De nouvelles fonctions peuvent être ajoutées.']
-        ]
-      },
-      'booking-land': {
-        domain: 'Réservation en ligne',
-        meta: 'Logiciel en ligne · Réservation',
-        text: 'Une solution de réservation adaptée aux nouveaux usages : simple pour le client, claire pour l’équipe.',
-        points: [
-          ['Un parcours simple', 'Le client choisit son créneau et confirme en quelques étapes.'],
-          ['Des disponibilités fiables', 'Les créneaux reflètent la réalité, sans double réservation.'],
-          ['Adaptée à vos usages', 'Un outil flexible pour différents types d’activités.']
-        ]
-      },
-      hive: {
-        domain: 'Collaboration',
-        meta: 'Plateforme · Équipes et opérations',
-        text: 'Une plateforme collaborative qui connecte les équipes et les opérations autour d’un même espace de travail.',
-        points: [
-          ['Tout au même endroit', 'Tâches, échanges et informations réunis, sans outils dispersés.'],
-          ['Des équipes alignées', 'Chacun sait qui fait quoi, et où en est le travail.'],
-          ['Des opérations visibles', 'Un suivi clair de l’avancement, du terrain à la direction.']
-        ]
-      }
-    }
+    open: { visit: 'Visiter la plateforme', discover: 'Découvrir le produit' }
   },
   en: {
     eyebrow: 'MONARQ Products',
     title: 'Ideas turned into products.',
-    lead: 'Products designed, built and operated by MONARQ to answer specific needs.',
-    advantage: 'Added value',
-    status: { Disponible: 'Available', 'En développement': 'In development', 'Bientôt disponible': 'Coming soon' },
+    lead: 'Our own software, built and run by MONARQ.',
+    advantage: 'What it changes',
     cta: 'See all our products',
     ctaNote: 'Got a product idea? Let’s talk.',
-    open: { visit: 'Visit the platform', discover: 'Discover the product' },
-    items: {
-      ovialys: {
-        domain: 'Hair salon management',
-        meta: 'SaaS · Beauty and wellness',
-        text: 'The platform that simplifies daily life in salons: schedule, clients, team and activity in one place.',
-        points: [
-          ['A schedule that adapts', 'Appointments, team planning and reminders in a single view.'],
-          ['Built for multiple salons', 'One account, several locations, cleanly separated data.'],
-          ['Readable activity', 'Clients, services and revenue tracked at a glance.']
-        ]
-      },
-      'ars-1': {
-        domain: 'Specialised technology',
-        meta: 'Technology · Advanced use',
-        text: 'A specialised technology built around advanced needs, where standard solutions reach their limits.',
-        points: [
-          ['Made to measure', 'Designed for demanding cases rather than the mass market.'],
-          ['Reliable over time', 'A robust architecture built to last.'],
-          ['Ready to evolve', 'A technical foundation that welcomes new capabilities.']
-        ]
-      },
-      'booking-land': {
-        domain: 'Online booking',
-        meta: 'SaaS · Booking',
-        text: 'A booking solution made for new ways of working: simple for the customer, clear for the team.',
-        points: [
-          ['A simple journey', 'Customers pick a slot and confirm in a few steps.'],
-          ['Reliable availability', 'Slots reflect reality, with no double bookings.'],
-          ['Fits your use', 'A flexible tool for different kinds of business.']
-        ]
-      },
-      hive: {
-        domain: 'Collaboration',
-        meta: 'Platform · Teams and operations',
-        text: 'A collaborative platform that connects teams and operations in a single workspace.',
-        points: [
-          ['Everything in one place', 'Tasks, conversations and information together, no scattered tools.'],
-          ['Aligned teams', 'Everyone knows who does what, and where the work stands.'],
-          ['Visible operations', 'Clear progress tracking, from the field to leadership.']
-        ]
-      }
-    }
+    open: { visit: 'Visit the platform', discover: 'Discover the product' }
   }
 } as const
 
@@ -132,10 +46,10 @@ const items = computed(() => products.map((p, i) => {
   const external = p.status === 'Disponible' && !!p.url
   return {
     ...p,
-    ...c.value.items[p.slug as keyof typeof c.value.items],
+    ...productCopy[locale.value][p.slug], // textes : source unique utils/productCopy.ts
     index: String(i + 1).padStart(2, '0'),
     total: String(products.length).padStart(2, '0'),
-    statusLabel: c.value.status[p.status],
+    statusLabel: statusLabel[locale.value][p.status],
     isAvailable: p.status === 'Disponible',
     // Plateforme externe si le produit est disponible et l'URL connue, sinon fiche produit
     external,
@@ -145,7 +59,7 @@ const items = computed(() => products.map((p, i) => {
   }
 }))
 // Teinte du halo derrière chaque maquette
-const glow: Record<string, string> = { ovialys: '#a77be0', 'ars-1': '#ff786e', 'booking-land': '#e8b4c8', hive: '#f17b9e' }
+const glow: Record<string, string> = { ovialys: '#a77be0', 'ars-1': '#ff786e', 'booking-land': '#e8b4c8', hive: '#f17b9e', 'reserv-ai': '#c9a2ff' }
 
 /* ───────────── Animation pilotée par le scroll ───────────── */
 const root = ref<HTMLElement | null>(null)

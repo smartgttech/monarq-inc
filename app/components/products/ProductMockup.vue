@@ -5,7 +5,7 @@
  * Le SVG est toujours « sombre » : il s'inscrit dans la carte produit, quel que soit le thème.
  */
 const props = defineProps<{ slug: string }>()
-const accents: Record<string, string> = { ovialys: '#a77be0', 'ars-1': '#ff786e', 'booking-land': '#e8e1ef', hive: '#f17b9e' }
+const accents: Record<string, string> = { ovialys: '#a77be0', 'ars-1': '#ff786e', 'booking-land': '#e8e1ef', hive: '#f17b9e', 'reserv-ai': '#c9a2ff' }
 const accent = computed(() => accents[props.slug] ?? '#a77be0')
 // Alvéole hexagonale centrée en (cx, cy), rayon r
 const hex = (cx: number, cy: number, r: number) =>
@@ -54,6 +54,18 @@ const hex = (cx: number, cy: number, r: number) =>
       <rect class="ln" x="312" y="76" width="110" height="9" rx="4.500" />
       <rect v-for="n in 5" :key="n" :class="n === 3 ? 'acc' : 'slot'" x="312" :y="100 + (n - 1) * 40" width="176" height="30" rx="15" />
       <rect class="coral" x="312" y="316" width="176" height="32" rx="10" /><rect x="360" y="328" width="80" height="8" rx="4" fill="#21152f" opacity=".75" />
+    </g>
+
+    <!-- RESERV_AI : discussion avec l'assistant + étapes de la réservation -->
+    <g v-else-if="slug === 'reserv-ai'">
+      <rect class="pan" x="22" y="58" width="290" height="300" rx="14" />
+      <rect class="accsoft" x="40" y="78" width="170" height="34" rx="14" /><rect class="ln" x="54" y="92" width="110" height="7" rx="3.500" />
+      <rect class="slot" x="120" y="126" width="174" height="34" rx="14" /><rect class="dim" x="134" y="140" width="120" height="7" rx="3.500" />
+      <rect class="accsoft" x="40" y="174" width="196" height="50" rx="14" /><rect class="ln" x="54" y="188" width="150" height="7" rx="3.500" /><rect class="ln" x="54" y="203" width="96" height="7" rx="3.500" />
+      <rect class="slot" x="40" y="318" width="254" height="26" rx="13" />
+      <g v-for="n in 4" :key="n"><circle :class="n < 3 ? 'acc' : 'dim'" cx="344" :cy="92 + (n - 1) * 62" r="14" /><rect class="ln" x="370" :y="86 + (n - 1) * 62" width="100" height="8" rx="4" /><rect class="dim" x="370" :y="102 + (n - 1) * 62" width="72" height="6" rx="3" /></g>
+      <path class="line" d="M344 106v34M344 168v34M344 230v34" />
+      <rect class="coral" x="330" y="318" width="150" height="30" rx="10" />
     </g>
 
     <!-- HIVE : réseau d'alvéoles + équipe -->

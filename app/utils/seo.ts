@@ -33,24 +33,28 @@ export const SEO: Record<string, Pair> = {
     en: { t: 'Services: advice, design, development, AI', d: 'Digital advice, screen design, custom apps and software, artificial intelligence, automation and maintenance: see what MONARQ can do for you.', n: 'Services' }
   },
   produits: {
-    fr: { t: 'Nos produits : Ovialys, Booking Land, HIVE', d: 'Découvrez les logiciels MONARQ : Ovialys pour les salons de coiffure, Booking Land pour la réservation, HIVE pour le travail en équipe et ARS-1.', n: 'Produits' },
-    en: { t: 'Our products: Ovialys, Booking Land, HIVE', d: 'Discover MONARQ software: Ovialys for hair salons, Booking Land for online booking, HIVE for teamwork and ARS-1, our specialised technology.', n: 'Products' }
+    fr: { t: 'Nos produits : Ovialys, Booking Land, HIVE', d: 'Les logiciels de MONARQ : Ovialys pour les salons, Booking Land pour la réservation, HIVE pour gérer l’entreprise, et nos projets d’IA ARS-1 et Reserv_AI.', n: 'Produits' },
+    en: { t: 'Our products: Ovialys, Booking Land, HIVE', d: 'MONARQ software: Ovialys for salons, Booking Land for online booking, HIVE for running a business, and our AI research projects ARS-1 and Reserv_AI.', n: 'Products' }
   },
   'product-ovialys': {
-    fr: { t: 'Ovialys : logiciel de gestion de salon de coiffure', d: 'Ovialys réunit agenda, clients, équipe et activité des salons de coiffure sur une plateforme SaaS pensée pour gérer un ou plusieurs salons.', n: 'Ovialys' },
-    en: { t: 'Ovialys: hair salon management software', d: 'Ovialys brings schedule, clients, team and activity of hair salons together on a SaaS platform built to run one or several salons.', n: 'Ovialys' }
+    fr: { t: 'Ovialys : logiciel de gestion de salon de coiffure', d: 'Ovialys réunit rendez-vous, clients, équipe, prestations et facturation pour les salons de coiffure et de beauté, avec un espace séparé pour chaque salon.', n: 'Ovialys' },
+    en: { t: 'Ovialys: hair salon management software', d: 'Ovialys brings appointments, clients, team, services and invoicing together for hair and beauty salons, with a separate space for each salon.', n: 'Ovialys' }
   },
   'product-ars-1': {
-    fr: { t: 'ARS-1 : technologie spécialisée MONARQ', d: 'ARS-1 est une technologie spécialisée conçue par MONARQ pour des besoins avancés, là où les solutions standard montrent leurs limites.', n: 'ARS-1' },
-    en: { t: 'ARS-1: specialised technology by MONARQ', d: 'ARS-1 is a specialised technology designed by MONARQ for advanced needs, where standard solutions reach their limits.', n: 'ARS-1' }
+    fr: { t: 'ARS-1 : assistant d’IA local (recherche)', d: 'ARS-1 est un projet de recherche de MONARQ : un petit assistant conversationnel d’IA qui fonctionne sur un ordinateur ordinaire, sans service payant.', n: 'ARS-1' },
+    en: { t: 'ARS-1: local AI assistant (research)', d: 'ARS-1 is a MONARQ research project: a small conversational AI assistant that runs on an ordinary computer, with no paid service.', n: 'ARS-1' }
   },
   'product-booking-land': {
-    fr: { t: 'Booking Land : logiciel de réservation en ligne', d: 'Booking Land est une solution de réservation en ligne simple pour le client et claire pour l’équipe : créneaux fiables, sans double réservation.', n: 'Booking Land' },
-    en: { t: 'Booking Land: online booking software', d: 'Booking Land is an online booking solution that is simple for customers and clear for teams: reliable slots, no double bookings.', n: 'Booking Land' }
+    fr: { t: 'Booking Land : réservation en ligne', d: 'Booking Land permet à plusieurs prestataires de gérer leurs services, leur équipe et leurs disponibilités, et à leurs clients de proposer un créneau.', n: 'Booking Land' },
+    en: { t: 'Booking Land: online booking', d: 'Booking Land lets several providers manage their services, team and availability, and lets their customers suggest a time that suits them.', n: 'Booking Land' }
   },
   'product-hive': {
-    fr: { t: 'HIVE : plateforme de collaboration d’équipe', d: 'HIVE réunit tâches, échanges et opérations dans un même espace de travail collaboratif pour garder les équipes alignées.', n: 'HIVE' },
-    en: { t: 'HIVE: team collaboration platform', d: 'HIVE brings tasks, conversations and operations into one collaborative workspace to keep teams aligned.', n: 'HIVE' }
+    fr: { t: 'HIVE : logiciel de gestion d’entreprise', d: 'HIVE rassemble les informations et les tâches d’une entreprise dans un seul logiciel, au lieu de plusieurs outils séparés. Version web en cours de création.', n: 'HIVE' },
+    en: { t: 'HIVE: business management software', d: 'HIVE brings a company’s information and tasks into one piece of software instead of several separate tools. The web version is being built.', n: 'HIVE' }
+  },
+  'product-reserv-ai': {
+    fr: { t: 'Reserv_AI : réservation par discussion et IA', d: 'Reserv_AI est un projet de recherche de MONARQ : plusieurs assistants d’IA accueillent le visiteur et préparent sa réservation, une personne valide.', n: 'Reserv_AI' },
+    en: { t: 'Reserv_AI: booking by chat with AI', d: 'Reserv_AI is a MONARQ research project: several AI assistants welcome the visitor and prepare their booking, with a person approving the result.', n: 'Reserv_AI' }
   },
   about: {
     fr: { t: 'À propos : entreprise technologique', d: 'Qui est MONARQ : une entreprise technologique indépendante qui crée ses propres logiciels et aide les organisations à améliorer leurs outils.', n: 'À propos' },
@@ -98,5 +102,6 @@ export const SEO_PARENT: Record<string, { key: string; path: string }> = {
   'product-ovialys': { key: 'produits', path: '/produits' },
   'product-ars-1': { key: 'produits', path: '/produits' },
   'product-booking-land': { key: 'produits', path: '/produits' },
-  'product-hive': { key: 'produits', path: '/produits' }
+  'product-hive': { key: 'produits', path: '/produits' },
+  'product-reserv-ai': { key: 'produits', path: '/produits' }
 }

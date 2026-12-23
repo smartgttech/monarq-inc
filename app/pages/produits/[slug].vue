@@ -7,7 +7,7 @@ if (!product) throw createError({ statusCode: 404, statusMessage: 'Not found', f
 const txt = computed(() => productCopy[locale.value][product.slug]!)
 const c = useCopy({
   fr: { back: 'Tous les produits', adv: 'Ce que ça change', advTitle: 'Ce que ce produit vous apporte.', visit: 'Ouvrir la plateforme', ask: 'Nous interroger sur ce produit', domain: 'Activité', note: 'UN PRODUIT MONARQ', talk: 'Un projet similaire ?' },
-  en: { back: 'All products', adv: 'Added value', advTitle: 'What this product brings.', visit: 'Open the platform', ask: 'Ask us about this product', domain: 'Field', note: 'A MONARQ PRODUCT', talk: 'A similar project?' }
+  en: { back: 'All products', adv: 'What it changes', advTitle: 'What this product brings you.', visit: 'Open the platform', ask: 'Ask us about this product', domain: 'Field', note: 'A MONARQ PRODUCT', talk: 'A similar project?' }
 })
 usePageSeo(`product-${product.slug}`)
 // SoftwareApplication : décrit le produit aux moteurs de recherche

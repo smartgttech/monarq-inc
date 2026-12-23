@@ -39,3 +39,27 @@ Balise canonique, données structurées (Organisation, Site, Fil d'Ariane, FAQ, 
 ## 4. Points où l'audit a été nuancé
 - Animation réduite (`prefers-reduced-motion`) : non réintroduite, c'est un choix produit antérieur.
 - Texte à l'écran en mots simples ; les termes de recherche (« sur mesure », « SaaS ») restent dans les titres et descriptions pour Google.
+
+---
+
+# Passe 5 — Les cinq projets (21 décembre 2026)
+
+Textes validés à partir des fiches techniques. Vérifié : 12 tests réussis, compilation réussie, 5 fiches produit en HTTP 200.
+
+| Produit | Avant | Après |
+|---|---|---|
+| Ovialys | « Bientôt disponible » | **En développement** : rendez-vous, clients, équipe, prestations, facturation, vitrine en ligne |
+| Booking Land | « Disponible » (sans accès) | **En développement** : un espace par prestataire, rôles, créneau proposé par le client |
+| HIVE | Plateforme de tâches et d'échanges | **En développement** : logiciel de gestion d'entreprise (ERP) |
+| ARS-1 | « Technologie spécialisée » incompréhensible | **Recherche** : petit assistant d'IA local, sans service payant |
+| Reserv_AI | Absent | **Recherche** (nouvelle carte) : réservation par discussion, une personne valide |
+
+Autres changements :
+- **Une seule source de texte** (`utils/productCopy.ts`) pour l'accueil, le catalogue et les fiches (avant : deux copies différentes).
+- Nouveau statut **Recherche** ; filtres du catalogue simplifiés : Logiciels en ligne · Gestion d'entreprise · Intelligence artificielle.
+- Retiré : la promesse « sans double réservation » (non confirmée par la fiche de Booking Land).
+- Non publié : configuration de l'ordinateur de test, budget, liste des technologies, modules de HIVE (« envisagés »).
+- Titres et descriptions des 5 fiches et du catalogue ajoutés au test de longueur.
+- Logos et maquettes de Reserv_AI : provisoires, comme les autres.
+
+**À fournir plus tard :** vrais logos et captures d'écran ; lien d'accès de Booking Land quand le parcours est complet (renseigner `url` dans `utils/products.ts`) ; modules réels de HIVE.

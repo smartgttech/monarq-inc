@@ -12,7 +12,8 @@ const palette: Record<string, [string, string]> = {
   ovialys: ['#9b6fd6', '#4a2a78'],
   'ars-1': ['#ff8a80', '#c2413a'],
   'booking-land': ['#f4a98e', '#8a4fb0'],
-  hive: ['#f17b9e', '#5a2f8c']
+  hive: ['#f17b9e', '#5a2f8c'],
+  'reserv-ai': ['#c9a2ff', '#3d2468']
 }
 const colors = computed(() => palette[props.slug] ?? ['#9b6fd6', '#4a2a78'])
 const gid = computed(() => `pl-${props.slug}`)
@@ -42,6 +43,11 @@ const gid = computed(() => `pl-${props.slug}`)
       <template v-else-if="slug === 'booking-land'">
         <path d="M32 12c-8.500 0-14 6.200-14 13.500C18 36 32 52 32 52s14-16 14-26.500C46 18.200 40.500 12 32 12z" fill="#fff" stroke="none" />
         <circle cx="32" cy="26" r="5.500" :fill="colors[1]" stroke="none" />
+      </template>
+      <!-- Reserv_AI : bulle de discussion + étincelle -->
+      <template v-else-if="slug === 'reserv-ai'">
+        <path d="M16 20a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-9 8v-8h-1a6 6 0 0 1-4-6z" stroke-width="3.2" />
+        <path d="M32 21v10M27 26h10" stroke-width="3.2" />
       </template>
       <!-- HIVE : trois alvéoles -->
       <template v-else>

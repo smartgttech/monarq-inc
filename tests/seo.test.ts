@@ -6,7 +6,7 @@ import { SEO } from '../app/utils/seo'
 describe('SEO', () => {
   it('titres ≤ 60 caractères (suffixe compris) et descriptions de 120 à 160', () => {
     for (const [key, pair] of Object.entries(SEO)) {
-      if (key === 'quote' || key.startsWith('product-') || ['legal', 'privacy', 'terms'].includes(key)) continue
+      if (key === 'quote' || ['legal', 'privacy', 'terms'].includes(key)) continue
       for (const e of [pair.fr, pair.en]) {
         expect(`${e.t} — MONARQ`.length, `${key} : ${e.t}`).toBeLessThanOrEqual(60)
         expect(e.d.length, `${key} : ${e.d}`).toBeGreaterThanOrEqual(120)
