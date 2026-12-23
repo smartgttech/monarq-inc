@@ -38,9 +38,9 @@ const NEED = [6, 0, 1, 4, 3, -1]
     <PageHeroSimple :eyebrow="c.eyebrow" :title="c.title" :description="c.lead" />
     <section class="section section-light"><div class="container">
       <div class="section-heading" v-reveal><p class="eyebrow">{{ c.head }}</p><h2 class="section-title">{{ c.headTitle }}</h2></div>
-      <ol class="service-catalog"><li v-for="(s, i) in c.items" :key="s[1]" v-reveal="i"><span class="service-number">{{ String(i + 1).padStart(2, '0') }}</span><div><p>{{ s[0] }}</p><h2>{{ s[1] }}</h2><span>{{ s[2] }}</span></div><NuxtLink :to="{ path: '/demander-un-projet', query: { type: 'devis', besoin: NEED[i] } }">{{ c.quoteFor }}<span class="sr-only"> {{ c.quoteAbout }} {{ s[1] }}</span></NuxtLink></li></ol>
+      <ol class="service-catalog"><li v-for="(s, i) in c.items" :key="s[1]" v-reveal="i"><span class="service-number">{{ String(i + 1).padStart(2, '0') }}</span><div><p>{{ s[0] }}</p><h2>{{ s[1] }}</h2><span>{{ s[2] }}</span></div><AppLink :to="{ path: '/demander-un-projet', query: { type: 'devis', besoin: NEED[i] } }">{{ c.quoteFor }}<span class="sr-only"> {{ c.quoteAbout }} {{ s[1] }}</span></AppLink></li></ol>
     </div></section>
-    <section class="section section-lavender"><div class="container service-end" v-reveal><div><p class="eyebrow">{{ c.endEyebrow }}</p><h2 class="section-title">{{ c.endTitle }}</h2><p>{{ c.endText }}</p></div><NuxtLink to="/consultation" class="button button-dark">{{ c.endCta }} <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink></div></section>
+    <section class="section section-lavender"><div class="container service-end" v-reveal><div><p class="eyebrow">{{ c.endEyebrow }}</p><h2 class="section-title">{{ c.endTitle }}</h2><p>{{ c.endText }}</p></div><AppLink to="/consultation" class="button button-dark">{{ c.endCta }} <Icon name="mdi:arrow-top-right" size="17" /></AppLink></div></section>
   </div>
 </template>
 

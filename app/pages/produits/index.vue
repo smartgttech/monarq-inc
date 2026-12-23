@@ -29,7 +29,7 @@ const filtered = computed(() => active.value === 'Tous' ? products : products.fi
       :ctas="[{ to: '#catalogue', label: c.cta }, { to: '/contact', label: c.ctaTalk, variant: 'ghost' }]" />
     <section id="catalogue" class="section section-light"><div class="container">
       <div class="filters" :aria-label="c.filters"><button v-for="category in categories" :key="category" :class="{ active: active === category }" @click="active = category">{{ c.cats[category as keyof typeof c.cats] }}</button></div>
-      <div class="catalog-grid"><article v-for="(product, i) in filtered" :key="product.name" v-reveal="i"><div class="catalog-visual"><span>{{ product.name }}</span></div><div class="catalog-info"><span class="status">{{ statusLabel[locale][product.status] }}</span><h2>{{ product.name }}</h2><p>{{ productCopy[locale][product.slug]?.text }}</p><NuxtLink :to="`/produits/${product.slug}`" class="text-link">{{ c.discover }} {{ product.name }}</NuxtLink></div></article></div>
+      <div class="catalog-grid"><article v-for="(product, i) in filtered" :key="product.name" v-reveal="i"><div class="catalog-visual"><span>{{ product.name }}</span></div><div class="catalog-info"><span class="status">{{ statusLabel[locale][product.status] }}</span><h2>{{ product.name }}</h2><p>{{ productCopy[locale][product.slug]?.text }}</p><AppLink :to="`/produits/${product.slug}`" class="text-link">{{ c.discover }} {{ product.name }}</AppLink></div></article></div>
     </div></section>
   </div>
 </template>

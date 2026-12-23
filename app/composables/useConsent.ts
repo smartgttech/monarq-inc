@@ -1,6 +1,6 @@
 /**
  * useConsent — choix cookies du visiteur (cookie « monarq-consent », 6 mois).
- *  - Cookies nécessaires (thème, langue, consentement) : toujours actifs, pas de consentement requis.
+ *  - Cookies nécessaires (thème, consentement) : toujours actifs, pas de consentement requis.
  *  - Mesure d'audience : désactivée tant que le visiteur n'a pas accepté.
  * Quand Google Analytics sera branché, charger son script UNIQUEMENT si `analytics.value` est vrai.
  */

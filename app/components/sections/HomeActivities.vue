@@ -126,7 +126,7 @@ function onLeave(event: PointerEvent) {
                 <li v-for="cap in item.caps" :key="cap">{{ cap }}</li>
               </ul>
               <!-- Le ::after du lien étend la zone cliquable à toute la carte -->
-              <NuxtLink :to="item.link" class="go">{{ c.cta }}<span class="sr-only"> : {{ item.name }}</span> <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+              <AppLink :to="item.link" class="go">{{ c.cta }}<span class="sr-only"> : {{ item.name }}</span> <Icon name="mdi:arrow-top-right" size="16" /></AppLink>
             </div>
           </article>
         </li>

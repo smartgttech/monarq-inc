@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
             <div class="pr-line pr-foot" style="--k: 4">
               <span class="pr-meta">{{ item.meta }}</span>
               <a v-if="item.external" :href="item.href" target="_blank" rel="noopener" class="pr-link">{{ item.openLabel }} <Icon name="mdi:arrow-top-right" size="16" /></a>
-              <NuxtLink v-else :to="item.href" class="pr-link">{{ item.openLabel }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+              <AppLink v-else :to="item.href" class="pr-link">{{ item.openLabel }} <Icon name="mdi:arrow-top-right" size="16" /></AppLink>
             </div>
           </div>
         </article>
@@ -149,8 +149,8 @@ onBeforeUnmount(() => {
 
     <!-- CTA de fin de section -->
     <div class="container pr-cta" v-reveal>
-      <NuxtLink to="/produits" class="pr-cta-btn"><span>{{ c.cta }}</span><Icon name="mdi:arrow-right" size="20" /></NuxtLink>
-      <NuxtLink to="/demander-un-projet" class="pr-cta-note">{{ c.ctaNote }}</NuxtLink>
+      <AppLink to="/produits" class="pr-cta-btn"><span>{{ c.cta }}</span><Icon name="mdi:arrow-right" size="20" /></AppLink>
+      <AppLink to="/demander-un-projet" class="pr-cta-note">{{ c.ctaNote }}</AppLink>
     </div>
   </section>
 </template>

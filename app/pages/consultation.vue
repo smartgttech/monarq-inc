@@ -33,7 +33,7 @@ const today = new Date().toISOString().slice(0, 10)
         <div class="field-row"><label>{{ c.date }}<input v-model="form.date" type="date" :min="today" required></label><label>{{ c.time }}<input v-model="form.time" type="time" required></label></div>
         <label>{{ c.name }}<input v-model="form.name" autocomplete="name" required></label>
         <label>{{ c.email }}<input v-model="form.email" type="email" autocomplete="email" required></label>
-        <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <NuxtLink to="/confidentialite">{{ c.more }}</NuxtLink></span></label>
+        <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></span></label>
         <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <p v-if="error" role="alert" class="form-error">{{ error }}</p>
         <button class="button button-dark" type="submit" :disabled="pending">{{ pending ? c.sending : c.send }}</button>

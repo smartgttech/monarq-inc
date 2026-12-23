@@ -52,7 +52,7 @@ usePageSeo('expertises')
               <p class="domain-kicker">{{ d.name }}</p>
               <h3>{{ d.promise }}</h3>
               <p class="domain-description">{{ d.text }}</p>
-              <NuxtLink :to="`/expertises/${d.slug}`" class="text-link">{{ c.kicker }} <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
+              <AppLink :to="`/expertises/${d.slug}`" class="text-link">{{ c.kicker }} <Icon name="mdi:arrow-up-right" size="17" /></AppLink>
             </div>
             <div class="domain-aside">
               <span class="aside-label">{{ c.covers }}</span>

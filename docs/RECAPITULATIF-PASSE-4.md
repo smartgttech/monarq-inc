@@ -84,3 +84,31 @@ Vérifié : 22 tests réussis, compilation réussie, rendu contrôlé sur ordina
 Pages concernées : accueil, `/expertises`, `/expertises/products|studio|systems`, les 5 fiches produit.
 Textes à modifier : `app/utils/ctaCopy.ts`. Composant : `app/components/sections/FinalCta.vue`.
 À vérifier par vous : « Sans engagement » est une promesse commerciale. Retirez-la dans `ctaLabels` si elle ne vous convient pas.
+
+---
+
+# Passe 7 — Versions FR/EN indexables avec hreflang (23 décembre 2026)
+
+Vérifié : 26 tests réussis, compilation réussie, navigation testée dans un navigateur (français et anglais), aucune erreur JavaScript.
+
+| Point | Avant | Après |
+|---|---|---|
+| Langue | Cookie : FR et EN avaient la **même adresse**, Google ne voyait que le français | **Adresses distinctes** : français inchangé (`/produits`), anglais sous `/en` (`/en/produits`) |
+| Pages | 16 | **32** (16 en français + 16 en anglais), sans dupliquer de fichier |
+| hreflang | Impossible | Sur chaque page : `fr`, `en` et `x-default` (français), réciproques |
+| Canonique | Adresse affichée | Adresse de la page **dans sa propre langue** |
+| Plan du site | 16 adresses | **32 adresses**, avec les liens alternatifs `xhtml:link` |
+| Sélecteur FR / EN | 2 boutons | **2 liens `<a href>`** vers la même page dans l'autre langue (requête conservée) |
+| Liens du menu, du pied de page et du site | `NuxtLink` | **`AppLink`** : vrai `<a href>` qui reste dans la langue de la page |
+| Menu Expertises | Sous-liens absents du HTML (affichés au survol) | **Toujours dans le HTML** (Products, Studio, Systems) |
+| Cookie de langue | `monarq-locale` | **Supprimé** (la langue vient de l'adresse). Textes cookies et confidentialité mis à jour |
+| Données structurées | Adresses sans langue | URL, fil d'Ariane et site dans la langue de la page |
+| Page d'erreur | Retour vers `/` | Retour vers l'accueil **de la langue courante** |
+
+**Ce qui n'a pas changé :** les adresses françaises existantes, la redirection 301 de `/demander-un-devis` (aussi en `/en/...`).
+
+**À prévoir plus tard (noté, non fait) :**
+- Le menu mobile ne s'écrit dans la page qu'à l'ouverture. Le menu du bureau, lui, est dans le HTML : Google voit les mêmes liens.
+- Les adresses anglaises gardent les mots français (`/en/produits`). On peut les traduire (`/en/products`) : l'audit le recommande (T-55).
+- Les textes anglais n'ont pas encore été simplifiés comme les français (passes 4 à 6) : titres de `/en/services`, du formulaire, etc. À traiter avant de promouvoir la version anglaise.
+- À la mise en place du vrai domaine : définir `NUXT_PUBLIC_SITE_URL`, sans quoi hreflang, canoniques et plan du site restent vides (comme aujourd'hui en local).

@@ -28,7 +28,7 @@ withDefaults(defineProps<{
 
     <div class="ph-inner container">
       <div :key="title" class="ph-copy">
-        <NuxtLink v-if="back" :to="back.to" class="ph-back"><Icon name="mdi:arrow-left" size="15" /> {{ back.label }}</NuxtLink>
+        <AppLink v-if="back" :to="back.to" class="ph-back"><Icon name="mdi:arrow-left" size="15" /> {{ back.label }}</AppLink>
         <p class="ph-eyebrow"><span />{{ eyebrow }}</p>
         <h1 id="ph-title" class="ph-title">
           <span class="ph-line"><span v-for="(w, i) in title.split(' ')" :key="`t-${i}`" class="ph-mask"><span class="ph-word" :style="{ '--k': i }">{{ w }}</span>{{ ' ' }}</span></span>
@@ -36,7 +36,7 @@ withDefaults(defineProps<{
         </h1>
         <p v-if="description" class="ph-desc">{{ description }}</p>
         <div v-if="ctas?.length" class="ph-actions">
-          <NuxtLink v-for="cta in ctas" :key="cta.to + cta.label" :to="cta.to" class="ph-btn" :class="cta.variant === 'ghost' ? 'ph-ghost' : 'ph-primary'">{{ cta.label }}</NuxtLink>
+          <AppLink v-for="cta in ctas" :key="cta.to + cta.label" :to="cta.to" class="ph-btn" :class="cta.variant === 'ghost' ? 'ph-ghost' : 'ph-primary'">{{ cta.label }}</AppLink>
         </div>
       </div>
 

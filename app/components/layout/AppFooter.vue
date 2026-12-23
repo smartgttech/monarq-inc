@@ -37,17 +37,17 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
     <div class="container">
       <div class="ft-top">
         <div class="ft-brand">
-          <NuxtLink to="/" class="brand" :aria-label="c.brand"><img src="/brand/monarq-butterfly.svg" alt="" width="28" height="26" loading="lazy"><span>MONARQ</span></NuxtLink>
+          <AppLink to="/" class="brand" :aria-label="c.brand"><img src="/brand/monarq-butterfly.svg" alt="" width="28" height="26" loading="lazy"><span>MONARQ</span></AppLink>
           <p class="ft-tag">{{ c.tagline }}</p>
           <p class="ft-about">{{ c.about }}</p>
-          <NuxtLink to="/demander-un-projet" class="ft-cta">{{ c.start }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+          <AppLink to="/demander-un-projet" class="ft-cta">{{ c.start }} <Icon name="mdi:arrow-top-right" size="16" /></AppLink>
         </div>
 
         <nav class="ft-cols" :aria-label="c.nav">
-          <div><h3>{{ c.company }}</h3><NuxtLink to="/a-propos">{{ c.aboutLink }}</NuxtLink><NuxtLink to="/services">{{ c.services }}</NuxtLink><NuxtLink to="/faq">{{ c.faq }}</NuxtLink><NuxtLink to="/contact">{{ c.contact }}</NuxtLink></div>
-          <div><h3>{{ c.expertises }}</h3><NuxtLink to="/expertises/products">Products</NuxtLink><NuxtLink to="/expertises/studio">Studio</NuxtLink><NuxtLink to="/expertises/systems">Systems</NuxtLink></div>
-          <div><h3>{{ c.products }}</h3><NuxtLink v-for="p in products" :key="p.slug" :to="`/produits/${p.slug}`">{{ p.name }}</NuxtLink></div>
-          <div><h3>{{ c.info }}</h3><NuxtLink to="/mentions-legales">{{ c.legal }}</NuxtLink><NuxtLink to="/confidentialite">{{ c.privacy }}</NuxtLink><NuxtLink to="/conditions-generales">{{ c.terms }}</NuxtLink><button type="button" class="ft-linkbtn" @click="openCookies">{{ c.cookies }}</button></div>
+          <div><h3>{{ c.company }}</h3><AppLink to="/a-propos">{{ c.aboutLink }}</AppLink><AppLink to="/services">{{ c.services }}</AppLink><AppLink to="/faq">{{ c.faq }}</AppLink><AppLink to="/contact">{{ c.contact }}</AppLink></div>
+          <div><h3>{{ c.expertises }}</h3><AppLink to="/expertises/products">Products</AppLink><AppLink to="/expertises/studio">Studio</AppLink><AppLink to="/expertises/systems">Systems</AppLink></div>
+          <div><h3>{{ c.products }}</h3><AppLink v-for="p in products" :key="p.slug" :to="`/produits/${p.slug}`">{{ p.name }}</AppLink></div>
+          <div><h3>{{ c.info }}</h3><AppLink to="/mentions-legales">{{ c.legal }}</AppLink><AppLink to="/confidentialite">{{ c.privacy }}</AppLink><AppLink to="/conditions-generales">{{ c.terms }}</AppLink><button type="button" class="ft-linkbtn" @click="openCookies">{{ c.cookies }}</button></div>
         </nav>
       </div>
 

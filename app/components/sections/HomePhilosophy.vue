@@ -105,7 +105,7 @@ const lineBWords = computed(() => c.value.lineB.split(' '))
             <li v-for="benefit in c.benefits" :key="benefit"><Icon name="mdi:check" size="14" />{{ benefit }}</li>
           </ul>
 
-          <NuxtLink to="/expertises" class="ap-link">{{ c.cta }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+          <AppLink to="/expertises" class="ap-link">{{ c.cta }} <Icon name="mdi:arrow-top-right" size="16" /></AppLink>
         </div>
 
         <ol class="ap-pillars">

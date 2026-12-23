@@ -1,4 +1,5 @@
-export type SiteLocale = 'fr' | 'en'
+import type { SiteLocale } from '~/utils/locale'
+
 export type SiteTheme = 'dark' | 'light'
 
 const messages = {
@@ -24,7 +25,9 @@ const messages = {
 
 export function useSitePreferences() {
   const theme = useCookie<SiteTheme>('monarq-theme', { default: () => 'dark', maxAge: 31536000, sameSite: 'lax' })
-  const locale = useCookie<SiteLocale>('monarq-locale', { default: () => 'fr', maxAge: 31536000, sameSite: 'lax' })
+  // Langue = préfixe de l'adresse (/en/... = anglais). Même résultat côté serveur et navigateur : Google voit les deux versions.
+  const route = useRoute()
+  const locale = computed<SiteLocale>(() => localeFromPath(route.path))
   const t = computed(() => messages[locale.value])
   useHead({ htmlAttrs: { 'data-theme': () => theme.value, lang: () => locale.value } })
   return { theme, locale, t }

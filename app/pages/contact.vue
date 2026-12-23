@@ -35,13 +35,13 @@ function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.val
       :ctas="[{ to: '#formulaire', label: c.cta }, { to: '/consultation', label: c.ctaB, variant: 'ghost' }]" />
     <section id="formulaire" class="section section-light"><div class="container contact-grid">
       <aside v-reveal><p class="eyebrow">{{ c.info }}</p><h2>{{ c.infoTitle }}</h2><a :href="`mailto:${site.email}`">{{ site.email }}</a>
-        <div class="contact-links"><NuxtLink to="/demander-un-projet?type=devis">{{ c.quote }}</NuxtLink><NuxtLink to="/consultation">{{ c.consult }}</NuxtLink><a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></div></aside>
+        <div class="contact-links"><AppLink to="/demander-un-projet?type=devis">{{ c.quote }}</AppLink><AppLink to="/consultation">{{ c.consult }}</AppLink><a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.name }}</a></div></aside>
       <form v-if="!submitted" class="contact-form" v-reveal="1" @submit.prevent="submit">
         <label>{{ c.name }}<input v-model="form.name" required :placeholder="c.namePh" autocomplete="name"></label>
         <label>{{ c.email }}<input v-model="form.email" type="email" required :placeholder="c.emailPh" autocomplete="email"></label>
         <label>{{ c.kind }}<select v-model="form.type"><option v-for="(k, i) in c.kinds" :key="k" :value="i">{{ k }}</option></select></label>
         <label>{{ c.message }}<textarea v-model="form.message" required rows="6" :placeholder="c.messagePh" /></label>
-        <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <NuxtLink to="/confidentialite">{{ c.more }}</NuxtLink></span></label>
+        <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></span></label>
         <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <p v-if="error" role="alert" class="form-error">{{ error }}</p>
         <button class="button button-dark" type="submit" :disabled="pending">{{ pending ? c.sending : c.send }}</button>

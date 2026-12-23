@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ error: { statusCode?: number } }>()
+const lp = useLocalePath()
 const is404 = computed(() => props.error.statusCode === 404)
 const c = useCopy({
   fr: { notFound: 'Page introuvable.', generic: 'Une erreur est survenue.', eyebrow: 'Erreur', home: 'Retour à l’accueil', t404: 'Page introuvable', t: 'Erreur' },
@@ -11,6 +12,6 @@ useSeoMeta({ title: () => (is404.value ? c.value.t404 : c.value.t), robots: 'noi
 <template>
   <main>
     <PageHeroSimple :eyebrow="`${c.eyebrow} ${error.statusCode || ''}`.trim()" :title="is404 ? c.notFound : c.generic" />
-    <section class="section section-light"><div class="container"><button class="button button-primary" @click="clearError({ redirect: '/' })">{{ c.home }}</button></div></section>
+    <section class="section section-light"><div class="container"><button class="button button-primary" @click="clearError({ redirect: lp('/') })">{{ c.home }}</button></div></section>
   </main>
 </template>

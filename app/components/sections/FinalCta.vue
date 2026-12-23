@@ -54,13 +54,13 @@ const whatsapp = computed(() => site.socials.find(s => s.name === 'WhatsApp')?.u
         <p id="fcta-panel-title" class="fcta-panel-title">{{ l.panel }}</p>
         <ul class="fcta-paths" aria-labelledby="fcta-panel-title">
           <li v-for="p in paths" :key="p.key">
-            <NuxtLink :to="p.to" class="fcta-path" :class="{ 'is-best': p.best }">
+            <AppLink :to="p.to" class="fcta-path" :class="{ 'is-best': p.best }">
               <span class="fcta-path-text">
                 <strong>{{ p.label }}<span v-if="p.best" class="fcta-badge">{{ l.best }}</span></strong>
                 <small>{{ p.hint }}</small>
               </span>
               <span class="fcta-go" aria-hidden="true"><Icon name="mdi:arrow-right" size="20" /></span>
-            </NuxtLink>
+            </AppLink>
           </li>
         </ul>
         <p v-if="whatsapp" class="fcta-chat">{{ l.chat }} <a :href="whatsapp" target="_blank" rel="noopener">{{ l.whatsapp }} <Icon name="mdi:arrow-top-right" size="14" /></a></p>

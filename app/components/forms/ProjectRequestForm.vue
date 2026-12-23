@@ -66,7 +66,7 @@ function submit() {
         <h2>{{ c.asideTitle }}</h2>
         <ol><li v-for="(label, i) in c.steps" :key="label" :class="{ active: step === i + 1 }"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ label }}</li></ol>
       </aside>
-      <div v-if="submitted" class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p><NuxtLink to="/" class="button button-dark">{{ c.home }}</NuxtLink></div>
+      <div v-if="submitted" class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p><AppLink to="/" class="button button-dark">{{ c.home }}</AppLink></div>
       <form v-else class="request-form" v-reveal="1" @submit.prevent="submit">
         <template v-if="step === 1">
           <fieldset class="mode"><legend>{{ c.modeLabel }}</legend><label v-for="m in (['projet', 'devis'] as const)" :key="m"><input v-model="mode" type="radio" :value="m"> {{ c.modes[m] }}</label></fieldset>
@@ -87,7 +87,7 @@ function submit() {
           <h2>{{ c.q3 }}</h2>
           <div class="field-row"><label>{{ c.nameLabel }}<input v-model="form.name" required autocomplete="name"></label><label>{{ c.companyLabel }}<input v-model="form.company" autocomplete="organization"></label></div>
           <div class="field-row"><label>{{ c.emailLabel }}<input v-model="form.email" type="email" required autocomplete="email"></label><label>{{ c.phoneLabel }}<input v-model="form.phone" type="tel" autocomplete="tel"></label></div>
-          <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <NuxtLink to="/confidentialite">{{ c.more }}</NuxtLink></span></label>
+          <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></span></label>
         </template>
         <template v-if="step === 4">
           <h2>{{ c.q4 }}</h2>

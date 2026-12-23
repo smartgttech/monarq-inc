@@ -9,5 +9,6 @@ export function useSchema(build: () => object | object[]) {
 /** URL absolue à partir de l'URL publique du site (vide en local : on garde alors le chemin) */
 export function useAbsUrl() {
   const { public: { siteUrl } } = useRuntimeConfig()
-  return (path: string) => `${(siteUrl || '').replace(/\/$/, '')}${path}`
+  const lp = useLocalePath()
+  return (path: string) => `${(siteUrl || '').replace(/\/$/, '')}${lp(path)}`
 }

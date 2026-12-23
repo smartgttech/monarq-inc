@@ -17,9 +17,18 @@ export default defineNuxtConfig({
       gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
     }
   },
+  hooks: {
+    // Chaque page existe aussi en anglais sous /en (même fichier, autre adresse) → versions indexables séparément
+    'pages:extend'(pages) {
+      for (const page of [...pages]) {
+        pages.push({ ...page, name: `${page.name}___en`, path: page.path === '/' ? '/en' : `/en${page.path}` })
+      }
+    }
+  },
   routeRules: {
     // Ancienne page de devis → formulaire unique (redirection définitive)
     '/demander-un-devis': { redirect: { to: '/demander-un-projet?type=devis', statusCode: 301 } },
+    '/en/demander-un-devis': { redirect: { to: '/en/demander-un-projet?type=devis', statusCode: 301 } },
     // En-têtes de sécurité de base
     '/**': { headers: { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' } }
   },

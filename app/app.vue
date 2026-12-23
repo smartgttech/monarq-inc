@@ -2,7 +2,20 @@
 const { public: { siteUrl, gscVerification } } = useRuntimeConfig()
 const route = useRoute()
 const { locale } = useSitePreferences()
-const canonicalUrl = computed(() => siteUrl ? `${siteUrl.replace(/\/$/, '')}${route.path}` : undefined)
+const base = computed(() => (siteUrl || '').replace(/\/$/, ''))
+// Canonique = l'adresse de la page affichée, dans sa propre langue (chaque version se désigne elle-même)
+const canonicalUrl = computed(() => siteUrl ? `${base.value}${route.path}` : undefined)
+// hreflang : chaque page déclare ses deux versions + x-default (français). Chaque version doit pointer vers l'autre (réciprocité).
+const alternates = computed(() => {
+  if (!siteUrl) return []
+  const bare = stripLocale(route.path)
+  const fr = `${base.value}${localizePath(bare, 'fr')}`
+  return [
+    { rel: 'alternate', hreflang: 'fr', href: fr },
+    { rel: 'alternate', hreflang: 'en', href: `${base.value}${localizePath(bare, 'en')}` },
+    { rel: 'alternate', hreflang: 'x-default', href: fr }
+  ]
+})
 const isFr = computed(() => locale.value === 'fr')
 const slogan = computed(() => isFr.value ? 'Construire ce qui compte.' : 'Build what matters.')
 const organizationSchema = computed(() => ({
@@ -10,7 +23,7 @@ const organizationSchema = computed(() => ({
   '@type': 'Organization',
   name: 'MONARQ',
   legalName: site.legalName,
-  url: siteUrl || undefined,
+  url: siteUrl ? `${base.value}${localizePath('/', locale.value)}` : undefined,
   logo: siteUrl ? `${siteUrl.replace(/\/$/, '')}/brand/monarq-logo.png` : undefined,
   slogan: slogan.value,
   description: isFr.value
@@ -25,7 +38,7 @@ const organizationSchema = computed(() => ({
   sameAs: site.socials.map(s => s.url)
 }))
 // Schéma WebSite : aide les moteurs à associer le nom de marque au domaine
-const websiteSchema = computed(() => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'MONARQ', url: siteUrl || undefined, inLanguage: locale.value }))
+const websiteSchema = computed(() => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'MONARQ', url: siteUrl ? `${base.value}${localizePath('/', locale.value)}` : undefined, inLanguage: locale.value }))
 // Image de partage dédiée (1200×630) : le logo carré rognait mal sur les réseaux sociaux
 const ogImageUrl = computed(() => siteUrl ? `${siteUrl.replace(/\/$/, '')}/brand/og-image.png` : undefined)
 useSeoMeta({
@@ -42,8 +55,12 @@ useSeoMeta({
   robots: 'index, follow, max-image-preview:large'
 })
 useHead({
-  meta: computed(() => gscVerification ? [{ name: 'google-site-verification', content: gscVerification }] : []),
-  link: computed(() => canonicalUrl.value ? [{ rel: 'canonical', href: canonicalUrl.value }] : []),
+  meta: computed(() => [
+    ...(gscVerification ? [{ name: 'google-site-verification', content: gscVerification }] : []),
+    // Langue alternative pour les aperçus de partage (Facebook, LinkedIn)
+    { property: 'og:locale:alternate', content: isFr.value ? 'en_US' : 'fr_FR' }
+  ]),
+  link: computed(() => [...(canonicalUrl.value ? [{ rel: 'canonical', href: canonicalUrl.value }] : []), ...alternates.value]),
   script: computed(() => [
     { type: 'application/ld+json', innerHTML: JSON.stringify(organizationSchema.value) },
     { type: 'application/ld+json', innerHTML: JSON.stringify(websiteSchema.value) }

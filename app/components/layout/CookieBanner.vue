@@ -2,7 +2,7 @@
 /**
  * CookieBanner — bandeau de consentement, bilingue, clair/sombre.
  * Trois actions : tout accepter, tout refuser, personnaliser (mesure d'audience on/off).
- * Les cookies nécessaires (thème, langue) ne demandent pas de consentement et sont simplement listés.
+ * Les cookies nécessaires (thème) ne demandent pas de consentement et sont simplement listés.
  */
 const { visible, analytics, save } = useConsent()
 const custom = ref(false)
@@ -12,14 +12,14 @@ watch(visible, v => { if (v) { custom.value = false; analyticsChoice.value = ana
 const c = useCopy({
   fr: {
     title: 'Vos préférences cookies',
-    text: 'MONARQ utilise des cookies nécessaires au fonctionnement du site (thème, langue). Avec votre accord, nous pourrons aussi mesurer l’audience pour améliorer le site. Vous pouvez changer d’avis à tout moment.',
+    text: 'MONARQ utilise des cookies nécessaires au fonctionnement du site (thème). Avec votre accord, nous pourrons aussi mesurer l’audience pour améliorer le site. Vous pouvez changer d’avis à tout moment.',
     more: 'En savoir plus', accept: 'Tout accepter', refuse: 'Tout refuser', custom: 'Personnaliser', saveChoice: 'Enregistrer mon choix',
     necessary: 'Nécessaires', necessaryText: 'Thème, langue et mémorisation de ce choix. Toujours actifs.',
     audience: 'Mesure d’audience', audienceText: 'Statistiques de fréquentation anonymisées pour améliorer le site. Désactivée par défaut.'
   },
   en: {
     title: 'Your cookie preferences',
-    text: 'MONARQ uses cookies that are necessary for the site to work (theme, language). With your consent, we may also measure audience to improve the site. You can change your mind at any time.',
+    text: 'MONARQ uses cookies that are necessary for the site to work (theme). With your consent, we may also measure audience to improve the site. You can change your mind at any time.',
     more: 'Learn more', accept: 'Accept all', refuse: 'Refuse all', custom: 'Customize', saveChoice: 'Save my choice',
     necessary: 'Necessary', necessaryText: 'Theme, language and the memory of this choice. Always on.',
     audience: 'Audience measurement', audienceText: 'Anonymised traffic statistics used to improve the site. Off by default.'
@@ -31,7 +31,7 @@ const c = useCopy({
   <Transition name="cookie">
     <aside v-if="visible" class="ck" role="dialog" aria-live="polite" aria-labelledby="ck-title">
       <h2 id="ck-title">{{ c.title }}</h2>
-      <p>{{ c.text }} <NuxtLink to="/confidentialite">{{ c.more }}</NuxtLink></p>
+      <p>{{ c.text }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></p>
 
       <div v-if="custom" class="ck-panel">
         <label class="ck-row"><input type="checkbox" checked disabled><span><strong>{{ c.necessary }}</strong>{{ c.necessaryText }}</span></label>

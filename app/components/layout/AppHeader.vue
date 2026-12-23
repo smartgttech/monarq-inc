@@ -43,42 +43,43 @@ function handleDropdownFocusOut(event: FocusEvent) {
 <template>
   <header ref="header" class="header" @keydown.esc="closeMenu">
     <div class="container nav-wrap">
-      <NuxtLink to="/" class="brand" :aria-label="locale === 'fr' ? 'MONARQ — Accueil' : 'MONARQ — Home'" @click="closeMenu">
+      <AppLink to="/" class="brand" :aria-label="locale === 'fr' ? 'MONARQ — Accueil' : 'MONARQ — Home'" @click="closeMenu">
         <img class="brand-symbol" src="/brand/monarq-butterfly.svg" alt="" width="34" height="30" fetchpriority="high">
         <span>MONARQ</span>
-      </NuxtLink>
+      </AppLink>
 
       <nav class="desktop-nav"  :aria-label="t.mainNav">
-        <NuxtLink to="/" class="nav-link" exact-active-class="is-active">{{ t.home }}</NuxtLink>
+        <AppLink to="/" class="nav-link" exact-active-class="is-active">{{ t.home }}</AppLink>
         <div class="dropdown" @mouseenter="expertisesOpen = true" @mouseleave="expertisesOpen = false" @focusin="expertisesOpen = true" @focusout="handleDropdownFocusOut">
           <div class="expertise-nav-control">
-            <NuxtLink to="/expertises" class="nav-link" :class="{ 'is-active': route.path.startsWith('/expertises') }">{{ t.expertise }}</NuxtLink>
+            <AppLink to="/expertises" class="nav-link" :class="{ 'is-active': stripLocale(route.path).startsWith('/expertises') }">{{ t.expertise }}</AppLink>
             <button class="dropdown-toggle" type="button" :aria-expanded="expertisesOpen"  :aria-label="t.dropdownLabel" @click="expertisesOpen = !expertisesOpen">
               <Icon name="mdi:chevron-down" size="17" />
             </button>
           </div>
           <Transition name="menu-pop">
-            <div v-if="expertisesOpen" class="dropdown-menu">
+            <!-- v-show (et non v-if) : les liens Products / Studio / Systems restent dans le HTML pour Google -->
+            <div v-show="expertisesOpen" class="dropdown-menu">
               <p class="dropdown-kicker">{{ t.domains }}</p>
-              <NuxtLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" @click="closeMenu">
+              <AppLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" @click="closeMenu">
                 <span class="dropdown-number">{{ item.number }}</span>
                 <span class="dropdown-copy"><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span>
                 <Icon name="mdi:arrow-top-right" size="16" />
-              </NuxtLink>
-              <NuxtLink to="/expertises" class="dropdown-all" @click="closeMenu">{{ t.allExpertises }} <Icon name="mdi:arrow-right" size="15" /></NuxtLink>
+              </AppLink>
+              <AppLink to="/expertises" class="dropdown-all" @click="closeMenu">{{ t.allExpertises }} <Icon name="mdi:arrow-right" size="15" /></AppLink>
             </div>
           </Transition>
         </div>
-        <NuxtLink to="/services" class="nav-link">{{ t.services }}</NuxtLink>
-        <NuxtLink to="/produits" class="nav-link">{{ t.products }}</NuxtLink>
-        <NuxtLink to="/a-propos" class="nav-link">{{ t.about }}</NuxtLink>
-        <NuxtLink to="/contact" class="nav-link">{{ t.contact }}</NuxtLink>
+        <AppLink to="/services" class="nav-link">{{ t.services }}</AppLink>
+        <AppLink to="/produits" class="nav-link">{{ t.products }}</AppLink>
+        <AppLink to="/a-propos" class="nav-link">{{ t.about }}</AppLink>
+        <AppLink to="/contact" class="nav-link">{{ t.contact }}</AppLink>
       </nav>
 
       <div class="nav-actions">
         <LocaleSwitcher />
         <ThemeSwitcher />
-        <NuxtLink to="/demander-un-projet" class="button header-cta">{{ t.project }} <Icon name="mdi:arrow-top-right" size="16" /></NuxtLink>
+        <AppLink to="/demander-un-projet" class="button header-cta">{{ t.project }} <Icon name="mdi:arrow-top-right" size="16" /></AppLink>
         <button class="menu-button" :aria-expanded="menuOpen" :aria-label="menuOpen ? t.closeMenu : t.openMenu" aria-controls="mobile-navigation" @click="menuOpen = !menuOpen">
           <span></span><span></span>
         </button>
@@ -88,15 +89,15 @@ function handleDropdownFocusOut(event: FocusEvent) {
     <Transition name="mobile-panel">
       <div v-if="menuOpen" id="mobile-navigation" class="mobile-menu">
         <nav  :aria-label="t.mobileNav">
-          <NuxtLink to="/" exact-active-class="is-active" @click="closeMenu">{{ t.home }}</NuxtLink>
-          <NuxtLink to="/expertises" @click="closeMenu">{{ t.expertise }} <Icon name="mdi:arrow-up-right" size="17" /></NuxtLink>
-          <NuxtLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" class="sub" @click="closeMenu">{{ item.title }}</NuxtLink>
-          <NuxtLink to="/services" @click="closeMenu">{{ t.services }}</NuxtLink>
-          <NuxtLink to="/produits" @click="closeMenu">{{ t.products }}</NuxtLink>
-          <NuxtLink to="/a-propos" @click="closeMenu">{{ t.about }}</NuxtLink>
-          <NuxtLink to="/contact" @click="closeMenu">{{ t.contact }}</NuxtLink>
+          <AppLink to="/" exact-active-class="is-active" @click="closeMenu">{{ t.home }}</AppLink>
+          <AppLink to="/expertises" @click="closeMenu">{{ t.expertise }} <Icon name="mdi:arrow-up-right" size="17" /></AppLink>
+          <AppLink v-for="item in expertiseLinks" :key="item.to" :to="item.to" class="sub" @click="closeMenu">{{ item.title }}</AppLink>
+          <AppLink to="/services" @click="closeMenu">{{ t.services }}</AppLink>
+          <AppLink to="/produits" @click="closeMenu">{{ t.products }}</AppLink>
+          <AppLink to="/a-propos" @click="closeMenu">{{ t.about }}</AppLink>
+          <AppLink to="/contact" @click="closeMenu">{{ t.contact }}</AppLink>
         </nav>
-        <NuxtLink to="/demander-un-projet" class="button button-primary" @click="closeMenu">{{ t.start }} <Icon name="mdi:arrow-top-right" size="17" /></NuxtLink>
+        <AppLink to="/demander-un-projet" class="button button-primary" @click="closeMenu">{{ t.start }} <Icon name="mdi:arrow-top-right" size="17" /></AppLink>
       </div>
     </Transition>
   </header>
