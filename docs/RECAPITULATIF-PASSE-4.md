@@ -112,3 +112,26 @@ Vérifié : 26 tests réussis, compilation réussie, navigation testée dans un 
 - Les adresses anglaises gardent les mots français (`/en/produits`). On peut les traduire (`/en/products`) : l'audit le recommande (T-55).
 - Les textes anglais n'ont pas encore été simplifiés comme les français (passes 4 à 6) : titres de `/en/services`, du formulaire, etc. À traiter avant de promouvoir la version anglaise.
 - À la mise en place du vrai domaine : définir `NUXT_PUBLIC_SITE_URL`, sans quoi hreflang, canoniques et plan du site restent vides (comme aujourd'hui en local).
+
+---
+
+# Passe 8 — Corrections de l'audit qualité et anti-robot Turnstile (24 décembre 2026)
+
+Vérifié : 38 tests réussis, compilation réussie, API testée en conditions réelles (6 cas), bandeau testé dans un navigateur.
+Coût : 0 FCFA (Cloudflare Turnstile et Gmail sont gratuits).
+
+| Point de l'audit | Avant | Après |
+|---|---|---|
+| 3. Formulaires = relais de spam | Accusé de réception envoyé à n'importe quelle adresse saisie | **Cloudflare Turnstile** (invisible pour la plupart des visiteurs). Accusé de réception **uniquement si le contrôle est validé**. Cloudflare injoignable = demande refusée, pas contournée |
+| 4. Dates impossibles | `2026-99-99` à `99:59` acceptés | Créneau **réel, futur, dans l'année**, calculé à l'heure du Cameroun, côté serveur et dans le formulaire |
+| 5. Bandeau de l'accueil | Défilement sans pause, annoncé aux lecteurs d'écran toutes les 7,6 s | **Bouton pause**, arrêt au survol et au clavier, plus d'annonce vocale répétée |
+| 6. README | Décrivait une API Django inexistante | Réécrit : vraies variables, mise en route de Turnstile |
+| 7. Règles de sécurité non testées | Logique dans le gestionnaire | Extraite dans `server/utils/security.ts` : **12 nouveaux tests** (origine, pot de miel, Turnstile, créneau) |
+| 8. Code mort | 4 fichiers + 1 export | **Supprimés** (≈ 209 lignes) |
+
+Nouveau dans le code : `TurnstileWidget.vue`, `useCaptcha.ts`, `server/utils/security.ts`, `app/utils/time.ts`.
+Confidentialité : Cloudflare (Turnstile) ajouté à la liste des prestataires, en français et en anglais.
+
+**Comportement important :** tant que Turnstile n'est pas configuré, les demandes sont reçues **sans accusé de réception** au visiteur. C'est voulu (anti-relais).
+
+**À faire par vous :** créer le widget Turnstile (voir README), renseigner les deux clés sur Vercel, puis corriger `NUXT_PUBLIC_SITE_URL` (point 1 de l'audit, sans « www »).

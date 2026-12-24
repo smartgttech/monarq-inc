@@ -20,7 +20,8 @@ const c = useCopy({
 usePageSeo('consultation')
 const form = reactive({ name: '', email: '', date: '', time: '', website: '' })
 const { pending, sent, error, send } = useLead()
-const today = new Date().toISOString().slice(0, 10)
+const { token, required: captchaRequired, widget, reset: resetCaptcha } = useCaptcha()
+const today = todayInCameroon() // jour du Cameroun (la date UTC est décalée la nuit)
 </script>
 
 <template>
@@ -28,15 +29,16 @@ const today = new Date().toISOString().slice(0, 10)
     <PageHeroSimple :eyebrow="c.eyebrow" :title="c.title" :description="c.lead" />
     <section class="section section-light"><div class="container booking-grid">
       <aside v-reveal><h2>{{ c.aboutTitle }}</h2><p>{{ c.aboutText }}</p><ul><li v-for="p in c.points" :key="p">{{ p }}</li></ul></aside>
-      <form v-if="!sent" class="booking-form" v-reveal="1" @submit.prevent="send({ ...form, locale, mode: 'consultation' })">
+      <form v-if="!sent" class="booking-form" v-reveal="1" @submit.prevent="send({ ...form, locale, mode: 'consultation', turnstileToken: token }).finally(resetCaptcha)">
         <h2>{{ c.formTitle }}</h2>
         <div class="field-row"><label>{{ c.date }}<input v-model="form.date" type="date" :min="today" required></label><label>{{ c.time }}<input v-model="form.time" type="time" required></label></div>
         <label>{{ c.name }}<input v-model="form.name" autocomplete="name" required></label>
         <label>{{ c.email }}<input v-model="form.email" type="email" autocomplete="email" required></label>
         <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></span></label>
         <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <TurnstileWidget ref="widget" v-model="token" />
         <p v-if="error" role="alert" class="form-error">{{ error }}</p>
-        <button class="button button-dark" type="submit" :disabled="pending">{{ pending ? c.sending : c.send }}</button>
+        <button class="button button-dark" type="submit" :disabled="pending || (captchaRequired && !token)">{{ pending ? c.sending : c.send }}</button>
       </form>
       <div v-else class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p></div>
     </div></section>

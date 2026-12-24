@@ -11,6 +11,7 @@ const askedNeed = Number(route.query.besoin ?? -1)
 const { locale } = useSitePreferences()
 const step = ref(1)
 const { pending, sent: submitted, error, send } = useLead()
+const { token, required: captchaRequired, widget, reset: resetCaptcha } = useCaptcha()
 const c = useCopy({
   fr: {
     asideEyebrow: 'Votre demande', asideTitle: 'Quelques informations suffisent pour bien démarrer.', steps: ['Votre profil', 'Votre besoin', 'Vos coordonnées', 'Vérification'],
@@ -54,7 +55,7 @@ function submit() {
   if (!canContinue.value) return
   if (step.value < 4) { step.value++; return }
   const fr = (k: keyof typeof lists, i: number) => (i < 0 ? '' : lists[k][i]![0])
-  send({ ...form, profile: fr('profile', form.profile), need: fr('need', form.need), budget: fr('budget', form.budget), delay: fr('delay', form.delay), locale: locale.value, mode: mode.value })
+  send({ ...form, profile: fr('profile', form.profile), need: fr('need', form.need), budget: fr('budget', form.budget), delay: fr('delay', form.delay), locale: locale.value, mode: mode.value, turnstileToken: token.value }).finally(resetCaptcha)
 }
 </script>
 
@@ -94,8 +95,9 @@ function submit() {
           <dl class="recap"><dt>{{ c.rProfile }}</dt><dd>{{ label('profile', form.profile) }}</dd><dt>{{ c.rNeed }}</dt><dd>{{ label('need', form.need) }}</dd><dt>{{ c.rDesc }}</dt><dd>{{ form.description }}</dd><dt>{{ c.rFeat }}</dt><dd>{{ form.features || c.notGiven }}</dd><dt>{{ c.rBudget }}</dt><dd>{{ label('budget', form.budget) || c.undefinedOpt }}</dd><dt>{{ c.rDelay }}</dt><dd>{{ label('delay', form.delay) || c.undefinedOpt }}</dd><dt>{{ c.rContact }}</dt><dd>{{ form.name }}, {{ form.email }} {{ form.phone }} {{ form.company }}</dd></dl>
         </template>
         <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <TurnstileWidget ref="widget" v-model="token" />
         <p v-if="error" role="alert" class="form-error">{{ error }}</p>
-        <div class="form-actions"><button v-if="step > 1" type="button" class="button button-outline-dark" @click="step--">{{ c.back }}</button><button type="submit" class="button button-dark" :disabled="!canContinue || pending">{{ step < 4 ? c.next : pending ? c.sending : c.sendBtn }}</button></div>
+        <div class="form-actions"><button v-if="step > 1" type="button" class="button button-outline-dark" @click="step--">{{ c.back }}</button><button type="submit" class="button button-dark" :disabled="!canContinue || pending || (step === 4 && captchaRequired && !token)">{{ step < 4 ? c.next : pending ? c.sending : c.sendBtn }}</button></div>
       </form>
     </div>
   </section>

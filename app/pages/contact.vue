@@ -23,10 +23,11 @@ usePageSeo('contact')
 const abs = useAbsUrl()
 useSchema(() => ({ '@context': 'https://schema.org', '@type': 'ContactPage', name: SEO.contact![locale.value].t, url: abs('/contact'), mainEntity: { '@type': 'Organization', name: 'MONARQ', email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Bekoko', addressRegion: 'Littoral', addressCountry: 'CM' } } }))
 const { pending, sent: submitted, error, send } = useLead()
+const { token, required: captchaRequired, widget, reset: resetCaptcha } = useCaptcha()
 const form = reactive({ name: '', email: '', type: 0, message: '', website: '' })
 // On envoie le libellé FR de la nature de demande (cohérent côté backend), quelle que soit la langue affichée
 const kindsFr = ['Projet', 'Devis', 'Produit', 'Partenariat']
-function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.value, mode: 'contact' }) }
+function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.value, mode: 'contact', turnstileToken: token.value }).finally(resetCaptcha) }
 </script>
 
 <template>
@@ -43,8 +44,9 @@ function submit() { send({ ...form, type: kindsFr[form.type], locale: locale.val
         <label>{{ c.message }}<textarea v-model="form.message" required rows="6" :placeholder="c.messagePh" /></label>
         <label class="consent"><input type="checkbox" required><span>{{ c.consent }} <AppLink to="/confidentialite">{{ c.more }}</AppLink></span></label>
         <input v-model="form.website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <TurnstileWidget ref="widget" v-model="token" />
         <p v-if="error" role="alert" class="form-error">{{ error }}</p>
-        <button class="button button-dark" type="submit" :disabled="pending">{{ pending ? c.sending : c.send }}</button>
+        <button class="button button-dark" type="submit" :disabled="pending || (captchaRequired && !token)">{{ pending ? c.sending : c.send }}</button>
       </form>
       <div v-else class="form-success" role="status" v-reveal><span>✓</span><h2>{{ c.okTitle }}</h2><p>{{ c.okText }}</p></div>
     </div></section>

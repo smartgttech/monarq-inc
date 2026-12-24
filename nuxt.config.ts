@@ -11,10 +11,13 @@ export default defineNuxtConfig({
     // E-mails (privé, jamais envoyé au navigateur) — valeurs réelles via variables d'environnement Vercel NUXT_*
     smtpHost: 'smtp.gmail.com', smtpPort: 465, smtpUser: '', smtpPass: '',
     mailTo: 'hosjosplatform@gmail.com', mailFrom: '', sendConfirmation: true,
+    // Anti-robot Cloudflare Turnstile (gratuit) : clé SECRÈTE ici (NUXT_TURNSTILE_SECRET), clé publique plus bas
+    turnstileSecret: '',
     public: {
       // URL publique : variable explicite, sinon l'URL de production fournie par Vercel (évite un sitemap/canonical vides)
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''),
-      gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || ''
+      gscVerification: process.env.NUXT_PUBLIC_GSC_VERIFICATION || '',
+      turnstileSiteKey: '' // NUXT_PUBLIC_TURNSTILE_SITE_KEY (clé publique, visible dans la page : normal)
     }
   },
   hooks: {

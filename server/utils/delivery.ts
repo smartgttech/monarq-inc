@@ -7,10 +7,10 @@ import type { H3Event } from 'h3'
 import type { Lead } from './leads'
 import { sendLeadEmails } from './mail'
 
-export async function deliverLead(lead: Lead, event: H3Event) {
+export async function deliverLead(lead: Lead, event: H3Event, captchaVerified = false) {
   const cfg = useRuntimeConfig(event)
   await sendLeadEmails(lead, {
     smtpHost: cfg.smtpHost, smtpPort: cfg.smtpPort, smtpUser: cfg.smtpUser, smtpPass: cfg.smtpPass,
     mailTo: cfg.mailTo, mailFrom: cfg.mailFrom || `MONARQ <${cfg.smtpUser || cfg.mailTo}>`, sendConfirmation: cfg.sendConfirmation
-  }, !import.meta.dev)
+  }, !import.meta.dev, captchaVerified)
 }

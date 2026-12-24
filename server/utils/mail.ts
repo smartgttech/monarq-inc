@@ -5,6 +5,7 @@
  */
 import nodemailer, { type Transporter } from 'nodemailer'
 import type { Lead } from './leads'
+import { mayConfirm } from './security'
 
 interface MailConfig { smtpHost: string; smtpPort: number | string; smtpUser: string; smtpPass: string; mailTo: string; mailFrom: string; sendConfirmation: boolean | string }
 let cached: { key: string; tx: Transporter } | null = null
@@ -51,7 +52,7 @@ export function confirmationMessage(l: Lead, cfg: MailConfig) {
   return { from: cfg.mailFrom, to: l.email, replyTo: cfg.mailTo, subject: fr ? 'MONARQ — Nous avons bien reçu votre demande' : 'MONARQ — We have received your request', text: body }
 }
 
-export async function sendLeadEmails(l: Lead, cfg: MailConfig, isProd: boolean) {
+export async function sendLeadEmails(l: Lead, cfg: MailConfig, isProd: boolean, captchaVerified = false) {
   const configured = Boolean(cfg.smtpUser && cfg.smtpPass)
   if (!configured && isProd) throw new Error('SMTP non configuré (NUXT_SMTP_USER / NUXT_SMTP_PASS)')
   // Développement sans identifiants : message construit puis journalisé, rien n'est envoyé
@@ -59,7 +60,8 @@ export async function sendLeadEmails(l: Lead, cfg: MailConfig, isProd: boolean) 
   const info = await tx.sendMail(ownerMessage(l, cfg))
   if (!configured) console.info('[mail:dev]', info.message)
   // La confirmation est secondaire : son échec ne doit pas faire échouer la demande, déjà reçue par MONARQ
-  if (String(cfg.sendConfirmation) !== 'false') {
+  // Anti-relais : pas d'accusé de réception sans vérification anti-robot (voir security.ts)
+  if (mayConfirm(cfg.sendConfirmation, captchaVerified)) {
     try { await tx.sendMail(confirmationMessage(l, cfg)) } catch (e) { console.error('[mail] confirmation visiteur non envoyée :', (e as Error).message) }
   }
 }

@@ -4,6 +4,8 @@
  * Toute valeur reçue est traitée comme non fiable : longueurs bornées, retours à la ligne retirés
  * des champs qui finissent dans des en-têtes d'e-mail (nom, e-mail, objet).
  */
+import { isValidSlot } from '../../app/utils/time'
+
 export type LeadMode = 'contact' | 'projet' | 'devis' | 'consultation'
 export interface Lead {
   mode: LeadMode; locale: 'fr' | 'en'
@@ -36,7 +38,8 @@ export function parseLead(body: unknown): Lead {
   if (!EMAIL.test(lead.email)) throw new LeadError('email')
   if (mode === 'contact' && !lead.message) throw new LeadError('message')
   if ((mode === 'projet' || mode === 'devis') && (!lead.need || !lead.description)) throw new LeadError('need')
-  if (mode === 'consultation' && (!/^\d{4}-\d{2}-\d{2}$/.test(lead.date) || !/^\d{2}:\d{2}$/.test(lead.time))) throw new LeadError('slot')
+  // Créneau réel, futur et dans l'année (voir app/utils/time.ts) : refuse 2026-99-99, 25:61 et les dates passées
+  if (mode === 'consultation' && !isValidSlot(lead.date, lead.time)) throw new LeadError('slot')
   return lead
 }
 

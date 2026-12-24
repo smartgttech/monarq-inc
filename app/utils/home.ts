@@ -5,11 +5,5 @@ export const activities = [
 ]
 
 export const expertises = ['Développement logiciel', 'Architecture applicative', 'SaaS et multi-tenancy', 'Intelligence artificielle', 'Automatisation', 'API et intégrations', 'Cloud et infrastructure', 'UX/UI et design systems']
-
-export const processSteps = [
-  ['01', 'Comprendre', 'Identifier le besoin réel, les contraintes et les objectifs.'],
-  ['02', 'Concevoir', 'Transformer la vision en une expérience claire et structurée.'],
-  ['03', 'Construire', 'Développer avec exigence, fiabilité et évolutivité.'],
-  ['04', 'Faire évoluer', 'Mesurer, améliorer et accompagner la croissance.']
 ]
 
